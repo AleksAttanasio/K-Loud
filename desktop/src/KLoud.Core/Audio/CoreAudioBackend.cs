@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Runtime.InteropServices;
 using KLoud.Core.Config;
+using KLoud.Core.Platform;
 using NAudio.CoreAudioApi;
 
 namespace KLoud.Core.Audio;
@@ -16,6 +17,7 @@ public sealed class CoreAudioBackend : IAudioBackend
     private readonly MMDeviceEnumerator _enumerator = new();
     private readonly Dictionary<uint, string> _processNames = [];
     private readonly Dictionary<string, string> _displayNames = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, string> _imagePaths = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<MMDevice> _devices = [];
     private readonly List<Session> _sessions = [];
     private MMDevice? _render;
@@ -137,7 +139,7 @@ public sealed class CoreAudioBackend : IAudioBackend
             .Where(s => !s.IsSystem && s.ProcessName.Length > 0)
             .Select(s => s.ProcessName)
             .Distinct(StringComparer.OrdinalIgnoreCase)
-            .Select(n => new AudioAppInfo(n, GetDisplayName(n)))
+            .Select(n => new AudioAppInfo(n, GetDisplayName(n), GetImagePath(n)))
             .OrderBy(a => a.DisplayName, StringComparer.CurrentCultureIgnoreCase)
             .ToList();
 
@@ -212,6 +214,16 @@ public sealed class CoreAudioBackend : IAudioBackend
         }
         _processNames[pid] = name;
         return name;
+    }
+
+    private string? GetImagePath(string processName)
+    {
+        if (_imagePaths.TryGetValue(processName, out var cached)) return cached;
+        var session = _sessions.FirstOrDefault(s =>
+            string.Equals(s.ProcessName, processName, StringComparison.OrdinalIgnoreCase));
+        var path = session == null ? null : NativeMethods.GetProcessImagePath(session.ProcessId);
+        if (path != null) _imagePaths[processName] = path;
+        return path;
     }
 
     private static string Prettify(string processName) =>

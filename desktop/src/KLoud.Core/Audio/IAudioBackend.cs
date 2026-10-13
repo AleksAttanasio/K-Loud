@@ -16,7 +16,8 @@ public sealed record AudioTarget(TargetKind Kind, IReadOnlyList<string> ProcessN
 /// <param name="Volume">0..1</param>
 public readonly record struct VolumeState(float Volume, bool Muted);
 
-public sealed record AudioAppInfo(string ProcessName, string DisplayName);
+/// <param name="ExecutablePath">Percorso dell'eseguibile (per l'icona); null se non leggibile.</param>
+public sealed record AudioAppInfo(string ProcessName, string DisplayName, string? ExecutablePath = null);
 
 /// <summary>
 /// Accesso al mixer di Windows. Le implementazioni non sono thread-safe:

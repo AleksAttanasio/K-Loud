@@ -32,13 +32,27 @@ Copia `publish/K-Loud.exe` in una cartella stabile (es. `%LOCALAPPDATA%\K-Loud`)
 
 ## Uso
 
-### Scheda Encoder
+La finestra ha una barra laterale (comprimibile con «) con le pagine **Encoder**
+e **Impostazioni** e, in basso, il pulsante **Salva**.
+
+### Pagina Encoder
+In basso c'è il **pool delle app con audio**: le applicazioni che hanno una
+sessione audio attiva, con icona e nome, aggiornato ogni 2 secondi.
+
+- **Trascina** un'icona dal pool su un encoder per assegnargli l'app. Se l'encoder
+  controllava altro passa ad *App specifiche*. La stessa app può essere assegnata
+  a più encoder.
+- Trascina un'app da un encoder a un altro per spostarla, oppure sul pool (o usa ✕)
+  per toglierla.
+- Le app assegnate ma non in esecuzione appaiono semitrasparenti.
+
 Per ciascuno dei 4 encoder:
 
 | Opzione | Descrizione |
 |---|---|
-| **Controlla** | *Volume generale*, *Applicazione attiva*, *Applicazioni specifiche*, *Microfono*, *Suoni di sistema* |
-| **Applicazioni** | Solo per *Applicazioni specifiche*: una o più app (nome processo, es. `spotify`, `chrome`). Il menu propone le app che stanno riproducendo audio; con più app il volume viene applicato a tutte |
+| **Controlla** | *Volume generale*, *Applicazione attiva*, *App specifiche*, *Microfono*, *Suoni di sistema* |
+| **Applicazioni** | Solo per *App specifiche*: una o più app trascinate dal pool; con più app il volume viene applicato a tutte |
+| **Opzioni** ▾ | Le voci seguenti sono nel pannello comprimibile della card |
 | **Nome sul display** | Testo alternativo (max 16 caratteri) |
 | **Sensibilità** | Punti percentuali per scatto (0,5 – 10%) |
 | **Accelerazione** | Ruotando velocemente il passo aumenta fino a ×4 |
@@ -51,12 +65,12 @@ L'anteprima nera mostra in tempo reale ciò che compare sull'OLED.
 una sessione audio. Passando a una finestra senza audio (es. Esplora risorse o la
 finestra di K-Loud stessa) l'encoder continua a controllare l'ultima app valida.
 
-### Scheda Impostazioni
+### Pagina Impostazioni
 - **Porta seriale**: `auto` o la porta COM dell'HC-05; *Riconnetti* forza una nuova ricerca.
 - **Avvio**: avvio automatico con Windows (chiave `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, nessun privilegio amministrativo) e avvio silenzioso nella tray.
 - **Display e risparmio energetico**: tempi di attenuazione, spegnimento display e deep sleep, luminosità, risparmio anche con USB. Inviati al device e salvati nella sua EEPROM.
 
-Le modifiche diventano effettive con **Salva configurazione**; *Annulla modifiche*
+Le modifiche diventano effettive con **Salva**; *Annulla modifiche*
 torna all'ultima configurazione salvata.
 
 ### Tray

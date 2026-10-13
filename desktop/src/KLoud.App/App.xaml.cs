@@ -88,6 +88,7 @@ public partial class App : Application
             args.Cancel = true;
             _window.Hide();
         };
+        _window.IsVisibleChanged += (_, args) => vm.SetAppsPolling((bool)args.NewValue);
 
         _host.Start();
         _connection.Start();
@@ -108,7 +109,6 @@ public partial class App : Application
         if (!_window.IsVisible) _window.Show();
         if (_window.WindowState == WindowState.Minimized) _window.WindowState = WindowState.Normal;
         _window.Activate();
-        if (_window.DataContext is MainViewModel vm) _ = vm.RefreshAppsAsync();
     }
 
     private void ExitApplication()

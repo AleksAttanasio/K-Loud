@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using System.Globalization;
+using KLoud.App.Behaviors;
 using KLoud.Core.Config;
 using KLoud.Core.Mixing;
 
@@ -14,21 +15,35 @@ public sealed class ChannelViewModel : ObservableObject
     private bool _acceleration;
     private bool _invert;
     private LongPressAction _longPress;
-    private string? _newApplication;
+    private readonly Func<string, AudioAppViewModel> _resolveApp;
 
     private string _liveName = "---";
     private int _liveVolume;
     private bool _liveAvailable;
     private bool _liveMuted;
 
-    public ChannelViewModel(int index)
+    /// <param name="resolveApp">Restituisce l'istanza condivisa (icona, nome) di un'app dato il nome processo.</param>
+    public ChannelViewModel(int index, Func<string, AudioAppViewModel> resolveApp)
     {
         Index = index;
-        Applications.CollectionChanged += (_, _) => Changed?.Invoke();
-        AddApplicationCommand = new RelayCommand(AddApplication, () => !string.IsNullOrWhiteSpace(NewApplication));
+        _resolveApp = resolveApp;
+        Applications.CollectionChanged += (_, _) =>
+        {
+            SyncAssignedApps();
+            Changed?.Invoke();
+        };
+        AcceptAppCommand = new RelayCommand(
+            p =>
+            {
+                if (p is not AppDropInfo info) return;
+                AcceptApp(info.ProcessName);
+                info.Source?.RemoveApp(info.ProcessName); // da un altro encoder: spostamento
+            },
+            p => p is AppDropInfo info && info.Source != this);
         RemoveApplicationCommand = new RelayCommand(p =>
         {
-            if (p is string name) Applications.Remove(name);
+            if (p is AudioAppViewModel app) RemoveApp(app.ProcessName);
+            else if (p is string name) RemoveApp(name);
         });
     }
 
@@ -39,9 +54,14 @@ public sealed class ChannelViewModel : ObservableObject
 
     public string Title => $"Encoder {Index + 1}";
 
+    /// <summary>Nomi processo assegnati (quelli salvati nella configurazione).</summary>
     public ObservableCollection<string> Applications { get; } = [];
 
-    public RelayCommand AddApplicationCommand { get; }
+    /// <summary>Le stesse app di <see cref="Applications"/>, con icona e nome, per la vista.</summary>
+    public ObservableCollection<AudioAppViewModel> AssignedApps { get; } = [];
+
+    /// <summary>Drop di un'app (dal pool o da un altro encoder) su questo encoder.</summary>
+    public RelayCommand AcceptAppCommand { get; }
 
     public RelayCommand RemoveApplicationCommand { get; }
 
@@ -52,11 +72,15 @@ public sealed class ChannelViewModel : ObservableObject
         {
             if (!SetProperty(ref _target, value)) return;
             OnPropertyChanged(nameof(IsApplications));
+            OnPropertyChanged(nameof(HasAssignedApps));
             Changed?.Invoke();
         }
     }
 
     public bool IsApplications => Target == TargetKind.Applications;
+
+    /// <summary>Mostra i chip delle app (solo in modalità "Applicazioni specifiche").</summary>
+    public bool HasAssignedApps => IsApplications && Applications.Count > 0;
 
     public string? Label
     {
@@ -107,13 +131,6 @@ public sealed class ChannelViewModel : ObservableObject
         }
     }
 
-    /// <summary>Testo della ComboBox modificabile per aggiungere un'app.</summary>
-    public string? NewApplication
-    {
-        get => _newApplication;
-        set => SetProperty(ref _newApplication, value);
-    }
-
     // --- Anteprima live -----------------------------------------------------
 
     public string LiveName
@@ -162,7 +179,6 @@ public sealed class ChannelViewModel : ObservableObject
         LongPress = c.LongPress;
         Applications.Clear();
         foreach (var app in c.Applications) Applications.Add(app);
-        NewApplication = null;
     }
 
     public ChannelConfig ToConfig() => new()
@@ -176,13 +192,25 @@ public sealed class ChannelViewModel : ObservableObject
         Applications = [.. Applications],
     };
 
-    private void AddApplication()
+    /// <summary>Assegna un'app: l'encoder passa ad "Applicazioni specifiche" se controllava altro.</summary>
+    public void AcceptApp(string processName)
     {
-        var name = AppConfig.NormalizeProcessName(NewApplication);
-        if (name.Length > 0 && !Applications.Contains(name, StringComparer.OrdinalIgnoreCase))
-        {
-            Applications.Add(name);
-        }
-        NewApplication = null;
+        var name = AppConfig.NormalizeProcessName(processName);
+        if (name.Length == 0) return;
+        Target = TargetKind.Applications;
+        if (!Applications.Contains(name, StringComparer.OrdinalIgnoreCase)) Applications.Add(name);
+    }
+
+    public void RemoveApp(string processName)
+    {
+        var existing = Applications.FirstOrDefault(a => string.Equals(a, processName, StringComparison.OrdinalIgnoreCase));
+        if (existing != null) Applications.Remove(existing);
+    }
+
+    private void SyncAssignedApps()
+    {
+        AssignedApps.Clear();
+        foreach (var name in Applications) AssignedApps.Add(_resolveApp(name));
+        OnPropertyChanged(nameof(HasAssignedApps));
     }
 }
