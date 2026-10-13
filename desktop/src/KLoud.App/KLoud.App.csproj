@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms solo per NotifyIcon (icona nella system tray). -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>K-Loud</AssemblyName>
+    <RootNamespace>KLoud.App</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>K-Loud</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Evita ambiguità fra i namespace WPF e WinForms negli using impliciti. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\KLoud.Core\KLoud.Core.csproj" />
+  </ItemGroup>
+
+</Project>
