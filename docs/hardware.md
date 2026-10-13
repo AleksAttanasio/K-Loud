@@ -55,7 +55,14 @@ flowchart LR
 
 ## Tabella dei collegamenti
 
+Gli schemi seguenti mostrano i collegamenti modulo per modulo. Legenda comune:
+filo **rosso** = 5V, **nero** = GND; un **pallino** indica un collegamento, un
+**ponticello** (archetto) due fili che si incrociano senza toccarsi. Le etichette
+sui pin del Nano evidenziate in giallo sono quelle usate nello schema.
+
 ### Encoder (KY-040)
+
+![Collegamento dei 4 encoder KY-040 al Nano](images/wiring-encoders.svg)
 
 | Encoder | CLK (A) | DT (B) | SW | + | GND |
 |---|---|---|---|---|---|
@@ -69,6 +76,8 @@ Il firmware attiva comunque i pull-up interni, quindi funzionano anche encoder
 contrario scambia CLK e DT, oppure usa *Inverti direzione* nell'app.
 
 ### I2C: TCA9548A e OLED
+
+![Collegamento del TCA9548A e dei 4 OLED](images/wiring-i2c.svg)
 
 | TCA9548A | Collegamento |
 |---|---|
@@ -87,6 +96,8 @@ Ogni OLED: VCC → 5V, GND → GND. I pull-up dei canali secondari sono quelli g
 presenti sui moduli OLED.
 
 ### Bluetooth HC-05
+
+![Collegamento dell'HC-05 con partitore su RXD e interruttore D13](images/wiring-hc05.svg)
 
 | HC-05 | Collegamento |
 |---|---|
@@ -119,6 +130,10 @@ il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo magg
 > (~2 mA). Per risparmiare puoi rimuoverlo o tagliarne la pista.
 
 ### Alimentazione
+
+![Catena di alimentazione: TP4056, load sharing, interruttore, MT3608](images/wiring-power.svg)
+
+![Partitori di misura su A6 (batteria) e A7 (USB)](images/wiring-sense.svg)
 
 | Da | A | Note |
 |---|---|---|
