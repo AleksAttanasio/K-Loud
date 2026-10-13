@@ -1,0 +1,23 @@
+# --- .NET ---
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.rsuser
+TestResults/
+publish/
+*.nupkg
+
+# --- Arduino / PlatformIO ---
+.pio/
+build/
+*.hex
+*.elf
+
+# --- IDE / OS ---
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
