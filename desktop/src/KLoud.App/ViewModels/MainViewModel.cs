@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Threading;
+using KLoud.App.Behaviors;
 using KLoud.Core.Audio;
 using KLoud.Core.Config;
 using KLoud.Core.Device;
@@ -22,6 +23,11 @@ public sealed class MainViewModel : ObservableObject
     private string? _connectedPort;
     private PowerMessage? _power;
     private string _statusMessage = string.Empty;
+    private readonly Dictionary<string, AudioAppViewModel> _apps = new(StringComparer.OrdinalIgnoreCase);
+    private readonly DispatcherTimer _appsTimer;
+    private bool _refreshingApps;
+    private bool _isSidebarCollapsed;
+    private int _selectedPage;
 
     public MainViewModel(AppConfig saved, MixerHost host, DeviceConnection connection)
     {
@@ -32,7 +38,7 @@ public sealed class MainViewModel : ObservableObject
 
         for (var i = 0; i < AppConfig.ChannelCount; i++)
         {
-            var ch = new ChannelViewModel(i);
+            var ch = new ChannelViewModel(i, GetApp);
             ch.Changed += MarkDirty;
             Channels.Add(ch);
         }
@@ -43,6 +49,18 @@ public sealed class MainViewModel : ObservableObject
         RefreshAppsCommand = new RelayCommand(async () => await RefreshAppsAsync());
         RefreshPortsCommand = new RelayCommand(RefreshPorts);
         ReconnectCommand = new RelayCommand(() => _connection.Reconnect());
+        ToggleSidebarCommand = new RelayCommand(() => IsSidebarCollapsed = !IsSidebarCollapsed);
+        // Un chip trascinato da un encoder sul pool viene rimosso dall'encoder.
+        ReturnToPoolCommand = new RelayCommand(
+            p =>
+            {
+                if (p is AppDropInfo { Source: { } source } info) source.RemoveApp(info.ProcessName);
+            },
+            p => p is AppDropInfo { Source: not null });
+
+        _appsTimer = new DispatcherTimer(TimeSpan.FromSeconds(2), DispatcherPriority.Background,
+            async (_, _) => await RefreshAppsAsync(), _dispatcher);
+        _appsTimer.Stop();
 
         LoadFrom(saved);
         RefreshPorts();
@@ -55,7 +73,8 @@ public sealed class MainViewModel : ObservableObject
 
     public SettingsViewModel Settings { get; } = new();
 
-    public ObservableCollection<AudioAppInfo> AvailableApps { get; } = [];
+    /// <summary>Pool: app che hanno attualmente una sessione audio.</summary>
+    public ObservableCollection<AudioAppViewModel> AvailableApps { get; } = [];
 
     public ObservableCollection<string> AvailablePorts { get; } = [];
 
@@ -63,7 +82,7 @@ public sealed class MainViewModel : ObservableObject
     [
         new(TargetKind.Master, "Volume generale"),
         new(TargetKind.ActiveApplication, "Applicazione attiva"),
-        new(TargetKind.Applications, "Applicazioni specifiche"),
+        new(TargetKind.Applications, "App specifiche"),
         new(TargetKind.Microphone, "Microfono"),
         new(TargetKind.SystemSounds, "Suoni di sistema"),
     ];
@@ -85,6 +104,34 @@ public sealed class MainViewModel : ObservableObject
     public RelayCommand RefreshPortsCommand { get; }
 
     public RelayCommand ReconnectCommand { get; }
+
+    public RelayCommand ToggleSidebarCommand { get; }
+
+    public RelayCommand ReturnToPoolCommand { get; }
+
+    public bool IsSidebarCollapsed
+    {
+        get => _isSidebarCollapsed;
+        set => SetProperty(ref _isSidebarCollapsed, value);
+    }
+
+    /// <summary>0 = Encoder, 1 = Impostazioni.</summary>
+    public int SelectedPage
+    {
+        get => _selectedPage;
+        set
+        {
+            if (!SetProperty(ref _selectedPage, value)) return;
+            OnPropertyChanged(nameof(PageTitle));
+            OnPropertyChanged(nameof(PageSubtitle));
+        }
+    }
+
+    public string PageTitle => SelectedPage == 0 ? "Encoder" : "Impostazioni";
+
+    public string PageSubtitle => SelectedPage == 0
+        ? "Scegli cosa controlla ogni manopola o trascina un'app dal pool"
+        : "Connessione, avvio e risparmio energetico del dispositivo";
 
     public string ConfigPath => ConfigStore.DefaultPath;
 
@@ -152,11 +199,64 @@ public sealed class MainViewModel : ObservableObject
             TrySave(_saved);
         });
 
+    /// <summary>Aggiorna periodicamente il pool solo mentre la finestra è visibile.</summary>
+    public void SetAppsPolling(bool enabled)
+    {
+        if (enabled)
+        {
+            _appsTimer.Start();
+            _ = RefreshAppsAsync();
+        }
+        else
+        {
+            _appsTimer.Stop();
+        }
+    }
+
     public async Task RefreshAppsAsync()
     {
-        var apps = await _host.InvokeAsync(m => m.GetAudioApps());
-        AvailableApps.Clear();
-        foreach (var app in apps) AvailableApps.Add(app);
+        if (_refreshingApps) return;
+        _refreshingApps = true;
+        try
+        {
+            var apps = await _host.InvokeAsync(m => m.GetAudioApps());
+            var running = new List<AudioAppViewModel>(apps.Count);
+            foreach (var info in apps)
+            {
+                var app = GetApp(info.ProcessName);
+                app.DisplayName = info.DisplayName;
+                app.Icon ??= AppIconCache.Get(info.ExecutablePath);
+                running.Add(app);
+            }
+            foreach (var app in _apps.Values) app.IsRunning = running.Contains(app);
+
+            // Aggiornamento in place: evita di ricreare le tile (e di interrompere un drag).
+            for (var i = AvailableApps.Count - 1; i >= 0; i--)
+            {
+                if (!running.Contains(AvailableApps[i])) AvailableApps.RemoveAt(i);
+            }
+            for (var i = 0; i < running.Count; i++)
+            {
+                var current = AvailableApps.IndexOf(running[i]);
+                if (current < 0) AvailableApps.Insert(i, running[i]);
+                else if (current != i) AvailableApps.Move(current, i);
+            }
+        }
+        finally
+        {
+            _refreshingApps = false;
+        }
+    }
+
+    /// <summary>Istanza condivisa fra pool ed encoder per un nome processo.</summary>
+    private AudioAppViewModel GetApp(string processName)
+    {
+        if (!_apps.TryGetValue(processName, out var app))
+        {
+            app = new AudioAppViewModel(AppConfig.NormalizeProcessName(processName));
+            _apps[processName] = app;
+        }
+        return app;
     }
 
     // --- Comandi ---------------------------------------------------------------

@@ -64,12 +64,12 @@ public sealed class TrayIcon : IDisposable
         {
             g.SmoothingMode = SmoothingMode.AntiAlias;
             g.Clear(Color.Transparent);
-            using var bg = new SolidBrush(Color.FromArgb(0x1E, 0x29, 0x3B));
+            using var bg = new SolidBrush(Color.FromArgb(0x16, 0x16, 0x16));
             using var path = RoundedRect(new Rectangle(0, 0, 31, 31), 7);
             g.FillPath(bg, path);
 
-            using var track = new Pen(Color.FromArgb(0x64, 0x74, 0x8B), 2);
-            using var knob = new SolidBrush(Color.FromArgb(0x38, 0xBD, 0xF8));
+            using var track = new Pen(Color.FromArgb(0x5A, 0x5A, 0x5A), 2);
+            using var knob = new SolidBrush(Color.FromArgb(0xFF, 0x6B, 0x00));
             int[] levels = [18, 9, 14, 6];
             for (var i = 0; i < 4; i++)
             {
