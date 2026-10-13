@@ -1,0 +1,84 @@
+# App desktop (Windows)
+
+App WPF in `desktop/` (.NET 10, Windows 10/11). Gira in background con un'icona
+nell'area di notifica, riceve gli eventi del device via Bluetooth e regola i
+volumi tramite le Core Audio API di Windows.
+
+## Compilazione
+
+Requisito: [.NET SDK 10](https://dotnet.microsoft.com/download).
+
+```bash
+dotnet build desktop/KLoud.sln
+```
+```bash
+dotnet test desktop/KLoud.sln
+```
+
+Eseguibile singolo, senza bisogno di installare il runtime .NET:
+
+```bash
+dotnet publish desktop/src/KLoud.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
+```
+
+Copia `publish/K-Loud.exe` in una cartella stabile (es. `%LOCALAPPDATA%\K-Loud`)
+**prima** di attivare l'avvio automatico: il registro punta al percorso dell'eseguibile.
+
+## Primo collegamento
+
+1. Accendi il device. In Windows: **Impostazioni → Bluetooth e dispositivi → Aggiungi dispositivo → Bluetooth**, scegli **K-Loud** (PIN impostato sull'HC-05, default `1234`).
+2. Windows crea due porte COM. Quella giusta è la porta **in uscita**: *Altre impostazioni Bluetooth → Porte COM*, riga "Uscita" con nome K-Loud.
+3. Avvia `K-Loud.exe`. Con la porta su `auto` l'app prova prima l'ultima porta funzionante, poi tutte le altre (invia `PING`, attende `PONG`). Per un collegamento più rapido imposta la porta esatta nel pannello **Impostazioni**.
+
+## Uso
+
+### Scheda Encoder
+Per ciascuno dei 4 encoder:
+
+| Opzione | Descrizione |
+|---|---|
+| **Controlla** | *Volume generale*, *Applicazione attiva*, *Applicazioni specifiche*, *Microfono*, *Suoni di sistema* |
+| **Applicazioni** | Solo per *Applicazioni specifiche*: una o più app (nome processo, es. `spotify`, `chrome`). Il menu propone le app che stanno riproducendo audio; con più app il volume viene applicato a tutte |
+| **Nome sul display** | Testo alternativo (max 16 caratteri) |
+| **Sensibilità** | Punti percentuali per scatto (0,5 – 10%) |
+| **Accelerazione** | Ruotando velocemente il passo aumenta fino a ×4 |
+| **Inverti direzione** | Per encoder montati al contrario |
+| **Pressione lunga** | Nessuna, Play/Pausa, Traccia successiva/precedente. La pressione breve fa sempre mute/unmute |
+
+L'anteprima nera mostra in tempo reale ciò che compare sull'OLED.
+
+**Applicazione attiva**: segue la finestra in primo piano, ma solo se quell'app ha
+una sessione audio. Passando a una finestra senza audio (es. Esplora risorse o la
+finestra di K-Loud stessa) l'encoder continua a controllare l'ultima app valida.
+
+### Scheda Impostazioni
+- **Porta seriale**: `auto` o la porta COM dell'HC-05; *Riconnetti* forza una nuova ricerca.
+- **Avvio**: avvio automatico con Windows (chiave `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, nessun privilegio amministrativo) e avvio silenzioso nella tray.
+- **Display e risparmio energetico**: tempi di attenuazione, spegnimento display e deep sleep, luminosità, risparmio anche con USB. Inviati al device e salvati nella sua EEPROM.
+
+Le modifiche diventano effettive con **Salva configurazione**; *Annulla modifiche*
+torna all'ultima configurazione salvata.
+
+### Tray
+- Chiudere la finestra **non** termina l'app: resta nell'area di notifica.
+- Click sull'icona: apre la finestra. Tasto destro: *Apri*, *Riconnetti dispositivo*, *Esci*.
+- Il tooltip mostra stato della connessione e batteria.
+- Avviare `K-Loud.exe` una seconda volta riapre la finestra dell'istanza già attiva.
+
+## File
+
+| Percorso | Contenuto |
+|---|---|
+| `%APPDATA%\K-Loud\config.json` | Configurazione (se corrotta viene salvata come `.bak` e si riparte dai default) |
+| `%APPDATA%\K-Loud\error.log` | Errori non gestiti |
+
+## Architettura
+
+| Componente | Ruolo |
+|---|---|
+| `KLoud.Core/Protocol` | Parser e writer del [protocollo](protocol.md) |
+| `KLoud.Core/Device/DeviceConnection` | Thread seriale: rilevamento porta, heartbeat `PING` ogni 5 s, riconnessione con backoff |
+| `KLoud.Core/Audio/CoreAudioBackend` | Volumi master/microfono e sessioni per applicazione (NAudio) |
+| `KLoud.Core/Mixing/Mixer` | Applica encoder e pulsanti, segue l'app attiva, invia al device solo i cambiamenti |
+| `KLoud.Core/Mixing/MixerHost` | Esegue il mixer su un thread MTA dedicato (oggetti COM sempre sullo stesso thread), tick ogni 250 ms |
+| `KLoud.App` | UI WPF (MVVM), tray icon, istanza singola, avvio automatico |
