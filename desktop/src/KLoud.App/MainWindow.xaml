@@ -1,0 +1,255 @@
+<Window x:Class="KLoud.App.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:KLoud.App.ViewModels"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
+        Title="K-Loud" Width="1040" Height="720" MinWidth="760" MinHeight="560"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBg}">
+
+    <DockPanel>
+        <!-- Intestazione: stato connessione e batteria -->
+        <Border DockPanel.Dock="Top" Background="{StaticResource HeaderBg}" Padding="18,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="K-Loud" FontSize="20" FontWeight="Bold" Foreground="White" />
+                    <TextBlock Text="mixer di volume Bluetooth" Foreground="#94A3B8" Margin="12,0,0,0"
+                               VerticalAlignment="Bottom" Padding="0,0,0,3" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="10" Height="10" Margin="0,0,8,0">
+                        <Ellipse.Style>
+                            <Style TargetType="Ellipse">
+                                <Setter Property="Fill" Value="#F87171" />
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsConnected}" Value="True">
+                                        <Setter Property="Fill" Value="#4ADE80" />
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Ellipse.Style>
+                    </Ellipse>
+                    <TextBlock Text="{Binding ConnectionText}" Foreground="White" />
+                    <TextBlock Text="{Binding BatteryText}" Foreground="#94A3B8" Margin="16,0,0,0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Barra inferiore: salvataggio configurazione -->
+        <Border DockPanel.Dock="Bottom" Background="{StaticResource CardBg}"
+                BorderBrush="{StaticResource CardBorder}" BorderThickness="0,1,0,0" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="{Binding StatusMessage}" VerticalAlignment="Center"
+                           Foreground="{StaticResource TextMuted}" />
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button Content="Annulla modifiche" Command="{Binding RevertCommand}" Margin="0,0,8,0" />
+                    <Button Content="Salva configurazione" Command="{Binding SaveCommand}" IsDefault="True"
+                            Background="{StaticResource Accent}" Foreground="White" BorderThickness="0" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TabControl Margin="10" Padding="4" BorderThickness="0" Background="Transparent">
+
+            <!-- ============================ ENCODER ============================ -->
+            <TabItem Header="Encoder">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding Channels}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="4" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate DataType="{x:Type vm:ChannelViewModel}">
+                                <Border Style="{StaticResource Card}">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Title}" Style="{StaticResource SectionTitle}" />
+
+                                        <!-- Anteprima del display OLED -->
+                                        <Border Background="Black" CornerRadius="4" Padding="8,6" Margin="0,4,0,0">
+                                            <StackPanel>
+                                                <Grid>
+                                                    <TextBlock Text="{Binding LiveName}" Foreground="#E0F2FE"
+                                                               FontFamily="Consolas" FontWeight="Bold" FontSize="13"
+                                                               TextTrimming="CharacterEllipsis" Margin="0,0,44,0" />
+                                                    <TextBlock Text="{Binding LiveVolumeText}" Foreground="#E0F2FE"
+                                                               FontFamily="Consolas" FontSize="11"
+                                                               HorizontalAlignment="Right" VerticalAlignment="Center" />
+                                                </Grid>
+                                                <ProgressBar Value="{Binding LiveVolume, Mode=OneWay}" Maximum="100"
+                                                             Height="10" Margin="0,6,0,0" Background="Black"
+                                                             BorderBrush="#E0F2FE" Foreground="#E0F2FE">
+                                                    <ProgressBar.Style>
+                                                        <Style TargetType="ProgressBar">
+                                                            <Style.Triggers>
+                                                                <DataTrigger Binding="{Binding LiveMuted}" Value="True">
+                                                                    <Setter Property="Opacity" Value="0.35" />
+                                                                </DataTrigger>
+                                                            </Style.Triggers>
+                                                        </Style>
+                                                    </ProgressBar.Style>
+                                                </ProgressBar>
+                                            </StackPanel>
+                                        </Border>
+
+                                        <TextBlock Text="Controlla" Style="{StaticResource FieldLabel}" />
+                                        <ComboBox ItemsSource="{Binding DataContext.TargetOptions, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                  DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                  SelectedValue="{Binding Target}" />
+
+                                        <!-- Applicazioni specifiche -->
+                                        <StackPanel Visibility="{Binding IsApplications, Converter={StaticResource BoolToVisibility}}">
+                                            <TextBlock Text="Applicazioni (nome processo)" Style="{StaticResource FieldLabel}" />
+                                            <ListBox ItemsSource="{Binding Applications}" Height="74"
+                                                     HorizontalContentAlignment="Stretch">
+                                                <ListBox.ItemTemplate>
+                                                    <DataTemplate>
+                                                        <Grid>
+                                                            <TextBlock Text="{Binding}" VerticalAlignment="Center" />
+                                                            <Button Content="✕" HorizontalAlignment="Right" Padding="4,0"
+                                                                    ToolTip="Rimuovi"
+                                                                    Command="{Binding DataContext.RemoveApplicationCommand, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                                    CommandParameter="{Binding}" />
+                                                        </Grid>
+                                                    </DataTemplate>
+                                                </ListBox.ItemTemplate>
+                                            </ListBox>
+                                            <Grid Margin="0,4,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <ComboBox IsEditable="True"
+                                                          ItemsSource="{Binding DataContext.AvailableApps, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                          TextSearch.TextPath="ProcessName"
+                                                          Text="{Binding NewApplication, UpdateSourceTrigger=PropertyChanged}"
+                                                          ToolTip="Scegli un'app che sta riproducendo audio oppure scrivi il nome del processo (es. spotify)">
+                                                    <ComboBox.ItemTemplate>
+                                                        <DataTemplate>
+                                                            <TextBlock>
+                                                                <Run Text="{Binding DisplayName, Mode=OneWay}" />
+                                                                <Run Text="{Binding ProcessName, Mode=OneWay, StringFormat=' ({0})'}" Foreground="Gray" />
+                                                            </TextBlock>
+                                                        </DataTemplate>
+                                                    </ComboBox.ItemTemplate>
+                                                </ComboBox>
+                                                <Button Grid.Column="1" Content="⟳" Margin="4,0,0,0" Padding="6,2"
+                                                        ToolTip="Aggiorna l'elenco delle app con audio attivo"
+                                                        Command="{Binding DataContext.RefreshAppsCommand, RelativeSource={RelativeSource AncestorType=Window}}" />
+                                                <Button Grid.Column="2" Content="Aggiungi" Margin="4,0,0,0" Padding="8,2"
+                                                        Command="{Binding AddApplicationCommand}" />
+                                            </Grid>
+                                        </StackPanel>
+
+                                        <TextBlock Text="Nome sul display (opzionale)" Style="{StaticResource FieldLabel}" />
+                                        <TextBox Text="{Binding Label, UpdateSourceTrigger=PropertyChanged}" MaxLength="16" />
+
+                                        <TextBlock Style="{StaticResource FieldLabel}">
+                                            <Run Text="Sensibilità: " /><Run Text="{Binding StepText, Mode=OneWay}" />
+                                        </TextBlock>
+                                        <Slider Minimum="0.5" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True"
+                                                TickPlacement="BottomRight" Value="{Binding StepPercent}" />
+                                        <CheckBox Content="Accelerazione (rotazione veloce)" IsChecked="{Binding Acceleration}" />
+                                        <CheckBox Content="Inverti direzione" IsChecked="{Binding Invert}" />
+
+                                        <TextBlock Text="Pressione lunga" Style="{StaticResource FieldLabel}" />
+                                        <ComboBox ItemsSource="{Binding DataContext.LongPressOptions, RelativeSource={RelativeSource AncestorType=Window}}"
+                                                  DisplayMemberPath="Label" SelectedValuePath="Value"
+                                                  SelectedValue="{Binding LongPress}" />
+                                        <TextBlock Text="Pressione breve: mute / unmute" Style="{StaticResource FieldLabel}" />
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+            </TabItem>
+
+            <!-- ========================== IMPOSTAZIONI ========================== -->
+            <TabItem Header="Impostazioni">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel MaxWidth="640" HorizontalAlignment="Left" DataContext="{Binding}">
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Connessione Bluetooth" Style="{StaticResource SectionTitle}" />
+                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextMuted}"
+                                           Text="Associa l'HC-05 (nome K-Loud) da Impostazioni di Windows → Bluetooth, poi scegli la sua porta COM in uscita oppure lascia 'auto' per cercarla automaticamente." />
+                                <TextBlock Text="Porta seriale" Style="{StaticResource FieldLabel}" />
+                                <StackPanel Orientation="Horizontal">
+                                    <ComboBox Width="160" IsEditable="True" ItemsSource="{Binding AvailablePorts}"
+                                              Text="{Binding Settings.PortName, UpdateSourceTrigger=PropertyChanged}" />
+                                    <Button Content="Aggiorna elenco" Margin="8,0,0,0" Command="{Binding RefreshPortsCommand}" />
+                                    <Button Content="Riconnetti" Margin="8,0,0,0" Command="{Binding ReconnectCommand}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Avvio" Style="{StaticResource SectionTitle}" />
+                                <CheckBox Content="Avvia K-Loud all'avvio di Windows" IsChecked="{Binding Settings.StartWithWindows}" />
+                                <CheckBox Content="All'avvio automatico resta solo nell'area di notifica"
+                                          IsChecked="{Binding Settings.StartMinimized}" />
+                                <TextBlock TextWrapping="Wrap" Style="{StaticResource FieldLabel}"
+                                           Text="Chiudendo la finestra K-Loud continua a funzionare in background: clicca l'icona vicino all'orologio per riaprirla, o usa il suo menu per uscire." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Display e risparmio energetico" Style="{StaticResource SectionTitle}" />
+                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextMuted}"
+                                           Text="Impostazioni salvate sul dispositivo. Il valore 0 disattiva il singolo timeout." />
+                                <Grid Margin="0,6,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="260" />
+                                        <ColumnDefinition Width="90" />
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition /><RowDefinition /><RowDefinition />
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="Attenua i display dopo (secondi)" VerticalAlignment="Center" />
+                                    <TextBox Grid.Column="1" Margin="0,3" Text="{Binding Settings.DimSeconds}" />
+                                    <TextBlock Grid.Row="1" Text="Spegni i display dopo (secondi)" VerticalAlignment="Center" />
+                                    <TextBox Grid.Row="1" Grid.Column="1" Margin="0,3" Text="{Binding Settings.OffSeconds}" />
+                                    <TextBlock Grid.Row="2" Text="Deep sleep se scollegato dopo (minuti)" VerticalAlignment="Center" />
+                                    <TextBox Grid.Row="2" Grid.Column="1" Margin="0,3" Text="{Binding Settings.SleepMinutes}" />
+                                </Grid>
+                                <TextBlock Style="{StaticResource FieldLabel}">
+                                    <Run Text="Luminosità (contrasto): " /><Run Text="{Binding Settings.Contrast, Mode=OneWay}" />
+                                </TextBlock>
+                                <Slider Minimum="1" Maximum="255" Value="{Binding Settings.Contrast}"
+                                        IsSnapToTickEnabled="True" TickFrequency="1" />
+                                <CheckBox Content="Applica il risparmio energetico anche con l'USB collegato"
+                                          IsChecked="{Binding Settings.EnergySaverOnUsb}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="Informazioni" Style="{StaticResource SectionTitle}" />
+                                <TextBlock TextWrapping="Wrap" Foreground="{StaticResource TextMuted}">
+                                    <Run Text="File di configurazione: " /><Run Text="{Binding ConfigPath, Mode=OneWay}" />
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
