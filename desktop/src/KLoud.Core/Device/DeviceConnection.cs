@@ -79,7 +79,7 @@ public sealed class DeviceConnection : IDeviceLink, IDisposable
             {
                 port.Write(line + "\n");
             }
-            catch (Exception ex) when (ex is IOException or InvalidOperationException or TimeoutException or UnauthorizedAccessException)
+            catch (Exception ex) when (IsPortError(ex))
             {
                 Debug.WriteLine($"K-Loud: write failed: {ex.Message}");
                 ClosePort();
@@ -99,6 +99,27 @@ public sealed class DeviceConnection : IDeviceLink, IDisposable
     }
 
     private void Run(CancellationToken ct)
+    {
+        // Rete di sicurezza: un errore imprevisto non deve terminare il thread
+        // (né l'applicazione), ma solo far ripartire la ricerca.
+        while (!ct.IsCancellationRequested)
+        {
+            try
+            {
+                RunLoop(ct);
+            }
+            catch (Exception ex)
+            {
+                Debug.WriteLine($"K-Loud: serial loop error: {ex}");
+                ClosePort();
+                CurrentPort = null;
+                SetState(ConnectionState.Disconnected, null);
+                WaitOrReconnect(MinBackoff, ct);
+            }
+        }
+    }
+
+    private void RunLoop(CancellationToken ct)
     {
         var backoff = MinBackoff;
         while (!ct.IsCancellationRequested)
@@ -189,8 +210,10 @@ public sealed class DeviceConnection : IDeviceLink, IDisposable
                 }
             }
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException or ArgumentException)
+        catch (Exception ex) when (IsPortError(ex) || ex is ArgumentException)
         {
+            // Es. porta BT di un altro dispositivo associato ma spento: la
+            // scrittura va in timeout.
             Debug.WriteLine($"K-Loud: {name} not available: {ex.Message}");
         }
 
@@ -218,7 +241,7 @@ public sealed class DeviceConnection : IDeviceLink, IDisposable
             catch (TimeoutException)
             {
             }
-            catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException)
+            catch (Exception ex) when (IsPortError(ex))
             {
                 break;
             }
@@ -261,11 +284,14 @@ public sealed class DeviceConnection : IDeviceLink, IDisposable
         {
             if (port.IsOpen) port.Close();
         }
-        catch (Exception ex) when (ex is IOException or InvalidOperationException or UnauthorizedAccessException)
+        catch (Exception ex) when (IsPortError(ex))
         {
         }
         port.Dispose();
     }
+
+    private static bool IsPortError(Exception ex) =>
+        ex is IOException or InvalidOperationException or UnauthorizedAccessException or TimeoutException;
 
     private void SetState(ConnectionState state, string? port)
     {
