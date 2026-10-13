@@ -18,6 +18,7 @@
     <!-- Evita ambiguità fra i namespace WPF e WinForms negli using impliciti. -->
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
+    <Using Include="System.IO" />
   </ItemGroup>
 
   <ItemGroup>
