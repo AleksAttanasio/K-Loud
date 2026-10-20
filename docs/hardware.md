@@ -227,3 +227,7 @@ giorni, scegli un boost a basso consumo a vuoto (es. TPS61023).
 | L'app non trova il device | HC-05 non a 38400 baud, porta COM "in entrata" invece di "in uscita", PIN errato |
 | "Batteria scarica" con batteria carica | Partitore su A6 assente o con valori diversi da 100k/100k |
 | Si riavvia girando gli encoder | Boost sottodimensionato o senza elettrolitico sul 5 V |
+| Nessun display, TCA9548A non risponde a 0x70 | SDA/SCL del Nano su pin sbagliati del modulo (es. SCL e RST): A4 → SDA, A5 → SCL |
+| Un display risponde a 0x3C ma resta nero | Modulo difettoso: scambialo con uno funzionante; se il problema lo segue, sostituiscilo |
+| I display si spengono poco dopo il collegamento al PC | Energy saver (attenuazione a 15 s, spegnimento a 60 s): il primo scatto di una manopola li riaccende; tempi modificabili nell'app |
+| Gli schermi non si attenuano mai | USB collegato al TP4056 (A7 alto): con l'USB l'energy saver è disattivato di default, attivalo nell'app se serve. Senza USB: partitore su A7 collegato al 5 V invece che a IN+ |
