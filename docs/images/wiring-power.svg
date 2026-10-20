@@ -197,6 +197,14 @@
 <circle cx="450" cy="268" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="450" cy="200" r="6" fill="#8a8a8a" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
 <circle cx="450" cy="410" r="6" fill="#222222" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
+<path d="M1000,410 L1000,450" fill="none" stroke="#9aa0a6" stroke-width="3"/>
+<circle cx="1000" cy="430" r="12" fill="#1f3b73" stroke="#0f2247" stroke-width="1.5"/>
+<path d="M989.1,425 A12,12 0 0 1 1010.9,425 Z" fill="#c9ccd1"/>
+<text x="1000" y="423" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328" text-anchor="middle" font-weight="bold">−</text>
+<circle cx="1000" cy="410" r="6" fill="#222222" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
+<circle cx="1000" cy="450" r="6" fill="#d62728" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="1018" y="434" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2328" text-anchor="start" font-weight="bold">220 µF</text>
+<text x="1018" y="446" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#57606a" text-anchor="start" font-weight="normal">10 V</text>
 <text x="118" y="280" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">USB-C</text>
 <text x="470.0" y="124" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">1N5817</text>
 <text x="424" y="164" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="bold">A</text>
@@ -224,5 +232,5 @@
 <text x="24" y="594" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">via Schottky; la batteria si carica.</text>
 <text x="24" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Senza USB: gate a GND (100 kΩ) → SYS dalla batteria.</text>
 <text x="24" y="628" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">IN+ va anche al partitore di A7, OUT+ a quello di A6.</text>
-<text x="24" y="645" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">220 µF fra 5V e GND vicino a HC-05 e OLED.</text>
+<text x="24" y="645" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">220 µF: + al 5V, striscia (−) a GND; montalo vicino a HC-05 e OLED.</text>
 </svg>
