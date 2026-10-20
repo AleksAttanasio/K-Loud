@@ -38,7 +38,7 @@ flowchart LR
 | 1 | Modulo caricatore **TP4056 USB-C con protezione** (6 pad: IN+, IN−, B+, B−, OUT+, OUT−) | Corrente di carica di default 1 A: con batterie < 1000 mAh sostituisci R_PROG |
 | 1 | Modulo boost **MT3608** | Da tarare a 5,0 V |
 | 2 | P-MOSFET logic level **AO3401** (SOT-23, su adattatore) | Uno per il load sharing, uno per spegnere l'HC-05 |
-| 1 | NPN **BC547** / 2N2222 | Pilota il MOSFET dell'HC-05 |
+| 1 | NPN **BC547** / 2N2222 | Pilota il MOSFET dell'HC-05. Attenzione alla piedinatura: BC547 è C-B-E, il 2N2222/PN2222 in TO-92 è E-B-C (lato piatto verso di te) |
 | 1 | Diodo Schottky **1N5817** (o SS34) | Load sharing |
 | 1 | Interruttore a slitta SPDT | |
 | 4 | Resistori 100 kΩ | Partitore batteria (2), pull-down gate load sharing (1), scorta |
@@ -55,7 +55,14 @@ flowchart LR
 
 ## Tabella dei collegamenti
 
+Gli schemi seguenti mostrano i collegamenti modulo per modulo. Legenda comune:
+filo **rosso** = 5V, **nero** = GND; un **pallino** indica un collegamento, un
+**ponticello** (archetto) due fili che si incrociano senza toccarsi. Le etichette
+sui pin del Nano evidenziate in giallo sono quelle usate nello schema.
+
 ### Encoder (KY-040)
+
+![Collegamento dei 4 encoder KY-040 al Nano](images/wiring-encoders.svg)
 
 | Encoder | CLK (A) | DT (B) | SW | + | GND |
 |---|---|---|---|---|---|
@@ -69,6 +76,8 @@ Il firmware attiva comunque i pull-up interni, quindi funzionano anche encoder
 contrario scambia CLK e DT, oppure usa *Inverti direzione* nell'app.
 
 ### I2C: TCA9548A e OLED
+
+![Collegamento del TCA9548A e dei 4 OLED](images/wiring-i2c.svg)
 
 | TCA9548A | Collegamento |
 |---|---|
@@ -87,6 +96,8 @@ Ogni OLED: VCC → 5V, GND → GND. I pull-up dei canali secondari sono quelli g
 presenti sui moduli OLED.
 
 ### Bluetooth HC-05
+
+![Collegamento dell'HC-05 con partitore su RXD e interruttore D13](images/wiring-hc05.svg)
 
 | HC-05 | Collegamento |
 |---|---|
@@ -120,6 +131,10 @@ il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo magg
 
 ### Alimentazione
 
+![Catena di alimentazione: TP4056, load sharing, interruttore, MT3608](images/wiring-power.svg)
+
+![Partitori di misura su A6 (batteria) e A7 (USB)](images/wiring-sense.svg)
+
 | Da | A | Note |
 |---|---|---|
 | Batteria + / − | TP4056 B+ / B− | |
@@ -128,7 +143,7 @@ il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo magg
 | Catodo Schottky | Nodo **SYS** | |
 | TP4056 OUT+ | **Drain** P-MOSFET load sharing (AO3401) | Batteria protetta |
 | **Source** P-MOSFET | Nodo **SYS** | |
-| **Gate** P-MOSFET | TP4056 IN+ e 100 kΩ verso GND | USB presente → MOSFET spento |
+| **Gate** P-MOSFET | TP4056 IN+ e 100 kΩ verso GND | USB presente → MOSFET spento. Il 100 kΩ va al GND comune (OUT−), non a IN− |
 | Nodo SYS | Interruttore → MT3608 VIN+ | |
 | MT3608 VOUT+ | **Pin 5V del Nano** (non VIN!) e rail 5 V | Tarato a 5,0 V |
 | TP4056 OUT− / MT3608 GND | GND comune | |
