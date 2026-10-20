@@ -45,7 +45,7 @@ flowchart LR
 | 4 | Resistori 10 kΩ | Partitore USB (2), pull-up gate HC-05 (1), base NPN (1) |
 | 1 | Resistore 1 kΩ + 1 resistore 2,2 kΩ (o 2× 1 kΩ in serie) | Partitore 5 V → 3,3 V sulla RX dell'HC-05 |
 | 2 | Condensatori ceramici 100 nF | Filtro su A6 e A7 |
-| 1 | Elettrolitico 220 µF 10 V | Sul rail 5 V, vicino a HC-05 e OLED |
+| 1 | Elettrolitico 220 µF 10 V | Riserva sul rail 5 V: assorbe i picchi dell'HC-05 (in trasmissione e all'accensione via MOSFET) ed evita reset del Nano. Polarizzato: striscia (−) a GND |
 | — | Millefori, cavetti Dupont, connettori JST, viti, 4 manopole, contenitore (es. stampato 3D) | |
 
 > **Alternativa più semplice per l'alimentazione**: un modulo tipo *Adafruit PowerBoost 1000C*
@@ -147,6 +147,7 @@ il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo magg
 | Nodo SYS | Interruttore → MT3608 VIN+ | |
 | MT3608 VOUT+ | **Pin 5V del Nano** (non VIN!) e rail 5 V | Tarato a 5,0 V |
 | TP4056 OUT− / MT3608 GND | GND comune | |
+| Elettrolitico 220 µF | + al rail 5 V, − (striscia) a GND | Il più vicino possibile a HC-05 e OLED |
 | TP4056 OUT+ → 100 kΩ → **A6** → 100 kΩ → GND | Misura batteria | + 100 nF fra A6 e GND |
 | TP4056 IN+ → 10 kΩ → **A7** → 10 kΩ → GND | Rileva USB/ricarica | + 100 nF fra A7 e GND |
 
