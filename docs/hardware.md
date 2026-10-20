@@ -1,5 +1,8 @@
 # Hardware e cablaggio
 
+Questa guida descrive la variante con **Arduino Nano + HC-05**. Per la variante
+con **ESP32-C3 SuperMini** e Bluetooth LE integrato vedi [hardware-esp32c3.md](hardware-esp32c3.md).
+
 ## Panoramica
 
 ```mermaid

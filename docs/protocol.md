@@ -1,9 +1,15 @@
 # Protocollo seriale K-Loud
 
-Il device (Arduino Nano + HC-05) e l'app desktop comunicano tramite il profilo
-Bluetooth SPP: su Windows l'HC-05 appare come porta COM.
+Il device e l'app desktop si scambiano righe di testo. Il trasporto dipende
+dalla variante hardware:
 
-- Baud rate HC-05 ↔ Nano: **38400 8N1**
+- **Arduino Nano + HC-05**: profilo Bluetooth SPP, su Windows l'HC-05 appare
+  come porta COM. Baud rate HC-05 ↔ Nano: **38400 8N1**.
+- **ESP32-C3**: Bluetooth Low Energy, servizio Nordic UART (vedi
+  [Trasporto BLE](#trasporto-ble-esp32-c3)).
+
+I messaggi sono identici nelle due varianti:
+
 - Messaggi in **ASCII**, uno per riga, terminati da `\n` (il `\r` viene ignorato)
 - Lunghezza massima di una riga: **31 caratteri** (escluso `\n`); righe più lunghe vengono scartate
 - Indice canale `<i>`: **1..4** (encoder/display da sinistra a destra)
@@ -30,7 +36,7 @@ Bluetooth SPP: su Windows l'HC-05 appare come porta COM.
 | `PING` | `PING` | Keep-alive / rilevamento device. Risposta: `PONG`. |
 | `N<i>:<nome>` | `N1:Spotify` | Nome mostrato sul display `<i>` (max 16 caratteri ASCII stampabili). |
 | `V<i>:<vol>:<mute>` | `V1:65:0` | Volume 0..100 e stato mute (0/1). `vol = -1` indica target non disponibile (es. app non in esecuzione). |
-| `C:<dim>:<off>:<sleep>:<contrast>:<usbSaver>` | `C:15:60:10:200:0` | Configurazione energy saver: secondi prima dell'attenuazione, secondi prima dello spegnimento display, minuti prima del deep sleep, contrasto 1..255, `usbSaver` = 1 per applicare i timeout anche con USB collegato. `0` disabilita il singolo timeout. Salvata in EEPROM. |
+| `C:<dim>:<off>:<sleep>:<contrast>:<usbSaver>` | `C:15:60:10:200:0` | Configurazione energy saver: secondi prima dell'attenuazione, secondi prima dello spegnimento display, minuti prima del deep sleep, contrasto 1..255, `usbSaver` = 1 per applicare i timeout anche con USB collegato. `0` disabilita il singolo timeout. Salvata in EEPROM (Nano) o nella NVS (ESP32-C3). |
 
 ## Sequenza tipica
 
@@ -48,3 +54,25 @@ PC  → V1:44:0         (il PC applica e conferma il nuovo volume)
 
 La sensibilità degli encoder (passo % per scatto, accelerazione, inversione)
 è gestita interamente dall'app desktop: il device invia solo gli scatti.
+
+## Trasporto BLE (ESP32-C3)
+
+La variante ESP32-C3 espone come **K-Loud** il servizio *Nordic UART Service*
+(NUS), lo standard di fatto per una seriale su BLE:
+
+| | UUID | Proprietà |
+|---|---|---|
+| Servizio | `6E400001-B5A3-F393-E0A9-E50E24DCCA9E` | |
+| RX (PC → device) | `6E400002-B5A3-F393-E0A9-E50E24DCCA9E` | Write, Write Without Response |
+| TX (device → PC) | `6E400003-B5A3-F393-E0A9-E50E24DCCA9E` | Notify |
+
+- Il PC si abbona alle notifiche di TX (scrivendo il descrittore CCCD) e scrive
+  le righe su RX. Una riga può arrivare spezzata su più scritture o notifiche:
+  il ricevente deve accumulare i byte fino a `\n`, come sulla seriale.
+- Il device invia notifiche da al massimo **20 byte** (MTU di default), quindi
+  funziona senza negoziare un MTU più grande.
+- Dopo la connessione il device attende il primo messaggio del PC (di solito
+  `PING`) e risponde con `HELLO`, come nella variante seriale.
+- Alla disconnessione il device torna subito in advertising. In deep sleep non è
+  visibile: si risveglia ruotando un encoder.
+- Non è richiesto l'accoppiamento (pairing): il device accetta un PC alla volta.
