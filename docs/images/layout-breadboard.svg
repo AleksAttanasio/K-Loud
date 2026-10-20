@@ -1375,10 +1375,6 @@
 <circle cx="1270" cy="436" r="3.5" fill="#d4af37"/>
 <text x="1270" y="429" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">D</text>
 <path d="M1230,396 L1250,396" stroke="#9aa0a6" stroke-width="3" fill="none"/>
-<circle cx="1250" cy="396" r="8" fill="#1c1c1c"/>
-<circle cx="1250" cy="396" r="8" fill="none" stroke="#cfd3d8" stroke-width="2.5" stroke-dasharray="8 42"/>
-<circle cx="1230" cy="396" r="2.5" fill="#9aa0a6"/>
-<text x="1250" y="399" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">K</text>
 <line x1="1150" y1="476" x2="1230" y2="476" stroke="#9aa0a6" stroke-width="3"/>
 <rect x="1167.0" y="467" width="46" height="18" rx="8" fill="#e6cfa0" stroke="#a48a5a" stroke-width="1.5"/>
 <rect x="1176.0" y="467" width="4" height="18" fill="#8b4513"/>
@@ -1664,7 +1660,13 @@
 <text x="1185" y="660.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold"></text>
 <text x="1182" y="660.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10k</text>
 <text x="1250.0" y="460" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">AO3401</text>
-<text x="1240" y="382.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1N5817</text>
+<circle cx="1230" cy="396" r="3" fill="#9aa0a6"/><circle cx="1250" cy="396" r="3" fill="#9aa0a6"/>
+<rect x="1223.0" y="374.0" width="34" height="14" rx="3" fill="#1c1c1c"/>
+<rect x="1247.0" y="374.0" width="6" height="14" fill="#cfd3d8"/>
+<path d="M1230,396 L1230,381.0 M1250,396 L1250,381.0" stroke="#9aa0a6" stroke-width="2.5" fill="none"/>
+<text x="1230" y="412" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">A</text>
+<text x="1250" y="412" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">K</text>
+<text x="1262" y="385" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1N5817 (D1)</text>
 <text x="1190.0" y="461" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold"></text>
 <text x="1190.0" y="463" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100 kΩ</text>
 <text x="110" y="68" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Encoder 3</text>
