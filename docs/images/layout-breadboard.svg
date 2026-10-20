@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1226" viewBox="0 0 1400 1226">
-<title>Prototipo su breadboard (alimentato dall&#x27;USB del Nano)</title>
+<title>Prototipo su breadboard (con batteria e alimentazione)</title>
 <rect x="0" y="0" width="1400" height="1226" rx="12" fill="#ffffff"/>
 <rect x="0.5" y="0.5" width="1399" height="1225" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">Prototipo su breadboard (alimentato dall'USB del Nano)</text>
+<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">Prototipo su breadboard (con batteria e alimentazione)</text>
 <rect x="42.0" y="310.0" width="1300.0" height="430.0" rx="10" fill="#f4f1ea" stroke="#c9c2b3" stroke-width="2"/>
 <rect x="50.0" y="500.0" width="1284.0" height="12" fill="#e3ddd0"/>
 <line x1="60.0" y1="327" x2="1324.0" y2="327" stroke="#d62728" stroke-width="2"/>
@@ -1037,6 +1037,45 @@
 <text x="870" y="383" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">VCC</text>
 <rect x="885" y="391" width="10" height="10" fill="#1a1a1a"/>
 <text x="890" y="383" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">EN</text>
+<rect x="940" y="66" width="200" height="82" rx="6" fill="#1f5fae" stroke="#00000066" stroke-width="2"/>
+<text x="1040.0" y="85" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">TP4056 + DW01</text>
+<rect x="964" y="130" width="12" height="12" fill="#1a1a1a"/><rect x="967.5" y="133.5" width="5" height="5" fill="#d4af37"/>
+<text x="970" y="126" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">IN+</text>
+<rect x="988" y="130" width="12" height="12" fill="#1a1a1a"/><rect x="991.5" y="133.5" width="5" height="5" fill="#d4af37"/>
+<text x="994" y="126" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">IN−</text>
+<rect x="1024" y="130" width="12" height="12" fill="#1a1a1a"/><rect x="1027.5" y="133.5" width="5" height="5" fill="#d4af37"/>
+<text x="1030" y="126" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">B+</text>
+<rect x="1048" y="130" width="12" height="12" fill="#1a1a1a"/><rect x="1051.5" y="133.5" width="5" height="5" fill="#d4af37"/>
+<text x="1054" y="126" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">B−</text>
+<rect x="1084" y="130" width="12" height="12" fill="#1a1a1a"/><rect x="1087.5" y="133.5" width="5" height="5" fill="#d4af37"/>
+<text x="1090" y="126" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">OUT+</text>
+<rect x="1108" y="130" width="12" height="12" fill="#1a1a1a"/><rect x="1111.5" y="133.5" width="5" height="5" fill="#d4af37"/>
+<text x="1114" y="126" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">OUT−</text>
+<rect x="920" y="84" width="34" height="36" rx="8" fill="#c9ccd1" stroke="#7d8288" stroke-width="2"/>
+<rect x="1170" y="58" width="180" height="46" rx="6" fill="#2b3a4a" stroke="#00000066" stroke-width="2"/>
+<text x="1260.0" y="77" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">LiPo 1S 3,7 V</text>
+<rect x="1194" y="86" width="12" height="12" fill="#1a1a1a"/><rect x="1197.5" y="89.5" width="5" height="5" fill="#d4af37"/>
+<text x="1200" y="82" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">+</text>
+<rect x="1314" y="86" width="12" height="12" fill="#1a1a1a"/><rect x="1317.5" y="89.5" width="5" height="5" fill="#d4af37"/>
+<text x="1320" y="82" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">−</text>
+<rect x="1170" y="118" width="120" height="62" rx="6" fill="#3a3f45" stroke="#00000066" stroke-width="2"/>
+<text x="1230.0" y="137" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Interruttore</text>
+<rect x="1184" y="162" width="12" height="12" fill="#1a1a1a"/><rect x="1187.5" y="165.5" width="5" height="5" fill="#d4af37"/>
+<text x="1190" y="158" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">OFF</text>
+<rect x="1224" y="162" width="12" height="12" fill="#1a1a1a"/><rect x="1227.5" y="165.5" width="5" height="5" fill="#d4af37"/>
+<text x="1230" y="158" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">C</text>
+<rect x="1264" y="162" width="12" height="12" fill="#1a1a1a"/><rect x="1267.5" y="165.5" width="5" height="5" fill="#d4af37"/>
+<text x="1270" y="158" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">ON</text>
+<rect x="1170" y="192" width="200" height="72" rx="6" fill="#1f5fae" stroke="#00000066" stroke-width="2"/>
+<text x="1270.0" y="211" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">MT3608 → 5,0 V</text>
+<rect x="1188" y="246" width="12" height="12" fill="#1a1a1a"/><rect x="1191.5" y="249.5" width="5" height="5" fill="#d4af37"/>
+<text x="1194" y="242" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">VIN+</text>
+<rect x="1212" y="246" width="12" height="12" fill="#1a1a1a"/><rect x="1215.5" y="249.5" width="5" height="5" fill="#d4af37"/>
+<text x="1218" y="242" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">VIN−</text>
+<rect x="1316" y="246" width="12" height="12" fill="#1a1a1a"/><rect x="1319.5" y="249.5" width="5" height="5" fill="#d4af37"/>
+<text x="1322" y="242" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">VOUT+</text>
+<rect x="1340" y="246" width="12" height="12" fill="#1a1a1a"/><rect x="1343.5" y="249.5" width="5" height="5" fill="#d4af37"/>
+<text x="1346" y="242" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">VOUT−</text>
 <rect x="40" y="76" width="140" height="120" rx="6" fill="#1b1b1b" stroke="#00000066" stroke-width="2"/>
 <circle cx="49" cy="85" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <circle cx="171" cy="85" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
@@ -1325,8 +1364,51 @@
 <path d="M1130,536 L1130,514.0 L1017,514.0 A7,7 0 0 0 1003,514.0 L797,514.0 A7,7 0 0 0 783,514.0 L450,514.0 L450,648.0 L377,648.0 A7,7 0 0 0 363,648.0 L337,648.0 A7,7 0 0 0 323,648.0 L290,648.0 L290,596" fill="none" stroke="#1f77b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1170,536 L1170,498.0 L1017,498.0 A7,7 0 0 0 1003,498.0 L797,498.0 A7,7 0 0 0 783,498.0 L470,498.0 L470,507.0 A7,7 0 0 0 470,521.0 L470,634.0 L457,634.0 A7,7 0 0 0 443,634.0 L377,634.0 A7,7 0 0 0 363,634.0 L337,634.0 A7,7 0 0 0 323,634.0 L310,634.0 L310,596" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1170,536 L1170,498.0 L1017,498.0 A7,7 0 0 0 1003,498.0 L797,498.0 A7,7 0 0 0 783,498.0 L470,498.0 L470,507.0 A7,7 0 0 0 470,521.0 L470,634.0 L457,634.0 A7,7 0 0 0 443,634.0 L377,634.0 A7,7 0 0 0 363,634.0 L337,634.0 A7,7 0 0 0 323,634.0 L310,634.0 L310,596" fill="none" stroke="#2ca02c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
-<circle cx="1210" cy="616" r="7" fill="none" stroke="#ff7f0e" stroke-width="2" stroke-dasharray="3 2"/>
-<circle cx="1250" cy="616" r="7" fill="none" stroke="#ff7f0e" stroke-width="2" stroke-dasharray="3 2"/>
+<path d="M1150,396 L1150,356" fill="none" stroke="#777777" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1150,396 L1150,356" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1219" y="406" width="62" height="40" rx="3" fill="#2b7a3d" fill-opacity="0.92" stroke="#1b4d27"/>
+<rect x="1242.0" y="412" width="16" height="10" fill="#151515"/>
+<circle cx="1230" cy="436" r="3.5" fill="#d4af37"/>
+<text x="1230" y="429" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">G</text>
+<circle cx="1250" cy="436" r="3.5" fill="#d4af37"/>
+<text x="1250" y="429" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">S</text>
+<circle cx="1270" cy="436" r="3.5" fill="#d4af37"/>
+<text x="1270" y="429" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">D</text>
+<path d="M1230,396 L1250,396" stroke="#9aa0a6" stroke-width="3" fill="none"/>
+<circle cx="1250" cy="396" r="8" fill="#1c1c1c"/>
+<circle cx="1250" cy="396" r="8" fill="none" stroke="#cfd3d8" stroke-width="2.5" stroke-dasharray="8 42"/>
+<circle cx="1230" cy="396" r="2.5" fill="#9aa0a6"/>
+<text x="1250" y="399" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">K</text>
+<line x1="1150" y1="476" x2="1230" y2="476" stroke="#9aa0a6" stroke-width="3"/>
+<rect x="1167.0" y="467" width="46" height="18" rx="8" fill="#e6cfa0" stroke="#a48a5a" stroke-width="1.5"/>
+<rect x="1176.0" y="467" width="4" height="18" fill="#8b4513"/>
+<rect x="1184.0" y="467" width="4" height="18" fill="#000"/>
+<rect x="1192.0" y="467" width="4" height="18" fill="#ffd700"/>
+<rect x="1204.0" y="467" width="4" height="18" fill="#d4af37"/>
+<path d="M1230,416 L1200.0,416 L1200.0,469 A7,7 0 0 0 1200.0,483 L1200.0,506.0 L1250,506.0 L1250,536" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1230,416 L1200.0,416 L1200.0,469 A7,7 0 0 0 1200.0,483 L1200.0,506.0 L1250,506.0 L1250,536" fill="none" stroke="#ff7f0e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1270,416 L1280.0,416 L1280.0,522.0 L1257,522.0 A7,7 0 0 0 1243,522.0 L1210,522.0 L1210,536" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1270,416 L1280.0,416 L1280.0,522.0 L1257,522.0 A7,7 0 0 0 1243,522.0 L1210,522.0 L1210,536" fill="none" stroke="#b8860b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1200,92 C1200,131.6 1030,96.4 1030,136" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M1200,92 C1200,131.6 1030,96.4 1030,136" fill="none" stroke="#d62728" stroke-width="3" stroke-linecap="round"/>
+<path d="M1320,92 C1320,131.6 1054,96.4 1054,136" fill="none" stroke="#777777" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M1320,92 C1320,131.6 1054,96.4 1054,136" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round"/>
+<path d="M970,136 C970,296.0 1230,296.0 1230,456" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M970,136 C970,296.0 1230,296.0 1230,456" fill="none" stroke="#ff7f0e" stroke-width="3" stroke-linecap="round"/>
+<path d="M1090,136 C1090,296.0 1270,296.0 1270,456" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M1090,136 C1090,296.0 1270,296.0 1270,456" fill="none" stroke="#b8860b" stroke-width="3" stroke-linecap="round"/>
+<path d="M1114,136 C1114,246.0 1190,246.0 1190,356" fill="none" stroke="#777777" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M1114,136 C1114,246.0 1190,246.0 1190,356" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round"/>
+<path d="M1250,456 C1250,312.0 1230,312.0 1230,168" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M1250,456 C1250,312.0 1230,312.0 1230,168" fill="none" stroke="#9467bd" stroke-width="3" stroke-linecap="round"/>
+<path d="M1270,168 C1270,235.2 1194,184.8 1194,252" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M1270,168 C1270,235.2 1194,184.8 1194,252" fill="none" stroke="#9467bd" stroke-width="3" stroke-linecap="round"/>
+<path d="M1218,252 C1218,304.0 1230,304.0 1230,356" fill="none" stroke="#777777" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M1218,252 C1218,304.0 1230,304.0 1230,356" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round"/>
+<path d="M1322,252 C1322,294.0 1270,294.0 1270,336" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M1322,252 C1322,294.0 1270,294.0 1270,336" fill="none" stroke="#d62728" stroke-width="3" stroke-linecap="round"/>
+<path d="M1346,252 C1346,304.0 1250,304.0 1250,356" fill="none" stroke="#777777" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
+<path d="M1346,252 C1346,304.0 1250,304.0 1250,356" fill="none" stroke="#222222" stroke-width="3" stroke-linecap="round"/>
 <path d="M158,186 C158,291.0 150,291.0 150,396" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
 <path d="M158,186 C158,291.0 150,291.0 150,396" fill="none" stroke="#f2c200" stroke-width="3" stroke-linecap="round"/>
 <path d="M134,186 C134,291.0 130,291.0 130,396" fill="none" stroke="#000000" stroke-opacity="0.35" stroke-width="5" stroke-linecap="round"/>
@@ -1447,6 +1529,32 @@
 <circle cx="290" cy="596" r="3.2" fill="#1f77b4" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="1170" cy="536" r="3.2" fill="#2ca02c" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="310" cy="596" r="3.2" fill="#2ca02c" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1150" cy="396" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1150" cy="356" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1230" cy="416" r="3.2" fill="#ff7f0e" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1250" cy="536" r="3.2" fill="#ff7f0e" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1270" cy="416" r="3.2" fill="#b8860b" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1210" cy="536" r="3.2" fill="#b8860b" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1200" cy="92" r="3.2" fill="#d62728" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1030" cy="136" r="3.2" fill="#d62728" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1320" cy="92" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1054" cy="136" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="970" cy="136" r="3.2" fill="#ff7f0e" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1230" cy="456" r="3.2" fill="#ff7f0e" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1090" cy="136" r="3.2" fill="#b8860b" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1270" cy="456" r="3.2" fill="#b8860b" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1114" cy="136" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1190" cy="356" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1250" cy="456" r="3.2" fill="#9467bd" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1230" cy="168" r="3.2" fill="#9467bd" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1270" cy="168" r="3.2" fill="#9467bd" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1194" cy="252" r="3.2" fill="#9467bd" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1218" cy="252" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1230" cy="356" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1322" cy="252" r="3.2" fill="#d62728" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1270" cy="336" r="3.2" fill="#d62728" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1346" cy="252" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="1250" cy="356" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="158" cy="186" r="3.2" fill="#f2c200" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="150" cy="396" r="3.2" fill="#f2c200" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="134" cy="186" r="3.2" fill="#1f77b4" stroke="#000" stroke-opacity="0.5"/>
@@ -1555,8 +1663,10 @@
 <text x="1210.0" y="563" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10 kΩ</text>
 <text x="1185" y="660.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold"></text>
 <text x="1182" y="660.0" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328" text-anchor="start" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">10k</text>
-<text x="1210" y="646.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#ff7f0e" text-anchor="middle" font-weight="bold">OUT+</text>
-<text x="1250" y="646.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#ff7f0e" text-anchor="middle" font-weight="bold">IN+</text>
+<text x="1250.0" y="460" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">AO3401</text>
+<text x="1240" y="382.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">1N5817</text>
+<text x="1190.0" y="461" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold"></text>
+<text x="1190.0" y="463" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">100 kΩ</text>
 <text x="110" y="68" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Encoder 3</text>
 <text x="300" y="68" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Encoder 2</text>
 <text x="490" y="68" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328" text-anchor="middle" font-weight="bold">Encoder 1</text>
@@ -1565,7 +1675,7 @@
 <text x="930" y="1154" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 2</text>
 <text x="1100" y="1154" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 3</text>
 <text x="1270" y="1154" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 4</text>
-<text x="24" y="1182" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Rosso = 5V · nero = GND · sui binari + rosso e − blu. Prima prova senza batteria: tutto è alimentato dall'USB del Nano.</text>
-<text x="24" y="1199" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">○ arancioni: ingressi dei partitori, da collegare a OUT+ e IN+ del TP4056 solo quando aggiungi la batteria (senza, la misura viene ignorata).</text>
+<text x="24" y="1182" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Rosso = 5V · nero = GND · sui binari + rosso e − blu. Prima prova: batteria scollegata e interruttore OFF, alimentazione dall'USB del Nano.</text>
+<text x="24" y="1199" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Poi tara l'MT3608 a 5,0 V da solo, collegalo e solo alla fine la LiPo. Non lasciare il prototipo in carica incustodito: i contatti della breadboard non sono affidabili.</text>
 <text x="24" y="1216" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Binari interrotti a metà? Aggiungi un ponticello fra le due metà. Controlla la piedinatura G-S-D del tuo adattatore SOT-23.</text>
 </svg>

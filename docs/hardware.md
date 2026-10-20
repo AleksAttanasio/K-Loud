@@ -183,20 +183,22 @@ così il 5 V arriva solo dall'USB del Nano.
 
 ## Breadboard e millefori
 
-Due disposizioni pronte, con le stesse posizioni: prima il prototipo su
-breadboard senza batteria, poi la versione definitiva saldata. Le connessioni di
-entrambi i disegni sono state verificate in automatico contro lo schema elettrico
-(36 reti nel prototipo, 40 nella versione con batteria). Righe a–j e colonne
+Due disposizioni pronte, con le stesse posizioni e lo stesso circuito completo
+(batteria e alimentazione comprese): il prototipo su breadboard e la versione
+definitiva saldata. Le connessioni di entrambi i disegni sono state verificate in
+automatico contro lo schema elettrico (40 reti). Righe a–j e colonne
 1–63 come sono stampate su una breadboard da 830 fori.
 
-### Prototipo su breadboard (senza batteria)
+### Prototipo su breadboard
 
 ![Disposizione su breadboard da 830 fori](images/layout-breadboard.svg)
 
-Tutto è alimentato dall'**USB del Nano**: la LiPo e la sezione di carica non si
-montano su breadboard, dove contatti incerti e cortocircuiti accidentali con una
-batteria sono un rischio. Così provi display, encoder e Bluetooth senza pericoli;
-la misura della batteria resta a 0 V e il firmware la ignora.
+Monta tutto ma **collega la LiPo per ultima**. Prima prova con batteria
+scollegata e interruttore su OFF: il circuito è alimentato dall'USB del Nano e
+puoi controllare display, encoder e Bluetooth senza rischi. Poi tara l'MT3608 a
+5,0 V da solo, collegalo, e solo alla fine collega la batteria. I contatti di una
+breadboard non sono affidabili: con la LiPo collegata non lasciare il prototipo
+in carica incustodito.
 
 | Componente | Posizione |
 |---|---|
@@ -244,27 +246,7 @@ Moduli esterni con cavetti Dupont maschio-femmina:
 | TCA9548A | SDA j10 · SCL j11 · VIN binario + inf. col. 20 · GND, A0, A1, A2 binario − inf. col. 22, 24, 26, 28 |
 | OLED 1–4 | SDA/SCL ai pin SDn/SCn del TCA9548A (femmina-femmina); VCC binario + inf. col. 35, 43, 52, 60; GND binario − inf. col. 34, 42, 51, 59 |
 
-I fori j58 e j60 (cerchi arancioni) sono gli ingressi dei partitori: restano
-liberi finché non aggiungi la batteria. Su molte breadboard i binari sono
-interrotti a metà: in quel caso ponticella le due metà di ogni binario.
-
-### Versione definitiva su millefori
-
-![Disposizione su millefori a piste tipo breadboard, con batteria](images/layout-millefori.svg)
-
-Consiglio una **millefori a piste tipo breadboard** da 830 fori (es. ElectroCookie,
-Adafruit Perma-Proto): ha le stesse strisce da 5 fori e gli stessi binari, quindi
-il prototipo si trasferisce 1:1 e ogni posizione delle tabelle sopra resta valida.
-Rispetto a una millefori a piazzole singole si risparmiano decine di fili da
-saldare, che sono la fonte d'errore più comune. Se usi comunque una millefori
-classica, riproduci le strisce unendo ogni gruppo di 5 piazzole con un filo stagnato.
-
-Differenze rispetto al prototipo:
-- **Nano e HC-05 su pettini femmina**, per poterli togliere; encoder e TCA9548A
-  su pettini maschi saldati negli stessi fori dei cavetti.
-- Il **5V arriva dall'MT3608** e alimenta il Nano dal pin 5V (stesso ponticello j14).
-- Gli ingressi dei partitori (j58, j60) ricevono OUT+ e IN+ del TP4056 tramite la
-  sezione di alimentazione.
+Alimentazione e batteria:
 
 | Componente / ponticello | Posizione |
 |---|---|
@@ -280,6 +262,26 @@ Differenze rispetto al prototipo:
 | TP4056 | IN+ → d59 · OUT+ → d61 · OUT− → binario − sup. col. 57 · B+/B− → batteria · IN− libero |
 | Interruttore | C → d60 · ON → MT3608 VIN+ · OFF libero |
 | MT3608 | VIN− → binario − sup. col. 59 · VOUT+ → binario + sup. col. 61 · VOUT− → binario − sup. col. 60 |
+
+Il 5V del circuito arriva dall'MT3608 sui binari e alimenta il Nano dal pin 5V
+(ponticello j14). Su molte breadboard i binari sono interrotti a metà: in quel
+caso ponticella le due metà di ogni binario.
+
+### Versione definitiva su millefori
+
+![Disposizione su millefori a piste tipo breadboard, con batteria](images/layout-millefori.svg)
+
+Consiglio una **millefori a piste tipo breadboard** da 830 fori (es. ElectroCookie,
+Adafruit Perma-Proto): ha le stesse strisce da 5 fori e gli stessi binari, quindi
+il prototipo si trasferisce 1:1 e ogni posizione delle tabelle sopra resta valida.
+Rispetto a una millefori a piazzole singole si risparmiano decine di fili da
+saldare, che sono la fonte d'errore più comune. Se usi comunque una millefori
+classica, riproduci le strisce unendo ogni gruppo di 5 piazzole con un filo stagnato.
+
+Differenze rispetto al prototipo:
+- **Nano e HC-05 su pettini femmina**, per poterli togliere; encoder e TCA9548A
+  su pettini maschi saldati negli stessi fori dei cavetti.
+- Tutto il resto, alimentazione compresa, ha le posizioni delle tabelle sopra.
 
 **Prima di collegare la batteria**
 1. Tara l'MT3608 a 5,0 V da solo, prima di saldarlo alla scheda.
