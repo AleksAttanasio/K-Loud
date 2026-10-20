@@ -207,8 +207,8 @@ in carica incustodito.
 | R1 1 kΩ | e33 – e38 |
 | R2 2,2 kΩ | d38 – d43 |
 | Q1 BC547 | c47 (C), c48 (B), c49 (E), lato piatto verso la riga e |
-| Q2 AO3401 su adattatore | c51 (G), c52 (S), c53 (D) |
-| R3 10 kΩ | a51 – binario + superiore |
+| Q2 AO3401 su adattatore | c51 (S), c52 (D), c53 (G), adattatore montato in verticale |
+| R3 10 kΩ | a53 – binario + superiore |
 | R4 10 kΩ | e48 – f48, a cavallo del canale centrale |
 | C3 220 µF | Colonna 45: + sul binario + superiore, − (striscia) sul binario − |
 | R5 100 kΩ | g54 – g58 |
@@ -227,9 +227,9 @@ in carica incustodito.
 | D9 → partitore RXD | c33 → c6 |
 | TXD → D8 | b39 → b7 |
 | STATE → A3 | c37 → i9 |
-| Gate dell'AO3401 | d47 → d51 |
-| Source AO3401 al 5V | a52 → binario + superiore |
-| 5V commutato all'HC-05 | b53 → b41 |
+| Gate dell'AO3401 | d47 → d53 |
+| Source AO3401 al 5V | a51 → binario + superiore |
+| 5V commutato all'HC-05 | b52 → b41 |
 | Emettitore a GND | a49 → binario − superiore |
 | D13 → base | j48 → i3 |
 | Colonna 55 = GND | j55 → binario − inferiore |
@@ -250,22 +250,24 @@ Alimentazione e batteria:
 
 | Componente / ponticello | Posizione |
 |---|---|
-| Q3 AO3401 (load sharing) | c59 (G), c60 (S), c61 (D) |
-| D1 1N5817 | In piedi fra a59 (anodo) e a60 (catodo, fascia verso a60) |
-| R9 100 kΩ (pull-down del gate) | e59 – e55 |
-| Colonna 55 superiore = GND | a55 → binario − superiore |
-| IN+ verso il partitore USB | b59 → f60 |
-| OUT+ verso il partitore batteria | b61 → f58 |
+| Q3 AO3401 (load sharing) | c59 (S), c60 (D), c61 (G), adattatore montato in verticale |
+| D1 1N5817 | Coricato fra a61 (anodo) e a59 (catodo, fascia verso a59) |
+| R9 100 kΩ (pull-down del gate) | e61 – e57 |
+| Colonna 57 superiore = GND | a57 → binario − superiore |
+| IN+ verso il partitore USB | b61 → f60 |
+| OUT+ verso il partitore batteria | b60 → f58 |
 
 | Modulo | Collegamenti |
 |---|---|
-| TP4056 | IN+ → d59 · OUT+ → d61 · OUT− → binario − sup. col. 57 · B+/B− → batteria · IN− libero |
-| Interruttore | C → d60 · ON → MT3608 VIN+ · OFF libero |
+| TP4056 | IN+ → d61 · OUT+ → d60 · OUT− → binario − sup. col. 56 · B+/B− → batteria · IN− libero |
+| Interruttore | C → d59 · ON → MT3608 VIN+ · OFF libero |
 | MT3608 | VIN− → binario − sup. col. 59 · VOUT+ → binario + sup. col. 61 · VOUT− → binario − sup. col. 60 |
 
 Il 5V del circuito arriva dall'MT3608 sui binari e alimenta il Nano dal pin 5V
 (ponticello j14). Su molte breadboard i binari sono interrotti a metà: in quel
-caso ponticella le due metà di ogni binario.
+caso ponticella le due metà di ogni binario. Gli adattatori SOT-23 degli AO3401
+hanno i pin nell'ordine S-D-G: se il tuo ha un ordine diverso, sposta i collegamenti
+di conseguenza.
 
 ### Versione definitiva su millefori
 
