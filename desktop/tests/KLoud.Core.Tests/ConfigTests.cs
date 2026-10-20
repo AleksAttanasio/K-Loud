@@ -15,6 +15,34 @@ public sealed class ConfigTests : IDisposable
         Assert.Equal(AppConfig.ChannelCount, config.Channels.Count);
         Assert.Equal(TargetKind.Master, config.Channels[0].Target);
         Assert.Equal(AppConfig.AutoPort, config.PortName);
+        Assert.Equal(DeviceTransport.Serial, config.Transport);
+    }
+
+    [Fact]
+    public void Old_configuration_without_transport_stays_serial()
+    {
+        Directory.CreateDirectory(_dir);
+        File.WriteAllText(ConfigPath, """{ "PortName": "COM5", "LastWorkingPort": "COM5" }""");
+
+        var config = ConfigStore.Load(ConfigPath);
+
+        Assert.Equal(DeviceTransport.Serial, config.Transport);
+        Assert.Equal("COM5", config.PortName);
+        Assert.Null(config.LastBleAddress);
+    }
+
+    [Fact]
+    public void Round_trips_ble_transport()
+    {
+        var config = new AppConfig { Transport = DeviceTransport.Ble, LastBleAddress = "24:6F:28:AB:CD:EF" };
+
+        ConfigStore.Save(config, ConfigPath);
+        var json = File.ReadAllText(ConfigPath);
+        var loaded = ConfigStore.Load(ConfigPath);
+
+        Assert.Contains("\"Ble\"", json);
+        Assert.Equal(DeviceTransport.Ble, loaded.Transport);
+        Assert.Equal("24:6F:28:AB:CD:EF", loaded.LastBleAddress);
     }
 
     [Fact]
