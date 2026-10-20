@@ -47,8 +47,9 @@ flowchart LR
 | 4 | Resistori 100 kΩ | Partitore batteria (2), pull-down gate load sharing (1), scorta |
 | 4 | Resistori 10 kΩ | Partitore USB (2), pull-up gate HC-05 (1), base NPN (1) |
 | 1 | Resistore 1 kΩ + 1 resistore 2,2 kΩ (o 2× 1 kΩ in serie) | Partitore 5 V → 3,3 V sulla RX dell'HC-05 |
-| 2 | Condensatori ceramici 100 nF | Filtro su A6 e A7 |
+| 3 | Condensatori ceramici 100 nF | Filtro su A6 e A7, disaccoppiamento sui pin dell'HC-05 |
 | 1 | Elettrolitico 220 µF 10 V | Riserva sul rail 5 V: assorbe i picchi dell'HC-05 (in trasmissione e all'accensione via MOSFET) ed evita reset del Nano. Polarizzato: striscia (−) a GND |
+| 1 | Elettrolitico 470 µF 10 V | Riserva accanto all'interruttore dell'HC-05 (vedi [condensatori di disaccoppiamento](#condensatori-di-disaccoppiamento-consigliati)) |
 | — | Millefori, cavetti Dupont, connettori JST, viti, 4 manopole, contenitore (es. stampato 3D) | |
 
 > **Alternativa più semplice per l'alimentazione**: un modulo tipo *Adafruit PowerBoost 1000C*
@@ -131,6 +132,24 @@ il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo magg
 
 > Il LED "L" del Nano è collegato a D13 e resta acceso quando l'HC-05 è alimentato
 > (~2 mA). Per risparmiare puoi rimuoverlo o tagliarne la pista.
+
+#### Condensatori di disaccoppiamento (consigliati)
+
+In trasmissione l'HC-05 assorbe picchi di corrente brevi ma intensi. A batteria
+il boost non riesce a seguirli e il 5 V cala per un istante: il Nano si riavvia
+e i display si spengono e riaccendono, tipicamente mentre giri le manopole
+(ogni scatto viene trasmesso al PC). Con l'USB collegato il problema non si presenta.
+
+![HC-05 con i condensatori di disaccoppiamento evidenziati](images/wiring-hc05-decoupling.svg)
+
+| # | Componente | Dove |
+|---|---|---|
+| 1 | Ceramico **100 nF** (104) | Fra VCC e GND dell'HC-05, saldato direttamente sui pin, terminali più corti possibile |
+| 2 | Elettrolitico **470 µF 10 V** | Fra 5 V e GND accanto al source dell'AO3401, striscia (−) a GND |
+
+L'elettrolitico va **prima** del MOSFET: se lo metti sul 5 V commutato, a ogni
+accensione dell'HC-05 (avvio e risveglio dal deep sleep) la corrente di carica
+del condensatore fa calare il rail e resetta il Nano.
 
 ### Alimentazione
 
@@ -226,7 +245,7 @@ giorni, scegli un boost a basso consumo a vuoto (es. TPS61023).
 | Encoder salta o conta doppio | Scambio CLK/DT, oppure encoder con 2 scatti per ciclo: aumenta la sensibilità nell'app |
 | L'app non trova il device | HC-05 non a 38400 baud, porta COM "in entrata" invece di "in uscita", PIN errato |
 | "Batteria scarica" con batteria carica | Partitore su A6 assente o con valori diversi da 100k/100k |
-| Si riavvia girando gli encoder | Boost sottodimensionato o senza elettrolitico sul 5 V |
+| Si riavvia girando gli encoder (display che si spengono e riaccendono da soli, solo a batteria) | Picchi di corrente dell'HC-05 in trasmissione: aggiungi i [condensatori di disaccoppiamento](#condensatori-di-disaccoppiamento-consigliati); verifica anche che il boost eroghi 5,0 V |
 | Nessun display, TCA9548A non risponde a 0x70 | SDA/SCL del Nano su pin sbagliati del modulo (es. SCL e RST): A4 → SDA, A5 → SCL |
 | Un display risponde a 0x3C ma resta nero | Modulo difettoso: scambialo con uno funzionante; se il problema lo segue, sostituiscilo |
 | I display si spengono poco dopo il collegamento al PC | Energy saver (attenuazione a 15 s, spegnimento a 60 s): il primo scatto di una manopola li riaccende; tempi modificabili nell'app |
