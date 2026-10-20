@@ -1,6 +1,7 @@
 # Firmware
 
 Sketch Arduino in `firmware/K-Loud/` per **Arduino Nano (ATmega328P, 5 V, 16 MHz)**.
+Per la variante ESP32-C3 vedi [firmware-esp32c3.md](firmware-esp32c3.md).
 
 ## Librerie
 
