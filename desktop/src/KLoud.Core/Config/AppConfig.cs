@@ -26,6 +26,15 @@ public enum LongPressAction
     MediaPreviousTrack,
 }
 
+/// <summary>Come l'app raggiunge il device.</summary>
+public enum DeviceTransport
+{
+    /// <summary>Porta COM (variante Nano + HC-05, Bluetooth classico SPP).</summary>
+    Serial,
+    /// <summary>Bluetooth Low Energy, servizio Nordic UART (variante ESP32-C3).</summary>
+    Ble,
+}
+
 public sealed class ChannelConfig
 {
     public TargetKind Target { get; set; } = TargetKind.Master;
@@ -62,11 +71,17 @@ public sealed class AppConfig
     public const int ChannelCount = 4;
     public const string AutoPort = "auto";
 
+    /// <summary>Trasporto usato per il device; il default resta la porta COM.</summary>
+    public DeviceTransport Transport { get; set; } = DeviceTransport.Serial;
+
     /// <summary>"auto" oppure il nome della porta COM (es. "COM7").</summary>
     public string PortName { get; set; } = AutoPort;
 
     /// <summary>Ultima porta su cui è stato trovato il device (provata per prima in modalità auto).</summary>
     public string? LastWorkingPort { get; set; }
+
+    /// <summary>Indirizzo BLE dell'ultimo device trovato (es. "24:6F:28:AB:CD:EF"), provato prima della scansione.</summary>
+    public string? LastBleAddress { get; set; }
 
     public bool StartWithWindows { get; set; }
 
@@ -108,6 +123,7 @@ public sealed class AppConfig
         Device.SleepMinutes = Math.Clamp(Device.SleepMinutes, 0, 1440);
         Device.Contrast = Math.Clamp(Device.Contrast, 1, 255);
         if (string.IsNullOrWhiteSpace(PortName)) PortName = AutoPort;
+        if (!Enum.IsDefined(Transport)) Transport = DeviceTransport.Serial;
     }
 
     public AppConfig Clone() =>

@@ -17,7 +17,7 @@ public partial class App : Application
     private Mutex? _mutex;
     private EventWaitHandle? _showEvent;
     private RegisteredWaitHandle? _showWait;
-    private DeviceConnection? _connection;
+    private IDeviceConnection? _connection;
     private MixerHost? _host;
     private TrayIcon? _tray;
     private MainWindow? _window;
@@ -51,8 +51,7 @@ public partial class App : Application
         var config = ConfigStore.Load();
         SyncAutoStart(config);
 
-        _connection = new DeviceConnection();
-        _connection.Configure(config.PortName, config.LastWorkingPort);
+        _connection = new SwitchableDeviceConnection(config);
 
         var mixerConfig = config.Clone();
         var ownProcess = Process.GetCurrentProcess().ProcessName;
@@ -72,7 +71,7 @@ public partial class App : Application
             if (state == ConnectionState.Connected) _host.Post(m => m.Resync());
             vm.OnConnectionChanged(state, port);
         };
-        _connection.PortDiscovered += vm.OnPortDiscovered;
+        _connection.DeviceDiscovered += vm.OnDeviceDiscovered;
 
         _tray = new TrayIcon();
         _tray.OpenRequested += ShowMainWindow;

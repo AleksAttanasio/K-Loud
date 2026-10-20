@@ -36,8 +36,9 @@ applicazioni specifiche, microfono o suoni di sistema.
 
 ## Quick start
 
-Passi per la variante Nano. La variante ESP32-C3 usa il BLE, che l'app desktop
-non supporta ancora: vedi [docs/hardware-esp32c3.md](docs/hardware-esp32c3.md).
+Passi per la variante Nano. Per la variante ESP32-C3 (Bluetooth LE, senza
+associazione né porta COM) vedi [docs/hardware-esp32c3.md](docs/hardware-esp32c3.md)
+e, per l'app, [docs/desktop.md](docs/desktop.md#variante-esp32-c3-bluetooth-le).
 
 1. Costruisci il circuito seguendo [docs/hardware.md](docs/hardware.md) e configura l'HC-05.
 2. Installa le librerie **U8g2** e **AltSoftSerial** e carica `firmware/K-Loud/K-Loud.ino` sul Nano.

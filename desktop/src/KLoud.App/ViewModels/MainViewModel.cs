@@ -14,7 +14,7 @@ namespace KLoud.App.ViewModels;
 public sealed class MainViewModel : ObservableObject
 {
     private readonly MixerHost _host;
-    private readonly DeviceConnection _connection;
+    private readonly IDeviceConnection _connection;
     private readonly Dispatcher _dispatcher;
     private AppConfig _saved;
     private bool _loading;
@@ -29,7 +29,7 @@ public sealed class MainViewModel : ObservableObject
     private bool _isSidebarCollapsed;
     private int _selectedPage;
 
-    public MainViewModel(AppConfig saved, MixerHost host, DeviceConnection connection)
+    public MainViewModel(AppConfig saved, MixerHost host, IDeviceConnection connection)
     {
         _saved = saved;
         _host = host;
@@ -77,6 +77,12 @@ public sealed class MainViewModel : ObservableObject
     public ObservableCollection<AudioAppViewModel> AvailableApps { get; } = [];
 
     public ObservableCollection<string> AvailablePorts { get; } = [];
+
+    public IReadOnlyList<Option<DeviceTransport>> TransportOptions { get; } =
+    [
+        new(DeviceTransport.Serial, "Seriale / porta COM (Arduino Nano + HC-05)"),
+        new(DeviceTransport.Ble, "Bluetooth LE (ESP32-C3)"),
+    ];
 
     public IReadOnlyList<Option<TargetKind>> TargetOptions { get; } =
     [
@@ -190,12 +196,20 @@ public sealed class MainViewModel : ObservableObject
             NotifyStatus();
         });
 
-    /// <summary>Memorizza la porta trovata in auto-rilevamento per provarla per prima.</summary>
-    public void OnPortDiscovered(string port) =>
+    /// <summary>Memorizza la porta COM o l'indirizzo BLE trovato per provarlo per primo.</summary>
+    public void OnDeviceDiscovered(DeviceTransport transport, string id) =>
         _dispatcher.BeginInvoke(() =>
         {
-            if (string.Equals(_saved.LastWorkingPort, port, StringComparison.OrdinalIgnoreCase)) return;
-            _saved.LastWorkingPort = port;
+            if (transport == DeviceTransport.Ble)
+            {
+                if (string.Equals(_saved.LastBleAddress, id, StringComparison.OrdinalIgnoreCase)) return;
+                _saved.LastBleAddress = id;
+            }
+            else
+            {
+                if (string.Equals(_saved.LastWorkingPort, id, StringComparison.OrdinalIgnoreCase)) return;
+                _saved.LastWorkingPort = id;
+            }
             TrySave(_saved);
         });
 
@@ -283,7 +297,7 @@ public sealed class MainViewModel : ObservableObject
         _saved = config;
         var forMixer = config.Clone();
         _host.Post(m => m.ApplyConfig(forMixer));
-        _connection.Configure(config.PortName, config.LastWorkingPort);
+        _connection.Configure(config);
 
         LoadFrom(config);
         StatusMessage = $"Configurazione salvata alle {DateTime.Now:HH:mm:ss}";

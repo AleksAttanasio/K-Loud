@@ -5,6 +5,7 @@ namespace KLoud.App.ViewModels;
 /// <summary>Pannello Impostazioni: connessione, avvio e risparmio energetico del device.</summary>
 public sealed class SettingsViewModel : ObservableObject
 {
+    private DeviceTransport _transport = DeviceTransport.Serial;
     private string _portName = AppConfig.AutoPort;
     private bool _startWithWindows;
     private bool _startMinimized;
@@ -15,6 +16,19 @@ public sealed class SettingsViewModel : ObservableObject
     private bool _energySaverOnUsb;
 
     public event Action? Changed;
+
+    public DeviceTransport Transport
+    {
+        get => _transport;
+        set
+        {
+            if (!Set(ref _transport, value)) return;
+            OnPropertyChanged(nameof(IsSerial));
+        }
+    }
+
+    /// <summary>La scelta della porta COM serve solo al trasporto seriale.</summary>
+    public bool IsSerial => Transport == DeviceTransport.Serial;
 
     public string PortName
     {
@@ -66,6 +80,7 @@ public sealed class SettingsViewModel : ObservableObject
 
     public void Load(AppConfig c)
     {
+        Transport = c.Transport;
         PortName = c.PortName;
         StartWithWindows = c.StartWithWindows;
         StartMinimized = c.StartMinimized;
@@ -78,6 +93,7 @@ public sealed class SettingsViewModel : ObservableObject
 
     public void ApplyTo(AppConfig c)
     {
+        c.Transport = Transport;
         c.PortName = string.IsNullOrWhiteSpace(PortName) ? AppConfig.AutoPort : PortName.Trim();
         c.StartWithWindows = StartWithWindows;
         c.StartMinimized = StartMinimized;
@@ -91,8 +107,10 @@ public sealed class SettingsViewModel : ObservableObject
         };
     }
 
-    private void Set<T>(ref T field, T value, [System.Runtime.CompilerServices.CallerMemberName] string? name = null)
+    private bool Set<T>(ref T field, T value, [System.Runtime.CompilerServices.CallerMemberName] string? name = null)
     {
-        if (SetProperty(ref field, value, name)) Changed?.Invoke();
+        if (!SetProperty(ref field, value, name)) return false;
+        Changed?.Invoke();
+        return true;
     }
 }

@@ -10,7 +10,7 @@ namespace KLoud.Core.Device;
 /// Gira su un thread dedicato: rileva il device (PING → PONG), legge i messaggi,
 /// invia un heartbeat e si riconnette da solo con backoff esponenziale.
 /// </summary>
-public sealed class DeviceConnection : IDeviceLink, IDisposable
+public sealed class DeviceConnection : IDeviceConnection
 {
     public const int BaudRate = 38400;
 
@@ -35,13 +35,17 @@ public sealed class DeviceConnection : IDeviceLink, IDisposable
     public event Action<ConnectionState, string?>? StateChanged;
 
     /// <summary>Porta su cui il device ha risposto: da salvare in configurazione.</summary>
-    public event Action<string>? PortDiscovered;
+    public event Action<DeviceTransport, string>? DeviceDiscovered;
+
+    public DeviceTransport Transport => DeviceTransport.Serial;
 
     public ConnectionState State { get; private set; } = ConnectionState.Disconnected;
 
     public string? CurrentPort { get; private set; }
 
     public bool IsConnected => State == ConnectionState.Connected;
+
+    public void Configure(AppConfig config) => Configure(config.PortName, config.LastWorkingPort);
 
     public void Configure(string portSetting, string? lastWorkingPort)
     {
@@ -225,7 +229,7 @@ public sealed class DeviceConnection : IDeviceLink, IDisposable
     {
         CurrentPort = name;
         SetState(ConnectionState.Connected, name);
-        PortDiscovered?.Invoke(name);
+        DeviceDiscovered?.Invoke(DeviceTransport.Serial, name);
 
         var lastRx = Stopwatch.StartNew();
         var lastPing = Stopwatch.StartNew();

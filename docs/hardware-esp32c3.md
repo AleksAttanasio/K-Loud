@@ -4,11 +4,11 @@ Variante di K-Loud basata sulla scheda **ESP32-C3 SuperMini** (es. DUBEUYEW
 "ESP32-C3 Mini") con il **Bluetooth Low Energy integrato** al posto dell'HC-05.
 La versione con Arduino Nano resta documentata in [hardware.md](hardware.md).
 
-> **App desktop:** la C3 ha solo Bluetooth LE, senza il profilo seriale SPP.
-> Windows non crea una porta COM per il BLE, quindi l'app deve collegarsi al
-> servizio BLE descritto in [protocol.md](protocol.md#trasporto-ble-esp32-c3).
-> L'app attuale parla solo con le porte COM: il supporto BLE va aggiunto prima
-> di poter usare questa variante.
+> **App desktop:** la C3 ha solo Bluetooth LE, senza il profilo seriale SPP, e
+> Windows non crea una porta COM. Nell'app scegli il trasporto **Bluetooth LE**
+> in *Impostazioni*: si collega da sola al servizio descritto in
+> [protocol.md](protocol.md#trasporto-ble-esp32-c3), senza associazione
+> (vedi [desktop.md](desktop.md#variante-esp32-c3-bluetooth-le)).
 
 ## Panoramica
 
@@ -195,7 +195,7 @@ all'indietro, e D2 impedisce che il boost alimenti la porta USB del PC.
 5. Collega TCA9548A, MCP23017 e un OLED alla volta: all'accensione ogni display
    mostra `K-Loud CHn / Attesa BT...` con l'icona della batteria.
 6. Collega gli encoder, controllando che il "+" vada a **3V3**.
-7. Collega il PC via BLE (vedi l'avviso sull'app desktop all'inizio).
+7. Nell'app desktop scegli il trasporto **Bluetooth LE** e salva: i display passano dalla schermata di attesa ai nomi dei canali.
 
 Per riprogrammare la C3 con il device montato, porta l'interruttore su OFF: la
 scheda viene alimentata solo dall'USB-C, e D2 impedisce che i 5 V del PC tornino
