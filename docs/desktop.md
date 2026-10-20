@@ -1,8 +1,16 @@
 # App desktop (Windows)
 
-App WPF in `desktop/` (.NET 10, Windows 10/11). Gira in background con un'icona
-nell'area di notifica, riceve gli eventi del device via Bluetooth e regola i
-volumi tramite le Core Audio API di Windows.
+App WPF in `desktop/` (.NET 10, Windows 10 versione 2004 o successiva / Windows 11).
+Gira in background con un'icona nell'area di notifica, riceve gli eventi del
+device via Bluetooth e regola i volumi tramite le Core Audio API di Windows.
+
+Supporta entrambe le varianti del device, scegliendo il trasporto nelle
+Impostazioni:
+
+| Variante | Trasporto | Collegamento |
+|---|---|---|
+| Arduino Nano + HC-05 | **Seriale / porta COM** (Bluetooth classico SPP), default | Associazione in Windows, poi porta COM |
+| ESP32-C3 SuperMini | **Bluetooth LE** (servizio Nordic UART) | Nessuna associazione e nessuna porta COM |
 
 ## Compilazione
 
@@ -26,9 +34,33 @@ Copia `publish/K-Loud.exe` in una cartella stabile (es. `%LOCALAPPDATA%\K-Loud`)
 
 ## Primo collegamento
 
+### Variante Nano (porta COM)
+
 1. Accendi il device. In Windows: **Impostazioni → Bluetooth e dispositivi → Aggiungi dispositivo → Bluetooth**, scegli **K-Loud** (PIN impostato sull'HC-05, default `1234`).
 2. Windows crea due porte COM. Quella giusta è la porta **in uscita**: *Altre impostazioni Bluetooth → Porte COM*, riga "Uscita" con nome K-Loud.
 3. Avvia `K-Loud.exe`. Con la porta su `auto` l'app prova prima l'ultima porta funzionante, poi tutte le altre (invia `PING`, attende `PONG`). Per un collegamento più rapido imposta la porta esatta nel pannello **Impostazioni**.
+
+### Variante ESP32-C3 (Bluetooth LE)
+
+Il BLE non crea porte COM e il device non va aggiunto da *Bluetooth e
+dispositivi*: l'app lo trova e si collega da sola.
+
+1. Verifica che il Bluetooth del PC sia acceso e accendi il device: i display
+   mostrano `Attesa BT...`.
+2. Avvia `K-Loud.exe`, apri **Impostazioni → Connessione Bluetooth** e scegli
+   il trasporto **Bluetooth LE (ESP32-C3)**, poi **Salva**.
+3. L'app cerca l'advertising del device (servizio Nordic UART o nome `K-Loud`),
+   si collega, abilita le notifiche e invia `PING`; alla risposta il device manda
+   `HELLO` e l'app gli rinvia nomi, volumi e configurazione. La barra di stato
+   mostra *Connesso (BLE)*.
+4. L'indirizzo del device viene salvato (`LastBleAddress` in `config.json`) e
+   provato per primo ai collegamenti successivi; se non risponde l'app torna a
+   cercare con una scansione. Con più K-Loud accesi l'app si collega al primo
+   trovato: cancella `LastBleAddress` per cambiarlo.
+
+Se il device va in deep sleep non è più visibile: l'app continua a cercarlo con
+backoff (fino a 30 s fra un tentativo e l'altro) e si ricollega da sola quando
+lo risvegli ruotando un encoder. *Riconnetti* forza subito una nuova ricerca.
 
 ## Uso
 
@@ -66,9 +98,10 @@ una sessione audio. Passando a una finestra senza audio (es. Esplora risorse o l
 finestra di K-Loud stessa) l'encoder continua a controllare l'ultima app valida.
 
 ### Pagina Impostazioni
-- **Porta seriale**: `auto` o la porta COM dell'HC-05; *Riconnetti* forza una nuova ricerca.
+- **Trasporto**: *Seriale / porta COM* (variante Nano, default) oppure *Bluetooth LE* (variante ESP32-C3). Cambiandolo e salvando, l'app chiude il collegamento corrente e cerca il device con il nuovo trasporto.
+- **Porta seriale** (solo trasporto seriale): `auto` o la porta COM dell'HC-05; *Riconnetti* forza una nuova ricerca.
 - **Avvio**: avvio automatico con Windows (chiave `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, nessun privilegio amministrativo) e avvio silenzioso nella tray.
-- **Display e risparmio energetico**: tempi di attenuazione, spegnimento display e deep sleep, luminosità, risparmio anche con USB. Inviati al device e salvati nella sua EEPROM.
+- **Display e risparmio energetico**: tempi di attenuazione, spegnimento display e deep sleep, luminosità, risparmio anche con USB. Inviati al device e salvati nella sua EEPROM (Nano) o NVS (ESP32-C3).
 
 Le modifiche diventano effettive con **Salva**; *Annulla modifiche*
 torna all'ultima configurazione salvata.
@@ -91,7 +124,11 @@ torna all'ultima configurazione salvata.
 | Componente | Ruolo |
 |---|---|
 | `KLoud.Core/Protocol` | Parser e writer del [protocollo](protocol.md) |
-| `KLoud.Core/Device/DeviceConnection` | Thread seriale: rilevamento porta, heartbeat `PING` ogni 5 s, riconnessione con backoff |
+| `KLoud.Core/Device/IDeviceConnection` | Astrazione comune ai trasporti: eventi messaggi/stato, `Send`, `Reconnect`; l'app dipende solo da questa |
+| `KLoud.Core/Device/SwitchableDeviceConnection` | Usa il trasporto scelto in configurazione e lo sostituisce quando cambia, senza ricreare mixer e UI |
+| `KLoud.Core/Device/DeviceConnection` | Trasporto seriale: thread dedicato, rilevamento porta, heartbeat `PING` ogni 5 s, riconnessione con backoff |
+| `KLoud.Core/Device/BleDeviceConnection` | Trasporto BLE (API WinRT `Windows.Devices.Bluetooth`): scansione, GATT Nordic UART, stesso handshake, heartbeat e backoff |
+| `KLoud.Core/Device/NordicUart` | UUID del servizio, suddivisione delle scritture in blocchi da 20 byte, `LineAssembler` per ricomporre le righe dalle notifiche |
 | `KLoud.Core/Audio/CoreAudioBackend` | Volumi master/microfono e sessioni per applicazione (NAudio) |
 | `KLoud.Core/Mixing/Mixer` | Applica encoder e pulsanti, segue l'app attiva, invia al device solo i cambiamenti |
 | `KLoud.Core/Mixing/MixerHost` | Esegue il mixer su un thread MTA dedicato (oggetti COM sempre sullo stesso thread), tick ogni 250 ms |
