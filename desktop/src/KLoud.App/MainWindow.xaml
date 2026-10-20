@@ -417,14 +417,28 @@
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
                                 <TextBlock Text="Connessione Bluetooth" Style="{StaticResource SectionTitle}" />
-                                <TextBlock Style="{StaticResource MutedText}"
-                                           Text="Associa l'HC-05 (nome K-Loud) da Impostazioni di Windows → Bluetooth, poi scegli la sua porta COM in uscita oppure lascia 'auto' per cercarla automaticamente." />
-                                <TextBlock Text="Porta seriale" Style="{StaticResource FieldLabel}" />
-                                <StackPanel Orientation="Horizontal">
-                                    <ComboBox Width="180" IsEditable="True" ItemsSource="{Binding AvailablePorts}"
-                                              Text="{Binding Settings.PortName, UpdateSourceTrigger=PropertyChanged}" />
-                                    <Button Content="Aggiorna elenco" Margin="8,0,0,0" Command="{Binding RefreshPortsCommand}" />
-                                    <Button Content="Riconnetti" Margin="8,0,0,0" Command="{Binding ReconnectCommand}" />
+                                <TextBlock Text="Trasporto" Style="{StaticResource FieldLabel}" />
+                                <ComboBox Width="320" HorizontalAlignment="Left" ItemsSource="{Binding TransportOptions}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Value"
+                                          SelectedValue="{Binding Settings.Transport}" />
+
+                                <StackPanel Visibility="{Binding Settings.IsSerial, Converter={StaticResource BoolToVisibility}}">
+                                    <TextBlock Style="{StaticResource MutedText}" Margin="0,10,0,0"
+                                               Text="Associa l'HC-05 (nome K-Loud) da Impostazioni di Windows → Bluetooth, poi scegli la sua porta COM in uscita oppure lascia 'auto' per cercarla automaticamente." />
+                                    <TextBlock Text="Porta seriale" Style="{StaticResource FieldLabel}" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <ComboBox Width="180" IsEditable="True" ItemsSource="{Binding AvailablePorts}"
+                                                  Text="{Binding Settings.PortName, UpdateSourceTrigger=PropertyChanged}" />
+                                        <Button Content="Aggiorna elenco" Margin="8,0,0,0" Command="{Binding RefreshPortsCommand}" />
+                                        <Button Content="Riconnetti" Margin="8,0,0,0" Command="{Binding ReconnectCommand}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel Visibility="{Binding Settings.IsSerial, Converter={StaticResource InverseBoolToVisibility}}">
+                                    <TextBlock Style="{StaticResource MutedText}" Margin="0,10,0,0"
+                                               Text="Nessun accoppiamento e nessuna porta COM: con il Bluetooth del PC acceso l'app cerca da sola il dispositivo K-Loud nelle vicinanze. Se il device è in deep sleep, ruota un encoder per risvegliarlo." />
+                                    <Button Content="Riconnetti" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                            Command="{Binding ReconnectCommand}" />
                                 </StackPanel>
                             </StackPanel>
                         </Border>
