@@ -181,6 +181,116 @@ L'interruttore spegne il dispositivo ma la batteria continua a caricarsi se l'US
 Durante l'upload via USB con la batteria montata, porta l'interruttore su OFF:
 così il 5 V arriva solo dall'USB del Nano.
 
+## Breadboard e millefori
+
+Due disposizioni pronte, con le stesse posizioni: prima il prototipo su
+breadboard senza batteria, poi la versione definitiva saldata. Le connessioni di
+entrambi i disegni sono state verificate in automatico contro lo schema elettrico
+(36 reti nel prototipo, 40 nella versione con batteria). Righe a–j e colonne
+1–63 come sono stampate su una breadboard da 830 fori.
+
+### Prototipo su breadboard (senza batteria)
+
+![Disposizione su breadboard da 830 fori](images/layout-breadboard.svg)
+
+Tutto è alimentato dall'**USB del Nano**: la LiPo e la sezione di carica non si
+montano su breadboard, dove contatti incerti e cortocircuiti accidentali con una
+batteria sono un rischio. Così provi display, encoder e Bluetooth senza pericoli;
+la misura della batteria resta a 0 V e il firmware la ignora.
+
+| Componente | Posizione |
+|---|---|
+| Arduino Nano | Colonne 3–17, pin in riga **d** (D12 … TX1) e riga **h** (D13 … VIN), USB a sinistra |
+| HC-05 | Riga **a**, colonne 37–42 (STATE, RXD, TXD, GND, VCC, EN), modulo verso l'esterno |
+| R1 1 kΩ | e33 – e38 |
+| R2 2,2 kΩ | d38 – d43 |
+| Q1 BC547 | c47 (C), c48 (B), c49 (E), lato piatto verso la riga e |
+| Q2 AO3401 su adattatore | c51 (G), c52 (S), c53 (D) |
+| R3 10 kΩ | a51 – binario + superiore |
+| R4 10 kΩ | e48 – f48, a cavallo del canale centrale |
+| C3 220 µF | Colonna 45: + sul binario + superiore, − (striscia) sul binario − |
+| R5 100 kΩ | g54 – g58 |
+| R6 100 kΩ | j54 – binario − inferiore |
+| C1 100 nF | h54 – h55 |
+| R7 10 kΩ | h56 – h60 |
+| R8 10 kΩ | j56 – binario − inferiore |
+| C2 100 nF | i55 – i56 |
+
+| Ponticello | Da → a |
+|---|---|
+| 5V del Nano | j14 → binario + inferiore |
+| GND del Nano | j16 → binario − inferiore |
+| Binari superiori | binario + inf. col. 62 → binario + sup.; binario − inf. col. 63 → binario − sup. |
+| Colonna 43 = GND | a43 → binario − superiore; GND dell'HC-05: c40 → c43 |
+| D9 → partitore RXD | c33 → c6 |
+| TXD → D8 | b39 → b7 |
+| STATE → A3 | c37 → i9 |
+| Gate dell'AO3401 | d47 → d51 |
+| Source AO3401 al 5V | a52 → binario + superiore |
+| 5V commutato all'HC-05 | b53 → b41 |
+| Emettitore a GND | a49 → binario − superiore |
+| D13 → base | j48 → i3 |
+| Colonna 55 = GND | j55 → binario − inferiore |
+| A6 / A7 | f54 → i12 · f56 → i13 |
+
+Moduli esterni con cavetti Dupont maschio-femmina:
+
+| Modulo | Collegamenti |
+|---|---|
+| Encoder 1 | CLK a13 · DT a12 · SW a11 · + binario + sup. col. 25 · GND binario − sup. col. 26 |
+| Encoder 2 | CLK a10 · DT a9 · SW a8 · + col. 22 · GND col. 23 |
+| Encoder 3 | CLK a5 · DT a4 · SW a3 · + col. 19 · GND col. 20 |
+| Encoder 4 | CLK j6 · DT j7 · SW j8 · + binario + inf. col. 2 · GND binario − inf. col. 1 |
+| TCA9548A | SDA j10 · SCL j11 · VIN binario + inf. col. 20 · GND, A0, A1, A2 binario − inf. col. 22, 24, 26, 28 |
+| OLED 1–4 | SDA/SCL ai pin SDn/SCn del TCA9548A (femmina-femmina); VCC binario + inf. col. 35, 43, 52, 60; GND binario − inf. col. 34, 42, 51, 59 |
+
+I fori j58 e j60 (cerchi arancioni) sono gli ingressi dei partitori: restano
+liberi finché non aggiungi la batteria. Su molte breadboard i binari sono
+interrotti a metà: in quel caso ponticella le due metà di ogni binario.
+
+### Versione definitiva su millefori
+
+![Disposizione su millefori a piste tipo breadboard, con batteria](images/layout-millefori.svg)
+
+Consiglio una **millefori a piste tipo breadboard** da 830 fori (es. ElectroCookie,
+Adafruit Perma-Proto): ha le stesse strisce da 5 fori e gli stessi binari, quindi
+il prototipo si trasferisce 1:1 e ogni posizione delle tabelle sopra resta valida.
+Rispetto a una millefori a piazzole singole si risparmiano decine di fili da
+saldare, che sono la fonte d'errore più comune. Se usi comunque una millefori
+classica, riproduci le strisce unendo ogni gruppo di 5 piazzole con un filo stagnato.
+
+Differenze rispetto al prototipo:
+- **Nano e HC-05 su pettini femmina**, per poterli togliere; encoder e TCA9548A
+  su pettini maschi saldati negli stessi fori dei cavetti.
+- Il **5V arriva dall'MT3608** e alimenta il Nano dal pin 5V (stesso ponticello j14).
+- Gli ingressi dei partitori (j58, j60) ricevono OUT+ e IN+ del TP4056 tramite la
+  sezione di alimentazione.
+
+| Componente / ponticello | Posizione |
+|---|---|
+| Q3 AO3401 (load sharing) | c59 (G), c60 (S), c61 (D) |
+| D1 1N5817 | In piedi fra a59 (anodo) e a60 (catodo, fascia verso a60) |
+| R9 100 kΩ (pull-down del gate) | e59 – e55 |
+| Colonna 55 superiore = GND | a55 → binario − superiore |
+| IN+ verso il partitore USB | b59 → f60 |
+| OUT+ verso il partitore batteria | b61 → f58 |
+
+| Modulo | Collegamenti |
+|---|---|
+| TP4056 | IN+ → d59 · OUT+ → d61 · OUT− → binario − sup. col. 57 · B+/B− → batteria · IN− libero |
+| Interruttore | C → d60 · ON → MT3608 VIN+ · OFF libero |
+| MT3608 | VIN− → binario − sup. col. 59 · VOUT+ → binario + sup. col. 61 · VOUT− → binario − sup. col. 60 |
+
+**Prima di collegare la batteria**
+1. Tara l'MT3608 a 5,0 V da solo, prima di saldarlo alla scheda.
+2. Controlla la polarità del connettore JST della batteria: non è standard fra
+   produttori, il filo rosso deve arrivare a B+ del TP4056.
+3. Prima accensione **senza Nano e senza HC-05** nei pettini: misura 5,0 V fra i
+   binari con interruttore ON (a batteria) e con l'USB del TP4056 collegato.
+4. Isola TP4056 e MT3608 (termorestringente o nastro Kapton) e fissali in modo
+   che non tocchino la scheda: il retro dei moduli ha piazzole scoperte.
+5. Le prime ricariche falle sotto controllo: a 1 A il TP4056 scalda.
+
 ## Configurazione HC-05
 
 Va fatta una sola volta. Lo sketch `firmware/tools/hc05_setup/hc05_setup.ino`
