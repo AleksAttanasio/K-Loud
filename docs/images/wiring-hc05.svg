@@ -223,7 +223,7 @@
 <text x="200" y="696" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">D13</text>
 <text x="530.0" y="675" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">10 kΩ</text>
 <text x="843" y="334" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">EN: non collegato</text>
-<text x="600" y="712" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BC547 con il lato piatto verso di te: C – B – E</text>
+<text x="600" y="712" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">BC547, lato piatto verso di te: C – B – E (2N2222/PN2222: E – B – C!)</text>
 <text x="600" y="729" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">D13 HIGH → NPN conduce → gate a GND → HC-05 acceso</text>
 <text x="600" y="746" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">D13 LOW → gate a 5 V (pull-up) → HC-05 spento (deep sleep)</text>
 </svg>

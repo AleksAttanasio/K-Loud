@@ -38,7 +38,7 @@ flowchart LR
 | 1 | Modulo caricatore **TP4056 USB-C con protezione** (6 pad: IN+, IN−, B+, B−, OUT+, OUT−) | Corrente di carica di default 1 A: con batterie < 1000 mAh sostituisci R_PROG |
 | 1 | Modulo boost **MT3608** | Da tarare a 5,0 V |
 | 2 | P-MOSFET logic level **AO3401** (SOT-23, su adattatore) | Uno per il load sharing, uno per spegnere l'HC-05 |
-| 1 | NPN **BC547** / 2N2222 | Pilota il MOSFET dell'HC-05 |
+| 1 | NPN **BC547** / 2N2222 | Pilota il MOSFET dell'HC-05. Attenzione alla piedinatura: BC547 è C-B-E, il 2N2222/PN2222 in TO-92 è E-B-C (lato piatto verso di te) |
 | 1 | Diodo Schottky **1N5817** (o SS34) | Load sharing |
 | 1 | Interruttore a slitta SPDT | |
 | 4 | Resistori 100 kΩ | Partitore batteria (2), pull-down gate load sharing (1), scorta |
@@ -143,7 +143,7 @@ il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo magg
 | Catodo Schottky | Nodo **SYS** | |
 | TP4056 OUT+ | **Drain** P-MOSFET load sharing (AO3401) | Batteria protetta |
 | **Source** P-MOSFET | Nodo **SYS** | |
-| **Gate** P-MOSFET | TP4056 IN+ e 100 kΩ verso GND | USB presente → MOSFET spento |
+| **Gate** P-MOSFET | TP4056 IN+ e 100 kΩ verso GND | USB presente → MOSFET spento. Il 100 kΩ va al GND comune (OUT−), non a IN− |
 | Nodo SYS | Interruttore → MT3608 VIN+ | |
 | MT3608 VOUT+ | **Pin 5V del Nano** (non VIN!) e rail 5 V | Tarato a 5,0 V |
 | TP4056 OUT− / MT3608 GND | GND comune | |
