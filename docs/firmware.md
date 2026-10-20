@@ -32,8 +32,10 @@ arduino-cli lib install U8g2 AltSoftSerial
 arduino-cli compile --fqbn arduino:avr:nano firmware/K-Loud
 ```
 ```bash
-arduino-cli upload --fqbn arduino:avr:nano:cpu=atmega328old -p COM5 firmware/K-Loud
+arduino-cli upload --fqbn arduino:avr:nano -p COM4 firmware/K-Loud
 ```
+
+Sostituisci `COM4` con la porta della scheda: `arduino-cli board list` la mostra come *Serial Port (USB)* (nei cloni compare come *USB-SERIAL CH340*). Le porte *Standard Serial over Bluetooth link* non vanno bene. Se l'upload fallisce con `not in sync` / `programmer is not responding`, la scheda usa il bootloader vecchio: riprova con `--fqbn arduino:avr:nano:cpu=atmega328old`.
 
 Occupazione di riferimento: ~20,7 KB di flash (67%) e ~1,3 KB di RAM statica (63%).
 
