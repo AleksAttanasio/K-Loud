@@ -878,36 +878,17 @@
 <text x="128.0" y="411.5" font-family="Helvetica, Arial, sans-serif" font-size="6.5" fill="#4a3000" text-anchor="middle" font-weight="bold">104</text>
 <circle cx="128" cy="420" r="2.5" fill="#9aa0a6"/>
 <circle cx="128" cy="398" r="2.5" fill="#9aa0a6"/>
-<line x1="392" y1="178" x2="382.1" y2="178.0" stroke="#9aa0a6" stroke-width="3"/>
-<line x1="392" y1="200" x2="382.1" y2="200.0" stroke="#9aa0a6" stroke-width="3"/>
-<rect x="286.4" y="167.0" width="96.8" height="44.0" rx="11.0" fill="#1f3b73" fill-opacity="0.92" stroke="#0f2247" stroke-width="1.5"/>
-<rect x="286.4" y="198.9" width="96.8" height="12.1" fill="#c9ccd1"/>
-<circle cx="392" cy="178" r="2.5" fill="#9aa0a6"/>
-<circle cx="392" cy="200" r="2.5" fill="#9aa0a6"/>
-<line x1="392" y1="244" x2="382.1" y2="244.0" stroke="#9aa0a6" stroke-width="3"/>
-<line x1="392" y1="266" x2="382.1" y2="266.0" stroke="#9aa0a6" stroke-width="3"/>
-<rect x="286.4" y="233.0" width="96.8" height="44.0" rx="11.0" fill="#1f3b73" fill-opacity="0.92" stroke="#0f2247" stroke-width="1.5"/>
-<rect x="286.4" y="264.9" width="96.8" height="12.1" fill="#c9ccd1"/>
-<circle cx="392" cy="244" r="2.5" fill="#9aa0a6"/>
-<circle cx="392" cy="266" r="2.5" fill="#9aa0a6"/>
 <line x1="546" y1="398" x2="546.0" y2="388.1" stroke="#9aa0a6" stroke-width="3"/>
 <line x1="568" y1="398" x2="568.0" y2="388.1" stroke="#9aa0a6" stroke-width="3"/>
 <rect x="535.0" y="292.4" width="44.0" height="96.8" rx="11.0" fill="#1f3b73" fill-opacity="0.92" stroke="#0f2247" stroke-width="1.5"/>
 <rect x="557.0" y="292.4" width="12.1" height="96.8" fill="#c9ccd1" transform="translate(9.9,0)"/>
 <circle cx="546" cy="398" r="2.5" fill="#9aa0a6"/>
 <circle cx="568" cy="398" r="2.5" fill="#9aa0a6"/>
-<line x1="612" y1="398" x2="612.0" y2="388.1" stroke="#9aa0a6" stroke-width="3"/>
-<line x1="590" y1="398" x2="590.0" y2="388.1" stroke="#9aa0a6" stroke-width="3"/>
-<rect x="579.0" y="292.4" width="44.0" height="96.8" rx="11.0" fill="#1f3b73" fill-opacity="0.92" stroke="#0f2247" stroke-width="1.5"/>
-<rect x="579.0" y="292.4" width="12.1" height="96.8" fill="#c9ccd1" transform="translate(0.0,0)"/>
-<circle cx="612" cy="398" r="2.5" fill="#9aa0a6"/>
+<line x1="590" y1="398" x2="612" y2="398" stroke="#9aa0a6" stroke-width="3"/>
+<ellipse cx="601.0" cy="398.0" rx="9.9" ry="7.9" fill="#e0a526" stroke="#9a6d10" stroke-width="1.5"/>
+<text x="601.0" y="400.5" font-family="Helvetica, Arial, sans-serif" font-size="6.5" fill="#4a3000" text-anchor="middle" font-weight="bold">104</text>
 <circle cx="590" cy="398" r="2.5" fill="#9aa0a6"/>
-<line x1="524" y1="134" x2="524.0" y2="143.9" stroke="#9aa0a6" stroke-width="3"/>
-<line x1="546" y1="134" x2="546.0" y2="143.9" stroke="#9aa0a6" stroke-width="3"/>
-<rect x="507.5" y="142.8" width="55.0" height="96.8" rx="13.8" fill="#1f3b73" fill-opacity="0.92" stroke="#0f2247" stroke-width="1.5"/>
-<rect x="535.0" y="142.8" width="15.1" height="96.8" fill="#c9ccd1" transform="translate(12.4,0)"/>
-<circle cx="524" cy="134" r="2.5" fill="#9aa0a6"/>
-<circle cx="546" cy="134" r="2.5" fill="#9aa0a6"/>
+<circle cx="612" cy="398" r="2.5" fill="#9aa0a6"/>
 <rect x="45.5" y="143.9" width="374.0" height="156.2" rx="4" fill="#1d5fa8" fill-opacity="0.72" stroke="#0f3d70" stroke-width="2"/>
 <rect x="26.799999999999997" y="202.2" width="30.799999999999997" height="39.6" rx="2" fill="#c9ccd1" stroke="#7d8288" stroke-width="1.5"/>
 <text x="238.0" y="227.0" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">ARDUINO NANO</text>
@@ -1189,7 +1170,7 @@
 <text x="612" y="410" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">VCC</text>
 <text x="634" y="410" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">SCL</text>
 <text x="656" y="410" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">SDA</text>
-<text x="623.0" y="398" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">OLED 4</text>
+<text x="638.0" y="398" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">OLED 4</text>
 <text x="316" y="445" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" fill="#1f2328" text-anchor="end" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">C</text>
 <text x="316" y="467" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" fill="#1f2328" text-anchor="end" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">ON</text>
 <text x="326.0" y="420" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">INTERR.</text>
@@ -1203,7 +1184,7 @@
 <text x="392.0" y="362.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q1</text>
 <text x="403.0" y="340.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R3</text>
 <text x="282.0" y="296.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R4</text>
-<text x="84.0" y="373.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C5</text>
+<text x="84.0" y="373.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C3</text>
 <text x="293.0" y="362.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">D1</text>
 <text x="282.0" y="384.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">Q3</text>
 <text x="194.0" y="373.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R9</text>
@@ -1213,11 +1194,8 @@
 <text x="150.0" y="395.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R7</text>
 <text x="161.0" y="340.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">R8</text>
 <text x="128.0" y="395.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C2</text>
-<text x="392.0" y="175.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C6</text>
-<text x="392.0" y="241.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C7</text>
-<text x="557.0" y="384.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C8</text>
-<text x="601.0" y="384.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C9</text>
-<text x="535.0" y="120.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C3</text>
+<text x="557.0" y="384.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C6</text>
+<text x="601.0" y="384.0" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">C5</text>
 <text x="119.0" y="214.0" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">W1</text>
 <text x="212.8" y="156.4" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">W2</text>
 <text x="118.8" y="156.8" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">W3</text>
