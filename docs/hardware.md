@@ -134,6 +134,24 @@ il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo magg
 > Il LED "L" del Nano è collegato a D13 e resta acceso quando l'HC-05 è alimentato
 > (~2 mA). Per risparmiare puoi rimuoverlo o tagliarne la pista.
 
+#### Condensatori di disaccoppiamento (consigliati)
+
+In trasmissione l'HC-05 assorbe picchi di corrente brevi ma intensi. A batteria
+il boost non riesce a seguirli e il 5 V cala per un istante: il Nano si riavvia
+e i display si spengono e riaccendono, tipicamente mentre giri le manopole
+(ogni scatto viene trasmesso al PC). Con l'USB collegato il problema non si presenta.
+
+![HC-05 con i condensatori di disaccoppiamento evidenziati](images/wiring-hc05-decoupling.svg)
+
+| # | Componente | Dove |
+|---|---|---|
+| 1 | Ceramico **100 nF** (104) | Fra VCC e GND dell'HC-05, saldato direttamente sui pin, terminali più corti possibile |
+| 2 | Elettrolitico **1000 µF 10 V** (al posto del 220 µF) | Fra 5 V e GND accanto al source dell'AO3401, striscia (−) a GND |
+
+L'elettrolitico va **prima** del MOSFET: se lo metti sul 5 V commutato, a ogni
+accensione dell'HC-05 (avvio e risveglio dal deep sleep) la corrente di carica
+del condensatore fa calare il rail e resetta il Nano.
+
 ### Alimentazione
 
 ![Catena di alimentazione: TP4056, load sharing, interruttore, MT3608](images/wiring-power.svg)
@@ -323,6 +341,111 @@ Differenze rispetto al prototipo:
    che non tocchino la scheda: il retro dei moduli ha piazzole scoperte.
 5. Le prime ricariche falle sotto controllo: a 1 A il TP4056 scalda.
 
+### Millefori 28×22 a fori singoli
+
+Alternativa compatta su una millefori classica a piazzole singole da 28 colonne
+× 22 righe (circa 71 × 56 mm), con tutto a bordo: Nano, TCA9548A, HC-05,
+TP4056, MT3608 e i condensatori di disaccoppiamento. Encoder, OLED,
+interruttore e batteria si collegano con connettori. Righe A–V dall'alto,
+colonne 1–28 da sinistra, viste dal lato componenti.
+
+![Millefori 28×22: lato componenti e lato saldature](images/layout-millefori-28x22.svg)
+
+Il disegno ha due viste:
+- **lato componenti**: posizione dei componenti e dei 29 fili isolati W1–W29;
+- **lato saldature (specchiato)**: le piste di filo stagnato da stendere fra le
+  piazzole. I cerchi colorati sono gli estremi dei fili W.
+
+I collegamenti sono stati verificati in automatico contro lo schema elettrico
+(40 reti, nessun corto e nessun collegamento mancante).
+
+Note di montaggio:
+- **Nano e TCA9548A su pettini femmina** (rialzati di circa 8,5 mm): sotto di
+  loro passano piste, fili e componenti coricati (R1, R4, C6, C7, C3). Monta
+  questi componenti prima dei pettini.
+- **HC-05 in verticale** sul suo pettine femmina (colonna 19, righe D–I), con il
+  lato componenti del modulo rivolto verso il Nano: dall'altro lato tocca il TCA.
+- **TP4056 e MT3608**: le loro piazzole non sono a passo 2,54 mm. Saldali con
+  spezzoni di reoforo nei fori indicati e isola il retro dei moduli (Kapton o
+  termorestringente).
+- **TCA9548A HW-617**: il disegno usa file di pin a 7 fori di distanza
+  (17,8 mm). Verificalo sul tuo modulo prima di saldare i pettini.
+- **W1 e W2** partono dallo stesso foro (A4): infila e salda insieme i due fili.
+
+| Componente | Fori |
+|---|---|
+| Arduino Nano, pettini femmina | riga C (D12 in C2 … TX1 in C16) e riga I (D13 in I2 … VIN in I16), USB verso sinistra |
+| TCA9548A HW-617, pettini femmina | colonna 21 (VIN in B21 … SC1 in M21) e colonna 28 (SC7 in B28 … SD2 in M28) |
+| MT3608 | VIN+ Q15 · VIN- U15 · VOUT+ Q28 · VOUT- U28 |
+| TP4056 (USB-C verso sinistra) | IN+ Q1 · OUT+ Q11 · B+ R11 · B- T11 · OUT- U11 |
+| Connettore ENC 1 | SW A10 · DT A11 · CLK A12 · GND A13 · + A14 |
+| Connettore ENC 2 | + A5 · GND A6 · SW A7 · DT A8 · CLK A9 |
+| Connettore ENC 3 | GND B1 · SW B2 · DT B3 · CLK B4 · + B5 |
+| Connettore ENC 4 | GND K3 · + K4 · CLK K5 · DT K6 · SW K7 |
+| Connettore OLED 1 | SDA O13 · SCL O14 · VCC O15 · GND O16 |
+| Connettore OLED 2 | GND O17 · VCC O18 · SCL O19 · SDA O20 |
+| Connettore OLED 3 | SDA O21 · SCL O22 · VCC O23 · GND O24 |
+| Connettore OLED 4 | GND O25 · VCC O26 · SCL O27 · SDA O28 |
+| Connettore INTERR. | C P13 · ON Q13 |
+| Connettore BATT | + R12 · - S12 |
+| Connettore HC-05 | EN D19 · VCC E19 · GND F19 · TXD G19 · RXD H19 · STATE I19 |
+| C1 100 nF | M9 – L9 |
+| C2 100 nF | O4 – N4 |
+| C3 220 µF | + B22 · − B23 (coricato) |
+| C4 100 nF | E18 – F18 |
+| C5 470 µF | + M2 · − N2 (in piedi) |
+| C6 100 µF | + D16 · − E16 (coricato) |
+| C7 100 µF | + G16 · − H16 (coricato) |
+| C8 100 µF | + N23 · − N24 (coricato) |
+| C9 100 µF | + N26 · − N25 (coricato) |
+| D1 1N5817 | anodo M11 · catodo M12 (in piedi, fascia verso SYS) |
+| Q1 BC547 | C M15 · B M16 · E M17 (lato piatto verso il basso) |
+| Q2 AO3401 | S K15 · D K16 · G K17 (adattatore SOT-23) |
+| Q3 AO3401 | G N10 · D N11 · S N12 (adattatore SOT-23) |
+| R1 1 kΩ | D5 – H5 (coricata) |
+| R2 2,2 kΩ | J18 – M18 (coricata) |
+| R3 10 kΩ | L17 – L16 (in piedi) |
+| R4 10 kΩ | J9 – J13 (coricata) |
+| R5 100 kΩ | L8 – K8 (in piedi) |
+| R6 100 kΩ | K11 – L11 (in piedi) |
+| R7 10 kΩ | O5 – N5 (in piedi) |
+| R8 10 kΩ | L5 – L6 (in piedi) |
+| R9 100 kΩ | N7 – M7 (in piedi) |
+
+Fili isolati sul lato componenti (rosso 5V, nero GND):
+
+| Filo | Rete | Da | A |
+|---|---|---|---|
+| W1 | 5V | A4 | J4 |
+| W2 | 5V | A4 | D12 |
+| W3 | GND | C1 | B6 |
+| W4 | TXD | D10 | G18 |
+| W5 | SDA | G12 | D20 |
+| W6 | RXD | H18 | E10 |
+| W7 | SCL | H12 | E20 |
+| W8 | VBT | E17 | J16 |
+| W9 | STATE | F11 | J19 |
+| W10 | D13 | H2 | J8 |
+| W11 | GND | H15 | L12 |
+| W12 | 5V | H14 | J15 |
+| W13 | GND | H17 | L18 |
+| W14 | VUSB_S | J12 | N6 |
+| W15 | SDA1 | J20 | N13 |
+| W16 | BASE | N16 | J14 |
+| W17 | SCL4 | J27 | N27 |
+| W18 | VBAT_S | K9 | N9 |
+| W19 | SCL1 | K20 | P14 |
+| W20 | GBT | K18 | M14 |
+| W21 | SDA4 | K27 | N28 |
+| W22 | GND | L7 | M4 |
+| W23 | GND | L10 | L7 |
+| W24 | SDA2 | L22 | N20 |
+| W25 | SCL3 | L27 | N22 |
+| W26 | VUSB_S | M5 | O3 |
+| W27 | VBAT | O11 | M8 |
+| W28 | SDA3 | M27 | N21 |
+| W29 | GND | N17 | U14 |
+
 ## Configurazione HC-05
 
 Va fatta una sola volta. Lo sketch `firmware/tools/hc05_setup/hc05_setup.ino`
@@ -368,7 +491,7 @@ giorni, scegli un boost a basso consumo a vuoto (es. TPS61023).
 | Encoder salta o conta doppio | Scambio CLK/DT, oppure encoder con 2 scatti per ciclo: aumenta la sensibilità nell'app |
 | L'app non trova il device | HC-05 non a 38400 baud, porta COM "in entrata" invece di "in uscita", PIN errato |
 | "Batteria scarica" con batteria carica | Partitore su A6 assente o con valori diversi da 100k/100k |
-| Si riavvia girando gli encoder | Boost sottodimensionato o senza elettrolitico sul 5 V |
+| Si riavvia girando gli encoder (display che si spengono e riaccendono da soli, solo a batteria) | Picchi di corrente dell'HC-05 in trasmissione: aggiungi i [condensatori di disaccoppiamento](#condensatori-di-disaccoppiamento-consigliati); verifica anche che il boost eroghi 5,0 V |
 | Nessun display, TCA9548A non risponde a 0x70 | SDA/SCL del Nano su pin sbagliati del modulo (es. SCL e RST): A4 → SDA, A5 → SCL |
 | Un display risponde a 0x3C ma resta nero | Modulo difettoso: scambialo con uno funzionante; se il problema lo segue, sostituiscilo |
 | I display si spengono poco dopo il collegamento al PC | Energy saver (attenuazione a 15 s, spegnimento a 60 s): il primo scatto di una manopola li riaccende; tempi modificabili nell'app |

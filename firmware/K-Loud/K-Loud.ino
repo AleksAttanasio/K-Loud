@@ -158,7 +158,10 @@ void loop() {
   }
 
   // --- Energy saver --------------------------------------------------------
-  uint32_t idleMs = now - gLastInput;
+  // millis() e non `now`: i callback del protocollo (volume cambiato dal PC)
+  // aggiornano gLastInput dopo che `now` è stato letto, e `now - gLastInput`
+  // andrebbe sotto zero spegnendo subito i display.
+  uint32_t idleMs = millis() - gLastInput;
   if (saverEnabled()) {
     if (gState == STATE_ACTIVE && gSettings.dimSec &&
         idleMs > gSettings.dimSec * 1000UL) {
