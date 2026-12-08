@@ -8975,7 +8975,7 @@
 				)
 			)
 		)
-		(property "Value" "Arduino_Nano_RP2040_Connect"
+		(property "Value" "Arduino Nano"
 			(at 157.48 22.86 0)
 			(show_name no)
 			(do_not_autoplace no)
