@@ -10985,18 +10985,18 @@
 		(descr "Resistor, Axial_DIN0207 series, Axial, Horizontal, pin pitch=7.62mm, 0.25W = 1/4W, length*diameter=6.3*2.5mm^2, http://cdn-reichelt.de/documents/datenblatt/B400/1_4W%23YAG.pdf")
 		(tags "Resistor Axial_DIN0207 series Axial Horizontal pin pitch 7.62mm 0.25W = 1/4W length 6.3mm diameter 2.5mm")
 		(property "Reference" "R3"
-			(at -2.787753 -0.996881 0)
+			(at 1.827643 0 0)
 			(layer "F.SilkS")
 			(uuid "45e78487-9433-41e2-ba9a-55c454b06ee6")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.9 0.9)
 					(thickness 0.15)
 				)
 			)
 		)
 		(property "Value" "100k"
-			(at -2.787753 0.524405 0)
+			(at 4.833444 0 0)
 			(layer "F.SilkS")
 			(uuid "0d2752e1-f6e5-4a92-97ee-29867632c289")
 			(effects
