@@ -30,7 +30,9 @@ constexpr uint8_t  BT_POWER_PIN = 13;   // HIGH = HC-05 alimentato (via NPN + P-
 // I2C: SDA = A4, SCL = A5. Multiplexer TCA9548A, OLED SSD1306 128x32 su canali 0..3
 // ---------------------------------------------------------------------------
 constexpr uint8_t TCA9548A_ADDR = 0x70;
-constexpr uint32_t I2C_CLOCK    = 400000;
+// 100 kHz: più tollerante ai disturbi dell'HC-05 sui cavi I2C (a 400 kHz gli
+// OLED si spegnevano per un istante durante la trasmissione Bluetooth).
+constexpr uint32_t I2C_CLOCK    = 100000;
 
 // ---------------------------------------------------------------------------
 // Alimentazione
