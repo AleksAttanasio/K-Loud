@@ -7078,7 +7078,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moduli_arduino:OLED_0.91_128x32_I2C_SoloFori"
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 			(at 41.91 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -7390,7 +7390,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "moduli_arduino:KY-040_Encoder_SoloFori"
+		(property "Footprint" "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
 			(at 264.16 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -7560,7 +7560,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moduli_arduino:OLED_0.91_128x32_I2C_SoloFori"
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 			(at 58.42 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -7647,7 +7647,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "moduli_arduino:KY-040_Encoder_SoloFori"
+		(property "Footprint" "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
 			(at 264.16 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -8467,7 +8467,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "moduli_arduino:KY-040_Encoder_SoloFori"
+		(property "Footprint" "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
 			(at 264.16 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -8639,7 +8639,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "moduli_arduino:KY-040_Encoder_SoloFori"
+		(property "Footprint" "Connector_JST:JST_XH_B5B-XH-A_1x05_P2.50mm_Vertical"
 			(at 264.16 104.14 0)
 			(hide yes)
 			(show_name no)
@@ -8899,7 +8899,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moduli_arduino:OLED_0.91_128x32_I2C_SoloFori"
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 			(at 74.93 27.94 0)
 			(hide yes)
 			(show_name no)
@@ -9332,7 +9332,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "moduli_arduino:OLED_0.91_128x32_I2C_SoloFori"
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 			(at 91.44 27.94 0)
 			(hide yes)
 			(show_name no)
