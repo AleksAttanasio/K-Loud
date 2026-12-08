@@ -49,8 +49,8 @@ flowchart LR
 | 1 | Resistore 1 kΩ + 1 resistore 2,2 kΩ (o 2× 1 kΩ in serie) | Partitore 5 V → 3,3 V sulla RX dell'HC-05 |
 | 3 | Condensatori ceramici 100 nF | Filtro su A6 e A7, disaccoppiamento sui pin dell'HC-05 |
 | 1 | Elettrolitico 220 µF 10 V | Riserva sul rail 5 V: assorbe i picchi dell'HC-05 (in trasmissione e all'accensione via MOSFET) ed evita reset del Nano. Polarizzato: striscia (−) a GND |
-| 4 | Elettrolitici 100 µF 10 V | Uno per OLED, sul suo VCC: evitano che i display si spengano per un istante quando l'HC-05 trasmette (vedi [variante con condensatori di disaccoppiamento](#variante-con-condensatori-di-disaccoppiamento-consigliata)) |
-| 1 | Elettrolitico 470 µF 10 V | Riserva aggiuntiva per i picchi dell'HC-05 (vedi [variante con condensatori di disaccoppiamento](#variante-con-condensatori-di-disaccoppiamento-consigliata)) |
+| 1 | Elettrolitico 1000 µF 10 V | Sostituisce il 220 µF come unica riserva sul rail 5 V (vedi [variante con condensatori di disaccoppiamento](#variante-con-condensatori-di-disaccoppiamento-consigliata)) |
+| 1 | Elettrolitico 47 µF 10 V + ceramico 100 nF | In parallelo sul VCC dell'OLED 1 (display 0) (vedi [variante con condensatori di disaccoppiamento](#variante-con-condensatori-di-disaccoppiamento-consigliata)) |
 | — | Millefori, cavetti Dupont, connettori JST, viti, 4 manopole, contenitore (es. stampato 3D) | |
 
 > **Alternativa più semplice per l'alimentazione**: un modulo tipo *Adafruit PowerBoost 1000C*
@@ -277,18 +277,23 @@ In trasmissione l'HC-05 assorbe picchi di corrente brevi ma intensi. Sulla
 breadboard il 5 V che arriva agli OLED cala per un istante e i display si
 spengono e si riaccendono da soli (il Nano non si riavvia: tornano subito nomi e
 volumi), tipicamente mentre giri le manopole, perché ogni scatto viene
-trasmesso al PC. La correzione decisiva è un elettrolitico sui binari accanto
-all'alimentazione di ogni OLED.
+trasmesso al PC. La correzione è una riserva più grande sul rail 5 V (un solo
+elettrolitico da 1000 µF al posto del 220 µF) e un disaccoppiamento locale sul
+primo display.
 
 ![Breadboard con i condensatori di disaccoppiamento evidenziati](images/layout-breadboard-decoupling.svg)
 
 | Componente | Posizione |
 |---|---|
 | C4 100 nF ceramico (104) | e40 – e41: colonna 40 = GND, colonna 41 = VCC dell'HC-05 |
-| C5 470 µF 10 V | Colonna 47: + sul binario + superiore, − (striscia) sul binario − |
-| C6–C9 100 µF 10 V | Colonne 33, 41, 49, 58 (una per OLED): − (striscia) sul binario − inferiore, + sul binario + inferiore |
+| C3 1000 µF 10 V (al posto del 220 µF) | Colonna 45: + sul binario + superiore, − (striscia) sul binario − |
+| C5 100 nF ceramico (104) | Colonna 31, fra binario − e binario + inferiori (OLED 1 / display 0) |
+| C6 47 µF 10 V | Colonna 33: − (striscia) sul binario − inferiore, + sul binario + inferiore, in parallelo a C5 |
 
-C5 va sui binari, cioè **prima** dell'AO3401: se lo metti sul 5 V commutato, a
+C5 e C6 vanno solo sull'OLED 1 (display 0, canale SD0): gli altri display non
+hanno condensatori propri.
+
+C3 va sui binari, cioè **prima** dell'AO3401: se lo metti sul 5 V commutato, a
 ogni accensione dell'HC-05 (avvio e risveglio dal deep sleep) la corrente di
 carica del condensatore fa calare il rail e resetta il Nano.
 
@@ -364,4 +369,4 @@ giorni, scegli un boost a basso consumo a vuoto (es. TPS61023).
 | L'app non trova il device | HC-05 non a 38400 baud, porta COM "in entrata" invece di "in uscita", PIN errato |
 | "Batteria scarica" con batteria carica | Partitore su A6 assente o con valori diversi da 100k/100k |
 | Si riavvia girando gli encoder | Boost sottodimensionato o senza elettrolitico sul 5 V |
-| I display si spengono per un istante girando le manopole e tornano da soli con nomi e volumi (solo con il Bluetooth attivo) | Picchi di corrente dell'HC-05 che fanno calare il VCC degli OLED: aggiungi un elettrolitico da 100 µF per OLED (vedi [condensatori di disaccoppiamento](#variante-con-condensatori-di-disaccoppiamento-consigliata)) |
+| I display si spengono per un istante girando le manopole e tornano da soli con nomi e volumi (solo con il Bluetooth attivo) | Picchi di corrente dell'HC-05 che fanno calare il VCC degli OLED: sostituisci il 220 µF con un 1000 µF e metti 47 µF + 100 nF sull'OLED 1 (vedi [condensatori di disaccoppiamento](#variante-con-condensatori-di-disaccoppiamento-consigliata)) |
