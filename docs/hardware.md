@@ -134,6 +134,24 @@ il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo magg
 > Il LED "L" del Nano è collegato a D13 e resta acceso quando l'HC-05 è alimentato
 > (~2 mA). Per risparmiare puoi rimuoverlo o tagliarne la pista.
 
+#### Condensatori di disaccoppiamento (consigliati)
+
+In trasmissione l'HC-05 assorbe picchi di corrente brevi ma intensi. A batteria
+il boost non riesce a seguirli e il 5 V cala per un istante: il Nano si riavvia
+e i display si spengono e riaccendono, tipicamente mentre giri le manopole
+(ogni scatto viene trasmesso al PC). Con l'USB collegato il problema non si presenta.
+
+![HC-05 con i condensatori di disaccoppiamento evidenziati](images/wiring-hc05-decoupling.svg)
+
+| # | Componente | Dove |
+|---|---|---|
+| 1 | Ceramico **100 nF** (104) | Fra VCC e GND dell'HC-05, saldato direttamente sui pin, terminali più corti possibile |
+| 2 | Elettrolitico **1000 µF 10 V** (al posto del 220 µF) | Fra 5 V e GND accanto al source dell'AO3401, striscia (−) a GND |
+
+L'elettrolitico va **prima** del MOSFET: se lo metti sul 5 V commutato, a ogni
+accensione dell'HC-05 (avvio e risveglio dal deep sleep) la corrente di carica
+del condensatore fa calare il rail e resetta il Nano.
+
 ### Alimentazione
 
 ![Catena di alimentazione: TP4056, load sharing, interruttore, MT3608](images/wiring-power.svg)
@@ -368,7 +386,7 @@ giorni, scegli un boost a basso consumo a vuoto (es. TPS61023).
 | Encoder salta o conta doppio | Scambio CLK/DT, oppure encoder con 2 scatti per ciclo: aumenta la sensibilità nell'app |
 | L'app non trova il device | HC-05 non a 38400 baud, porta COM "in entrata" invece di "in uscita", PIN errato |
 | "Batteria scarica" con batteria carica | Partitore su A6 assente o con valori diversi da 100k/100k |
-| Si riavvia girando gli encoder | Boost sottodimensionato o senza elettrolitico sul 5 V |
+| Si riavvia girando gli encoder (display che si spengono e riaccendono da soli, solo a batteria) | Picchi di corrente dell'HC-05 in trasmissione: aggiungi i [condensatori di disaccoppiamento](#condensatori-di-disaccoppiamento-consigliati); verifica anche che il boost eroghi 5,0 V |
 | Nessun display, TCA9548A non risponde a 0x70 | SDA/SCL del Nano su pin sbagliati del modulo (es. SCL e RST): A4 → SDA, A5 → SCL |
 | Un display risponde a 0x3C ma resta nero | Modulo difettoso: scambialo con uno funzionante; se il problema lo segue, sostituiscilo |
 | I display si spengono poco dopo il collegamento al PC | Energy saver (attenuazione a 15 s, spegnimento a 60 s): il primo scatto di una manopola li riaccende; tempi modificabili nell'app |
