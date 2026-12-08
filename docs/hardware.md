@@ -47,8 +47,10 @@ flowchart LR
 | 4 | Resistori 100 kΩ | Partitore batteria (2), pull-down gate load sharing (1), scorta |
 | 4 | Resistori 10 kΩ | Partitore USB (2), pull-up gate HC-05 (1), base NPN (1) |
 | 1 | Resistore 1 kΩ + 1 resistore 2,2 kΩ (o 2× 1 kΩ in serie) | Partitore 5 V → 3,3 V sulla RX dell'HC-05 |
-| 2 | Condensatori ceramici 100 nF | Filtro su A6 e A7 |
+| 3 | Condensatori ceramici 100 nF | Filtro su A6 e A7, disaccoppiamento sui pin dell'HC-05 |
 | 1 | Elettrolitico 220 µF 10 V | Riserva sul rail 5 V: assorbe i picchi dell'HC-05 (in trasmissione e all'accensione via MOSFET) ed evita reset del Nano. Polarizzato: striscia (−) a GND |
+| 1 | Elettrolitico 1000 µF 10 V | Sostituisce il 220 µF come unica riserva sul rail 5 V (vedi [variante con condensatori di disaccoppiamento](#variante-con-condensatori-di-disaccoppiamento-consigliata)) |
+| 1 | Elettrolitico 47 µF 10 V + ceramico 100 nF | In parallelo sul VCC dell'OLED 1 (display 0) (vedi [variante con condensatori di disaccoppiamento](#variante-con-condensatori-di-disaccoppiamento-consigliata)) |
 | — | Millefori, cavetti Dupont, connettori JST, viti, 4 manopole, contenitore (es. stampato 3D) | |
 
 > **Alternativa più semplice per l'alimentazione**: un modulo tipo *Adafruit PowerBoost 1000C*
@@ -181,6 +183,146 @@ L'interruttore spegne il dispositivo ma la batteria continua a caricarsi se l'US
 Durante l'upload via USB con la batteria montata, porta l'interruttore su OFF:
 così il 5 V arriva solo dall'USB del Nano.
 
+## Breadboard e millefori
+
+Due disposizioni pronte, con le stesse posizioni e lo stesso circuito completo
+(batteria e alimentazione comprese): il prototipo su breadboard e la versione
+definitiva saldata. Le connessioni di entrambi i disegni sono state verificate in
+automatico contro lo schema elettrico (40 reti). Righe a–j e colonne
+1–63 come sono stampate su una breadboard da 830 fori.
+
+### Prototipo su breadboard
+
+![Disposizione su breadboard da 830 fori](images/layout-breadboard.svg)
+
+Monta tutto ma **collega la LiPo per ultima**. Prima prova con batteria
+scollegata e interruttore su OFF: il circuito è alimentato dall'USB del Nano e
+puoi controllare display, encoder e Bluetooth senza rischi. Poi tara l'MT3608 a
+5,0 V da solo, collegalo, e solo alla fine collega la batteria. I contatti di una
+breadboard non sono affidabili: con la LiPo collegata non lasciare il prototipo
+in carica incustodito.
+
+| Componente | Posizione |
+|---|---|
+| Arduino Nano | Colonne 3–17, pin in riga **d** (D12 … TX1) e riga **h** (D13 … VIN), USB a sinistra |
+| HC-05 | Riga **a**, colonne 37–42 (STATE, RXD, TXD, GND, VCC, EN), modulo verso l'esterno |
+| R1 1 kΩ | e33 – e38 |
+| R2 2,2 kΩ | d38 – d43 |
+| Q1 BC547 | c47 (C), c48 (B), c49 (E), lato piatto verso la riga e |
+| Q2 AO3401 su adattatore | c51 (S), c52 (D), c53 (G), adattatore montato in verticale |
+| R3 10 kΩ | a53 – binario + superiore |
+| R4 10 kΩ | e48 – f48, a cavallo del canale centrale |
+| C3 220 µF | Colonna 45: + sul binario + superiore, − (striscia) sul binario − |
+| R5 100 kΩ | g54 – g58 |
+| R6 100 kΩ | j54 – binario − inferiore |
+| C1 100 nF | h54 – h55 |
+| R7 10 kΩ | h56 – h60 |
+| R8 10 kΩ | j56 – binario − inferiore |
+| C2 100 nF | i55 – i56 |
+
+| Ponticello | Da → a |
+|---|---|
+| 5V del Nano | j14 → binario + inferiore |
+| GND del Nano | j16 → binario − inferiore |
+| Binari superiori | binario + inf. col. 62 → binario + sup.; binario − inf. col. 63 → binario − sup. |
+| Colonna 43 = GND | a43 → binario − superiore; GND dell'HC-05: c40 → c43 |
+| D9 → partitore RXD | c33 → c6 |
+| TXD → D8 | b39 → b7 |
+| STATE → A3 | c37 → i9 |
+| Gate dell'AO3401 | d47 → d53 |
+| Source AO3401 al 5V | a51 → binario + superiore |
+| 5V commutato all'HC-05 | b52 → b41 |
+| Emettitore a GND | a49 → binario − superiore |
+| D13 → base | j48 → i3 |
+| Colonna 55 = GND | j55 → binario − inferiore |
+| A6 / A7 | f54 → i12 · f56 → i13 |
+
+Moduli esterni con cavetti Dupont maschio-femmina:
+
+| Modulo | Collegamenti |
+|---|---|
+| Encoder 1 | CLK a13 · DT a12 · SW a11 · + binario + sup. col. 25 · GND binario − sup. col. 26 |
+| Encoder 2 | CLK a10 · DT a9 · SW a8 · + col. 22 · GND col. 23 |
+| Encoder 3 | CLK a5 · DT a4 · SW a3 · + col. 19 · GND col. 20 |
+| Encoder 4 | CLK j6 · DT j7 · SW j8 · + binario + inf. col. 2 · GND binario − inf. col. 1 |
+| TCA9548A | SDA j10 · SCL j11 · VIN binario + inf. col. 20 · GND, A0, A1, A2 binario − inf. col. 22, 24, 26, 28 |
+| OLED 1–4 | SDA/SCL ai pin SDn/SCn del TCA9548A (femmina-femmina); VCC binario + inf. col. 35, 43, 52, 60; GND binario − inf. col. 34, 42, 51, 59 |
+
+Alimentazione e batteria:
+
+| Componente / ponticello | Posizione |
+|---|---|
+| Q3 AO3401 (load sharing) | c59 (S), c60 (D), c61 (G), adattatore montato in verticale |
+| D1 1N5817 | Coricato fra a61 (anodo) e a59 (catodo, fascia verso a59) |
+| R9 100 kΩ (pull-down del gate) | e61 – e57 |
+| Colonna 57 superiore = GND | a57 → binario − superiore |
+| IN+ verso il partitore USB | b61 → f60 |
+| OUT+ verso il partitore batteria | b60 → f58 |
+
+| Modulo | Collegamenti |
+|---|---|
+| TP4056 | IN+ → d61 · OUT+ → d60 · OUT− → binario − sup. col. 56 · B+/B− → batteria · IN− libero |
+| Interruttore | C → d59 · ON → MT3608 VIN+ · OFF libero |
+| MT3608 | VIN− → binario − sup. col. 59 · VOUT+ → binario + sup. col. 61 · VOUT− → binario − sup. col. 60 |
+
+Il 5V del circuito arriva dall'MT3608 sui binari e alimenta il Nano dal pin 5V
+(ponticello j14). Su molte breadboard i binari sono interrotti a metà: in quel
+caso ponticella le due metà di ogni binario. Gli adattatori SOT-23 degli AO3401
+hanno i pin nell'ordine S-D-G: se il tuo ha un ordine diverso, sposta i collegamenti
+di conseguenza.
+
+#### Variante con condensatori di disaccoppiamento (consigliata)
+
+In trasmissione l'HC-05 assorbe picchi di corrente brevi ma intensi. Sulla
+breadboard il 5 V che arriva agli OLED cala per un istante e i display si
+spengono e si riaccendono da soli (il Nano non si riavvia: tornano subito nomi e
+volumi), tipicamente mentre giri le manopole, perché ogni scatto viene
+trasmesso al PC. La correzione è una riserva più grande sul rail 5 V (un solo
+elettrolitico da 1000 µF al posto del 220 µF) e un disaccoppiamento locale sul
+primo display.
+
+![Breadboard con i condensatori di disaccoppiamento evidenziati](images/layout-breadboard-decoupling.svg)
+
+| Componente | Posizione |
+|---|---|
+| C4 100 nF ceramico (104) | e40 – e41: colonna 40 = GND, colonna 41 = VCC dell'HC-05 |
+| C3 1000 µF 10 V (al posto del 220 µF) | Colonna 45: + sul binario + superiore, − (striscia) sul binario − |
+| C5 100 nF ceramico (104) | Colonna 31, fra binario − e binario + inferiori (OLED 1 / display 0) |
+| C6 47 µF 10 V | Colonna 33: − (striscia) sul binario − inferiore, + sul binario + inferiore, in parallelo a C5 |
+
+C5 e C6 vanno solo sull'OLED 1 (display 0, canale SD0): gli altri display non
+hanno condensatori propri.
+
+C3 va sui binari, cioè **prima** dell'AO3401: se lo metti sul 5 V commutato, a
+ogni accensione dell'HC-05 (avvio e risveglio dal deep sleep) la corrente di
+carica del condensatore fa calare il rail e resetta il Nano.
+
+### Versione definitiva su millefori
+
+![Disposizione su millefori a piste tipo breadboard, con batteria](images/layout-millefori.svg)
+
+Consiglio una **millefori a piste tipo breadboard** da 830 fori (es. ElectroCookie,
+Adafruit Perma-Proto): ha le stesse strisce da 5 fori e gli stessi binari, quindi
+il prototipo si trasferisce 1:1 e ogni posizione delle tabelle sopra resta valida.
+Rispetto a una millefori a piazzole singole si risparmiano decine di fili da
+saldare, che sono la fonte d'errore più comune. Se usi comunque una millefori
+classica, riproduci le strisce unendo ogni gruppo di 5 piazzole con un filo stagnato.
+
+Differenze rispetto al prototipo:
+- **Nano e HC-05 su pettini femmina**, per poterli togliere; encoder e TCA9548A
+  su pettini maschi saldati negli stessi fori dei cavetti.
+- Tutto il resto, alimentazione compresa, ha le posizioni delle tabelle sopra.
+
+**Prima di collegare la batteria**
+1. Tara l'MT3608 a 5,0 V da solo, prima di saldarlo alla scheda.
+2. Controlla la polarità del connettore JST della batteria: non è standard fra
+   produttori, il filo rosso deve arrivare a B+ del TP4056.
+3. Prima accensione **senza Nano e senza HC-05** nei pettini: misura 5,0 V fra i
+   binari con interruttore ON (a batteria) e con l'USB del TP4056 collegato.
+4. Isola TP4056 e MT3608 (termorestringente o nastro Kapton) e fissali in modo
+   che non tocchino la scheda: il retro dei moduli ha piazzole scoperte.
+5. Le prime ricariche falle sotto controllo: a 1 A il TP4056 scalda.
+
 ## Configurazione HC-05
 
 Va fatta una sola volta. Lo sketch `firmware/tools/hc05_setup/hc05_setup.ino`
@@ -231,3 +373,4 @@ giorni, scegli un boost a basso consumo a vuoto (es. TPS61023).
 | Un display risponde a 0x3C ma resta nero | Modulo difettoso: scambialo con uno funzionante; se il problema lo segue, sostituiscilo |
 | I display si spengono poco dopo il collegamento al PC | Energy saver (attenuazione a 15 s, spegnimento a 60 s): il primo scatto di una manopola li riaccende; tempi modificabili nell'app |
 | Gli schermi non si attenuano mai | USB collegato al TP4056 (A7 alto): con l'USB l'energy saver è disattivato di default, attivalo nell'app se serve. Senza USB: partitore su A7 collegato al 5 V invece che a IN+ |
+| I display si spengono per un istante girando le manopole e tornano da soli con nomi e volumi (solo con il Bluetooth attivo) | Picchi di corrente dell'HC-05 che fanno calare il VCC degli OLED: sostituisci il 220 µF con un 1000 µF e metti 47 µF + 100 nF sull'OLED 1 (vedi [condensatori di disaccoppiamento](#variante-con-condensatori-di-disaccoppiamento-consigliata)) |
