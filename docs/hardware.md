@@ -361,7 +361,7 @@ I collegamenti sono stati verificati in automatico contro lo schema elettrico
 
 Note di montaggio:
 - **Nano e TCA9548A su pettini femmina** (rialzati di circa 8,5 mm): sotto di
-  loro passano piste, fili e componenti coricati (R1, R4, C6, C7, C3). Monta
+  loro passano piste, fili e componenti coricati (R1, R4, C6). Monta
   questi componenti prima dei pettini.
 - **HC-05 in verticale** sul suo pettine femmina (colonna 19, righe D–I), con il
   lato componenti del modulo rivolto verso il Nano: dall'altro lato tocca il TCA.
@@ -371,6 +371,9 @@ Note di montaggio:
 - **TCA9548A HW-617**: il disegno usa file di pin a 7 fori di distanza
   (17,8 mm). Verificalo sul tuo modulo prima di saldare i pettini.
 - **W1 e W2** partono dallo stesso foro (A4): infila e salda insieme i due fili.
+- **Condensatori**: C3 da 1000 µF sostituisce sia il 220 µF sia il 470 µF. C5
+  (104) e C6 (47 µF) servono solo all'OLED 1 (display 0): stanno in N23–N26,
+  il punto da cui il 5 V scende verso la fila P e il connettore dell'OLED 1.
 
 | Componente | Fori |
 |---|---|
@@ -391,13 +394,10 @@ Note di montaggio:
 | Connettore HC-05 | EN D19 · VCC E19 · GND F19 · TXD G19 · RXD H19 · STATE I19 |
 | C1 100 nF | M9 – L9 |
 | C2 100 nF | O4 – N4 |
-| C3 220 µF | + B22 · − B23 (coricato) |
+| C3 1000 µF 10 V, Ø 8 mm (es. 8×20) | + M2 · − N2 (in piedi) |
 | C4 100 nF | E18 – F18 |
-| C5 470 µF | + M2 · − N2 (in piedi) |
-| C6 100 µF | + D16 · − E16 (coricato) |
-| C7 100 µF | + G16 · − H16 (coricato) |
-| C8 100 µF | + N23 · − N24 (coricato) |
-| C9 100 µF | + N26 · − N25 (coricato) |
+| C5 100 nF (104) | + N26 · − N25 (OLED 1 / display 0) |
+| C6 47 µF 10 V | + N23 · − N24 (coricato, OLED 1 / display 0) |
 | D1 1N5817 | anodo M11 · catodo M12 (in piedi, fascia verso SYS) |
 | Q1 BC547 | C M15 · B M16 · E M17 (lato piatto verso il basso) |
 | Q2 AO3401 | S K15 · D K16 · G K17 (adattatore SOT-23) |
