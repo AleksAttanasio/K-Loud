@@ -5,7 +5,7 @@ namespace KLoud.Core.Device;
 
 /// <summary>
 /// Costanti e framing del servizio Nordic UART esposto dalla variante ESP32-C3
-/// (vedi docs/protocol.md, "Trasporto BLE"). Nessuna dipendenza dalle API Bluetooth:
+/// (vedi docs/tecnica/protocollo.md, "Trasporto BLE"). Nessuna dipendenza dalle API Bluetooth:
 /// è la parte testabile senza hardware.
 /// </summary>
 public static class NordicUart

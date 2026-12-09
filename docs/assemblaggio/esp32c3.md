@@ -1,14 +1,14 @@
-# Hardware e cablaggio: versione ESP32-C3
+# ESP32-C3 SuperMini (Bluetooth LE)
 
 Variante di K-Loud basata sulla scheda **ESP32-C3 SuperMini** (es. DUBEUYEW
 "ESP32-C3 Mini") con il **Bluetooth Low Energy integrato** al posto dell'HC-05.
-La versione con Arduino Nano resta documentata in [hardware.md](hardware.md).
+La versione con Arduino Nano resta documentata in [Arduino Nano + HC-05](nano.md).
 
 > **App desktop:** la C3 ha solo Bluetooth LE, senza il profilo seriale SPP, e
 > Windows non crea una porta COM. Nell'app scegli il trasporto **Bluetooth LE**
 > in *Impostazioni*: si collega da sola al servizio descritto in
-> [protocol.md](protocol.md#trasporto-ble-esp32-c3), senza associazione
-> (vedi [desktop.md](desktop.md#variante-esp32-c3-bluetooth-le)).
+> [protocollo](../tecnica/protocollo.md#trasporto-ble-esp32-c3), senza associazione
+> (vedi [manuale dell'applicazione](../app.md#variante-esp32-c3-bluetooth-le)).
 
 ## Panoramica
 
@@ -102,7 +102,7 @@ nello schema.
 
 ### Encoder (KY-040) e pulsanti
 
-![Collegamento dei 4 encoder KY-040 alla C3 e al MCP23017](images/esp32c3/wiring-encoders.svg)
+![Collegamento dei 4 encoder KY-040 alla C3 e al MCP23017](../images/esp32c3/wiring-encoders.svg)
 
 | Encoder | CLK (A) | DT (B) | SW | + | GND |
 |---|---|---|---|---|---|
@@ -122,7 +122,7 @@ contrario scambia CLK e DT, oppure usa *Inverti direzione* nell'app.
 
 ### I2C: TCA9548A, MCP23017 e OLED
 
-![Collegamento di TCA9548A, MCP23017 e dei 4 OLED](images/esp32c3/wiring-i2c.svg)
+![Collegamento di TCA9548A, MCP23017 e dei 4 OLED](../images/esp32c3/wiring-i2c.svg)
 
 | TCA9548A | Collegamento |
 |---|---|
@@ -151,11 +151,11 @@ sono sui moduli OLED.
 
 ### Alimentazione
 
-![Catena di alimentazione con secondo Schottky verso la C3](images/esp32c3/wiring-power.svg)
+![Catena di alimentazione con secondo Schottky verso la C3](../images/esp32c3/wiring-power.svg)
 
-![Partitori di misura su GPIO4 (batteria) e GPA4 (USB)](images/esp32c3/wiring-sense.svg)
+![Partitori di misura su GPIO4 (batteria) e GPA4 (USB)](../images/esp32c3/wiring-sense.svg)
 
-La parte fino al boost è identica alla versione Nano (vedi [hardware.md](hardware.md#alimentazione)
+La parte fino al boost è identica alla versione Nano (vedi [Arduino Nano](nano.md#alimentazione)
 per il funzionamento del load sharing).
 
 | Da | A | Note |
@@ -186,7 +186,7 @@ all'indietro, e D2 impedisce che il boost alimenti la porta USB del PC.
 1. **Tara l'MT3608** prima di collegarlo: alimentalo dalla batteria (o 3,7 V da
    alimentatore), misura l'uscita col multimetro e gira il trimmer fino a **5,0 V**.
    Di fabbrica può uscire anche a 20 V e più.
-2. **Carica il firmware** sulla C3 via USB-C, prima di cablarla (vedi [firmware-esp32c3.md](firmware-esp32c3.md)).
+2. **Carica il firmware** sulla C3 via USB-C, prima di cablarla (vedi [firmware](../tecnica/firmware.md#esp32-c3)).
 3. Monta la sezione di alimentazione su millefori e verifica, senza la C3:
    - senza USB e interruttore ON: 5,0 V all'uscita del boost, ~4,7 V dopo D2;
    - con USB: stessi valori, LED di carica del TP4056 acceso;

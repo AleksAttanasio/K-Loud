@@ -1,4 +1,4 @@
-# Protocollo seriale K-Loud
+# Protocollo di comunicazione
 
 Il device e l'app desktop si scambiano righe di testo. Il trasporto dipende
 dalla variante hardware:

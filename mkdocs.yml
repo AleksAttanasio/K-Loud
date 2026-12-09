@@ -1,0 +1,87 @@
+site_name: K-Loud
+site_description: Mixer di volume Bluetooth a 4 canali con app per Windows
+site_author: Aleks Attanasio
+site_url: https://aleksattanasio.github.io/K-Loud/
+repo_url: https://github.com/AleksAttanasio/K-Loud
+repo_name: AleksAttanasio/K-Loud
+edit_uri: edit/develop/docs/
+copyright: Copyright &copy; Aleks Attanasio
+exclude_docs: |
+  requirements.txt
+
+theme:
+  name: material
+  language: it
+  icon:
+    logo: material/knob
+    repo: fontawesome/brands/github
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Tema scuro
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Tema chiaro
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.indexes
+    - navigation.footer
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+    - content.tabs.link
+
+plugins:
+  - search:
+      lang: it
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
+
+nav:
+  - Home: index.md
+  - Assemblaggio:
+      - assemblaggio/index.md
+      - Circuito stampato (PCB): assemblaggio/pcb.md
+      - Arduino Nano cablato: assemblaggio/nano.md
+      - ESP32-C3 SuperMini: assemblaggio/esp32c3.md
+  - Dispositivo: dispositivo.md
+  - Applicazione: app.md
+  - Documentazione tecnica:
+      - Firmware: tecnica/firmware.md
+      - Protocollo: tecnica/protocollo.md
+      - Applicazione: tecnica/app.md

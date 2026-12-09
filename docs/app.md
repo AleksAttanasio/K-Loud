@@ -1,36 +1,36 @@
-# App desktop (Windows)
+# Manuale dell'applicazione
 
-App WPF in `desktop/` (.NET 10, Windows 10 versione 2004 o successiva / Windows 11).
-Gira in background con un'icona nell'area di notifica, riceve gli eventi del
-device via Bluetooth e regola i volumi tramite le Core Audio API di Windows.
+L'app **K-Loud** per Windows (Windows 10 versione 2004 o successiva, Windows 11)
+gira in background con un'icona nell'area di notifica, riceve gli eventi del
+dispositivo via Bluetooth e regola i volumi delle applicazioni.
 
-Supporta entrambe le varianti del device, scegliendo il trasporto nelle
+Supporta tutte le varianti del dispositivo, scegliendo il trasporto nelle
 Impostazioni:
 
 | Variante | Trasporto | Collegamento |
 |---|---|---|
-| Arduino Nano + HC-05 | **Seriale / porta COM** (Bluetooth classico SPP), default | Associazione in Windows, poi porta COM |
+| Arduino Nano + HC-05 (cablato o PCB) | **Seriale / porta COM** (Bluetooth classico SPP), default | Associazione in Windows, poi porta COM |
 | ESP32-C3 SuperMini | **Bluetooth LE** (servizio Nordic UART) | Nessuna associazione e nessuna porta COM |
 
-## Compilazione
+## Installazione
 
-Requisito: [.NET SDK 10](https://dotnet.microsoft.com/download).
+L'app è un unico eseguibile, `K-Loud.exe`, che non richiede installazione né il
+runtime .NET. Si ottiene compilando i sorgenti (vedi
+[compilazione](tecnica/app.md#compilazione)).
 
-```bash
-dotnet build desktop/KLoud.sln
-```
-```bash
-dotnet test desktop/KLoud.sln
-```
+1. Copia `K-Loud.exe` in una cartella stabile, ad esempio `%LOCALAPPDATA%\K-Loud`.
+2. Avvialo con un doppio click: si apre la finestra principale. Chiudendola
+   l'app resta attiva nell'area di notifica.
+3. Se vuoi che parta con Windows attiva **Avvio automatico** nella pagina
+   *Impostazioni* e premi **Salva**. Con *Avvio silenzioso* (default) all'avvio
+   di Windows compare solo l'icona nella tray.
 
-Eseguibile singolo, senza bisogno di installare il runtime .NET:
+!!! warning
+    Sposta l'eseguibile nella cartella definitiva **prima** di attivare l'avvio
+    automatico: il registro di Windows punta al percorso del file.
 
-```bash
-dotnet publish desktop/src/KLoud.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
-```
-
-Copia `publish/K-Loud.exe` in una cartella stabile (es. `%LOCALAPPDATA%\K-Loud`)
-**prima** di attivare l'avvio automatico: il registro punta al percorso dell'eseguibile.
+Per disinstallare: disattiva l'avvio automatico, chiudi l'app da *Esci* nel menu
+della tray e cancella l'eseguibile e la cartella `%APPDATA%\K-Loud`.
 
 ## Primo collegamento
 
@@ -119,17 +119,4 @@ torna all'ultima configurazione salvata.
 | `%APPDATA%\K-Loud\config.json` | Configurazione (se corrotta viene salvata come `.bak` e si riparte dai default) |
 | `%APPDATA%\K-Loud\error.log` | Errori non gestiti |
 
-## Architettura
-
-| Componente | Ruolo |
-|---|---|
-| `KLoud.Core/Protocol` | Parser e writer del [protocollo](protocol.md) |
-| `KLoud.Core/Device/IDeviceConnection` | Astrazione comune ai trasporti: eventi messaggi/stato, `Send`, `Reconnect`; l'app dipende solo da questa |
-| `KLoud.Core/Device/SwitchableDeviceConnection` | Usa il trasporto scelto in configurazione e lo sostituisce quando cambia, senza ricreare mixer e UI |
-| `KLoud.Core/Device/DeviceConnection` | Trasporto seriale: thread dedicato, rilevamento porta, heartbeat `PING` ogni 5 s, riconnessione con backoff |
-| `KLoud.Core/Device/BleDeviceConnection` | Trasporto BLE (API WinRT `Windows.Devices.Bluetooth`): scansione, GATT Nordic UART, stesso handshake, heartbeat e backoff |
-| `KLoud.Core/Device/NordicUart` | UUID del servizio, suddivisione delle scritture in blocchi da 20 byte, `LineAssembler` per ricomporre le righe dalle notifiche |
-| `KLoud.Core/Audio/CoreAudioBackend` | Volumi master/microfono e sessioni per applicazione (NAudio) |
-| `KLoud.Core/Mixing/Mixer` | Applica encoder e pulsanti, segue l'app attiva, invia al device solo i cambiamenti |
-| `KLoud.Core/Mixing/MixerHost` | Esegue il mixer su un thread MTA dedicato (oggetti COM sempre sullo stesso thread), tick ogni 250 ms |
-| `KLoud.App` | UI WPF (MVVM), tray icon, istanza singola, avvio automatico |
+Per la struttura interna dell'app vedi la [documentazione tecnica](tecnica/app.md).

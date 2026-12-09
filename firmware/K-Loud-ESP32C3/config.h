@@ -44,7 +44,7 @@ constexpr uint16_t BAT_MISSING_MV  = 2500; // sotto: lettura non valida, ignorat
 
 // ---------------------------------------------------------------------------
 // Bluetooth Low Energy: servizio "Nordic UART" (NUS), righe di testo come
-// nella versione con HC-05 (vedi docs/protocol.md).
+// nella versione con HC-05 (vedi docs/tecnica/protocollo.md).
 // ---------------------------------------------------------------------------
 #define BLE_DEVICE_NAME "K-Loud"
 #define NUS_SERVICE_UUID "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"
