@@ -26,6 +26,41 @@ della sua distinta e segui la guida passo per passo.
 - Cavo USB per programmare la scheda (Mini-USB o USB-C a seconda del Nano; USB-C per la C3)
 - Alimentatore da banco 3,7–4,2 V (facoltativo, comodo per tarare il boost)
 
+## Flusso di montaggio
+
+```mermaid
+flowchart LR
+    A[Tara MT3608<br/>a 5,0 V] --> B[Carica il firmware<br/>sul microcontrollore]
+    B --> C[Salda o cabla<br/>l'alimentazione]
+    C --> D{Misure ok?<br/>5,0 V, partitori}
+    D -- no --> C
+    D -- sì --> E[Microcontrollore<br/>+ 1 display]
+    E --> F[Altri display<br/>ed encoder]
+    F --> G[Bluetooth e<br/>collegamento all'app]
+```
+
+Ogni guida segue questo ordine: un errore di alimentazione viene trovato con il
+multimetro prima che possa danneggiare i moduli più delicati.
+
+## Tecnica di saldatura
+
+- **Dal più basso al più alto**: prima SMD e resistori, poi condensatori e
+  transistor, poi connettori ed elettrolitici, per ultimi zoccoli e moduli.
+- **Punta pulita e stagnata**, temperatura 330–350 °C per stagno senza piombo
+  (300–320 °C per Sn63/Pb37); qualche secondo in più sulle piazzole collegate a GND.
+- **Scalda piazzola e reoforo insieme**, poi porta lo stagno sul giunto, non
+  sulla punta: la saldatura buona è lucida e a forma di cono.
+- **Un pin, verifica, poi il resto**: per connettori, strip e moduli salda un
+  solo pin, controlla che il pezzo sia dritto e appoggiato, poi completa.
+- **Componenti polarizzati**: diodi (fascia = catodo), elettrolitici (striscia = −),
+  transistor (lato piatto), MOSFET SOT-23 e connettori: controlla due volte prima
+  di saldare, dissaldarli è la parte difficile.
+- **Ponti di stagno**: rimuovili con la treccia dissaldante e un po' di flussante.
+
+!!! tip "Immagini"
+    Tutti gli schemi di cablaggio e le tavole si aprono a schermo intero con un
+    click e si possono ingrandire per leggere i dettagli.
+
 ## Regole di sicurezza comuni
 
 !!! danger "Tara l'MT3608 prima di collegarlo"

@@ -14,6 +14,27 @@ di disaccoppiamento consigliati già previsti. Il progetto KiCad è in
 | Moduli | Arduino Nano, HC-05, TCA9548A, TP4056, MT3608 montati sulla scheda |
 | Fuori scheda | 4 encoder, 4 OLED, batteria e interruttore, collegati con connettori JST |
 
+!!! tip "Ingrandire le immagini"
+    Clicca su qualsiasi immagine per aprirla a schermo intero; nella vista
+    ingrandita puoi zoomare con un altro click o con la rotella e spostarti trascinando.
+
+## Vista della scheda
+
+=== "Vista 3D"
+
+    ![Render 3D della PCB K-Loud](../images/pcb/render-3d.jpg){ data-gallery="pcb" }
+
+=== "Dall'alto"
+
+    ![PCB vista dall'alto con serigrafia](../images/pcb/render-top.jpg){ data-gallery="pcb" }
+
+=== "Schema elettrico"
+
+    ![Schema elettrico della variante Nano + HC-05](../images/pcb/schema.svg){ data-gallery="pcb" }
+
+Le immagini sono generate dal progetto KiCad con `python tools/tavole_pcb.py`:
+rilancialo dopo ogni modifica alla scheda.
+
 ## Produzione
 
 Da KiCad: *File → Fabrication Outputs → Gerbers* (strati F.Cu, B.Cu, F/B.Mask,
@@ -67,7 +88,10 @@ del produttore. Spessore 1,6 mm, finitura HASL e rame da 1 oz vanno bene.
 ## Piedinatura dei connettori
 
 I connettori sono numerati come in serigrafia. `ENCn` e `DISn` partono da 0:
-**ENC0 / DIS0 sono il canale 1** (CH1) dell'app.
+**ENC0 / DIS0 sono il canale 1** (CH1) dell'app. Il pin 1 di ogni connettore è
+la piazzola quadrata.
+
+![Connettori della PCB verso encoder, display, batteria e interruttore](../images/pcb/connettori.svg){ data-gallery="pcb" }
 
 | Connettore | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 |
 |---|---|---|---|---|---|
@@ -90,23 +114,104 @@ direzione* nell'app invece di rifare il cavetto.
 
 ## Ordine di saldatura
 
-Salda dal componente più basso al più alto, così la scheda resta appoggiata al
-banco mentre lavori.
+La regola è saldare **dal componente più basso al più alto**: così, girando la
+scheda per saldare dal lato rame, ogni componente resta premuto contro il banco
+dal proprio peso. I moduli vanno per ultimi, perché coprono le piazzole di
+altri componenti.
 
-1. **Q1 e Q3 (AO3401A, SOT-23)**: stagna una piazzola, posiziona il MOSFET con le
-   pinzette, salda il primo piedino e poi gli altri due. Controlla col
-   multimetro che non ci siano ponti.
-2. **Resistori R1–R9** e **diodo D1** (la fascia del catodo come in serigrafia).
-   Attenzione ai valori: R6 = 1 kΩ, R7 = 2,2 kΩ, R1/R3/R4 = 100 kΩ, gli altri 10 kΩ.
-3. **Condensatori ceramici CC0–CC6** (100 nF, non polarizzati).
-4. **Q2 (BC547)**: lato piatto come nel disegno in serigrafia (piedinatura C-B-E).
-5. **Connettori JST** ENC0–ENC3, DIS0–DIS3, PW0, SW0: tienili premuti contro la
-   scheda mentre saldi il primo pin.
-6. **Elettrolitici EC0 (1000 µF) ed EC1 (47 µF)**: polarizzati, la striscia (−)
-   va verso il lato non marcato "+" della serigrafia.
-7. **Strip femmina** per Nano, HC-05 e TCA9548A (oppure saldatura diretta dei moduli).
-8. **TP4056 e MT3608**: saldali con pin a pettine o spezzoni di reoforo, dopo
-   aver **tarato l'MT3608 a 5,0 V** (vedi [regole di sicurezza](index.md#regole-di-sicurezza-comuni)).
+![Ordine di saldatura: i numeri indicano il passo di ciascun componente](../images/pcb/panoramica.svg){ data-gallery="saldatura" }
+
+### Consigli prima di iniziare
+
+- **Controlla la scheda nuda**: con il multimetro in continuità verifica che 5 V
+  e GND non siano in corto (pin + e GND di un connettore ENC).
+- **Temperatura**: 330–350 °C per stagno senza piombo, 300–320 °C per Sn63/Pb37.
+  Per le piazzole collegate ai piani di massa (GND) alza di 20–30 °C o insisti
+  qualche secondo in più.
+- **Flussante** sulle piazzole SMD e sui pin dei moduli: le saldature vengono
+  lucide e senza ponti.
+- **Un pin alla volta, poi verifica**: per connettori e strip salda un solo pin,
+  controlla che il componente sia dritto e appoggiato, poi salda gli altri.
+- **Taglia i reofori** di resistori, diodo e condensatori subito dopo ogni passo,
+  a 1 mm dalla saldatura: i reofori lunghi intralciano i passi successivi.
+- Tieni a portata di mano la [distinta](#sulla-scheda): i valori sono stampati
+  anche in serigrafia accanto a ogni riferimento.
+
+### 1 · MOSFET SMD (Q1, Q3)
+
+![Passo 1: MOSFET Q1 e Q3](../images/pcb/saldatura-1.svg){ data-gallery="saldatura" }
+
+Sono gli unici componenti SMD e si saldano molto meglio a scheda vuota.
+Stagna **una** piazzola, appoggia l'AO3401A con le pinzette, scalda la piazzola
+stagnata finché il piedino affonda, poi salda gli altri due. Rispetta
+l'orientamento: un piedino da un lato, due dall'altro, come il disegno in
+serigrafia. Verifica con il multimetro che fra i tre piedini non ci siano ponti.
+
+### 2 · Resistori e diodo (R1–R9, D1)
+
+![Passo 2: resistori e diodo](../images/pcb/saldatura-2.svg){ data-gallery="saldatura" }
+
+| Valore | Codice colori (4 bande) | Riferimenti |
+|---|---|---|
+| 100 kΩ | marrone, nero, giallo | R1, R3, R4 |
+| 10 kΩ | marrone, nero, arancio | R2, R5, R8, R9 |
+| 2,2 kΩ | rosso, rosso, rosso | R7 |
+| 1 kΩ | marrone, nero, rosso | R6 |
+
+Piega i reofori a filo del corpo, inseriscili e allargali leggermente dal lato
+rame perché non escano mentre giri la scheda. **D1 (1N5817) è polarizzato**: la
+fascia grigia va verso la piazzola marcata **K**.
+
+### 3 · Condensatori ceramici (CC0–CC6)
+
+![Passo 3: condensatori ceramici](../images/pcb/saldatura-3.svg){ data-gallery="saldatura" }
+
+Tutti da 100 nF (sigla **104**), senza polarità. CC4 e CC5 filtrano le misure di
+batteria e USB, CC6 disaccoppia l'HC-05, gli altri il rail 5 V.
+
+### 4 · Transistor BC547 (Q2)
+
+![Passo 4: transistor Q2](../images/pcb/saldatura-4.svg){ data-gallery="saldatura" }
+
+Il lato piatto va orientato come il semicerchio in serigrafia (piedinatura
+C-B-E). Lascia 2–3 mm fra corpo e scheda e salda velocemente: il TO-92 non ama
+il calore prolungato.
+
+### 5 · Connettori JST (ENC, DIS, PW0, SW0)
+
+![Passo 5: connettori JST](../images/pcb/saldatura-5.svg){ data-gallery="saldatura" }
+
+Orienta il connettore con la chiave come in serigrafia, salda un pin, verifica che
+sia appoggiato e dritto, poi gli altri. Fai lo stesso controllo sulla polarità
+del connettore della batteria **PW0** rispetto al cavo della tua LiPo (vedi
+[regole di sicurezza](index.md#regole-di-sicurezza-comuni)).
+
+### 6 · Elettrolitici (EC0, EC1)
+
+![Passo 6: condensatori elettrolitici](../images/pcb/saldatura-6.svg){ data-gallery="saldatura" }
+
+**Polarizzati**: il reoforo lungo (+) va nel foro marcato **+** in serigrafia,
+quindi la striscia (−) stampata sul condensatore resta dal lato opposto. Un elettrolitico al
+contrario si scalda e può aprirsi. EC0 è il 1000 µF, EC1 il 47 µF.
+
+### 7 · Zoccoli dei moduli (A2, BT1, U5)
+
+![Passo 7: strip femmina per Nano, HC-05 e TCA9548A](../images/pcb/saldatura-7.svg){ data-gallery="saldatura" }
+
+Usa strip femmina per Arduino Nano (2 × 15), HC-05 (1 × 6) e TCA9548A (2 × 12),
+così potrai sostituire i moduli. Trucco per allinearle: infila le strip sui pin
+del modulo, appoggia il tutto sulla scheda e salda i due pin agli estremi di ogni
+fila; poi togli il modulo e completa le saldature.
+
+### 8 · Caricatore e boost (PWM1, PWM2)
+
+![Passo 8: TP4056 e MT3608](../images/pcb/saldatura-8.svg){ data-gallery="saldatura" }
+
+**Tara l'MT3608 a 5,0 V prima di saldarlo** (vedi
+[regole di sicurezza](index.md#regole-di-sicurezza-comuni)). I due moduli si
+saldano con spezzoni di reoforo o pin a pettine passanti nelle piazzole: tienili
+paralleli alla scheda, rispettando le diciture IN/OUT/B± e VIN/VOUT della
+serigrafia. Il connettore USB-C del TP4056 deve sporgere verso il bordo.
 
 ## Collaudo
 

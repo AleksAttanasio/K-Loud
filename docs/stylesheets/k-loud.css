@@ -1,0 +1,201 @@
+/* Tema del sito allineato all'app desktop (desktop/src/KLoud.App/Themes/Dark.xaml) */
+
+:root,
+[data-md-color-scheme="slate"] {
+  --kl-window: #161616;
+  --kl-content: #111111;
+  --kl-card: #1f1f1f;
+  --kl-surface: #262626;
+  --kl-surface-hover: #303030;
+  --kl-card-border: #2a2a2a;
+  --kl-control-border: #3a3a3a;
+  --kl-text: #ffffff;
+  --kl-text-2: #bdbdbd;
+  --kl-muted: #7a7a7a;
+  --kl-accent: #ff6b00;
+  --kl-accent-hover: #ff8126;
+  --kl-accent-soft: rgba(255, 107, 0, 0.15);
+
+  --md-text-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --md-code-font: "Cascadia Mono", Consolas, "SFMono-Regular", Menlo, monospace;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-hue: 0;
+  --md-default-bg-color: var(--kl-content);
+  --md-default-fg-color: rgba(255, 255, 255, 0.92);
+  --md-default-fg-color--light: var(--kl-text-2);
+  --md-default-fg-color--lighter: var(--kl-muted);
+  --md-default-fg-color--lightest: var(--kl-control-border);
+
+  --md-primary-fg-color: var(--kl-window);
+  --md-primary-fg-color--light: var(--kl-surface);
+  --md-primary-fg-color--dark: #0c0c0c;
+  --md-primary-bg-color: var(--kl-text);
+  --md-primary-bg-color--light: var(--kl-text-2);
+
+  --md-accent-fg-color: var(--kl-accent-hover);
+  --md-accent-fg-color--transparent: var(--kl-accent-soft);
+
+  --md-typeset-color: rgba(255, 255, 255, 0.88);
+  --md-typeset-a-color: var(--kl-accent);
+  --md-typeset-mark-color: var(--kl-accent-soft);
+  --md-typeset-table-color: var(--kl-card-border);
+  --md-typeset-table-color--light: var(--kl-surface);
+
+  --md-code-bg-color: var(--kl-card);
+  --md-code-fg-color: #e6e6e6;
+  --md-code-hl-color: var(--kl-accent-soft);
+
+  --md-footer-bg-color: var(--kl-window);
+  --md-footer-bg-color--dark: #0c0c0c;
+
+  --md-shadow-z1: none;
+  --md-shadow-z2: 0 0 0 1px var(--kl-card-border);
+  --md-shadow-z3: 0 0 0 1px var(--kl-card-border);
+
+  /* Diagrammi mermaid */
+  --md-mermaid-font-family: var(--md-text-font);
+  --md-mermaid-node-bg-color: var(--kl-surface);
+  --md-mermaid-node-fg-color: var(--kl-text);
+  --md-mermaid-edge-color: var(--kl-text-2);
+  --md-mermaid-label-bg-color: var(--kl-content);
+  --md-mermaid-label-fg-color: var(--kl-text-2);
+}
+
+/* Intestazione, schede e barra laterale come la sidebar dell'app */
+.md-header,
+.md-tabs {
+  background-color: var(--kl-window);
+}
+.md-header {
+  border-bottom: 1px solid var(--kl-card-border);
+}
+.md-tabs {
+  border-bottom: 1px solid var(--kl-card-border);
+}
+.md-tabs__link--active,
+.md-tabs__item--active .md-tabs__link {
+  color: var(--kl-accent);
+}
+.md-header__title {
+  font-weight: 700;
+}
+.md-header__button.md-logo img {
+  height: 1.6rem;
+  width: 1.6rem;
+}
+
+.md-nav__link--active,
+.md-nav__item .md-nav__link--active {
+  color: var(--kl-accent);
+}
+
+.md-search__form {
+  background-color: var(--kl-surface);
+  border-radius: 10px;
+}
+.md-search__form:hover {
+  background-color: var(--kl-surface-hover);
+}
+
+/* Titoli */
+.md-typeset h1 {
+  color: var(--kl-text);
+  font-weight: 700;
+}
+.md-typeset h2,
+.md-typeset h3 {
+  color: var(--kl-text);
+  font-weight: 600;
+}
+
+/* Tabelle come le card dell'app */
+.md-typeset table:not([class]) {
+  background-color: var(--kl-card);
+  border: 1px solid var(--kl-card-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.md-typeset table:not([class]) th {
+  background-color: var(--kl-surface);
+  color: var(--kl-text);
+}
+.md-typeset table:not([class]) tr:hover {
+  background-color: var(--kl-surface);
+}
+
+/* Blocchi di codice e admonition */
+.md-typeset pre > code,
+.md-typeset .highlight {
+  border-radius: 10px;
+}
+.md-typeset .admonition,
+.md-typeset details {
+  background-color: var(--kl-card);
+  border-radius: 14px;
+  border-width: 1px;
+  border-color: var(--kl-card-border);
+  border-left-width: 4px;
+}
+
+/* Card della home */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  background-color: var(--kl-card);
+  border: 1px solid var(--kl-card-border);
+  border-radius: 14px;
+}
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid > .card:hover {
+  border-color: var(--kl-accent);
+  box-shadow: none;
+}
+.md-typeset .grid.cards .twemoji,
+.md-typeset .grid.cards svg {
+  color: var(--kl-accent);
+}
+
+/* Schede (tab) del contenuto */
+.md-typeset .tabbed-labels > label:hover,
+.md-typeset .tabbed-set > input:checked + label {
+  color: var(--kl-accent);
+}
+.md-typeset .tabbed-labels::before {
+  background: var(--kl-accent);
+}
+
+/* Immagini: angoli arrotondati e cursore di zoom */
+.md-typeset img {
+  border-radius: 10px;
+}
+.md-typeset a.glightbox img {
+  cursor: zoom-in;
+  transition: box-shadow 0.15s ease;
+}
+.md-typeset a.glightbox:hover img {
+  box-shadow: 0 0 0 2px var(--kl-accent);
+}
+
+/* Lightbox: sfondo scuro del tema */
+.goverlay {
+  background: rgba(10, 10, 10, 0.94) !important;
+}
+.glightbox-clean .gslide-description {
+  background: var(--kl-card) !important;
+}
+.glightbox-clean .gslide-title {
+  color: var(--kl-text) !important;
+  font-family: var(--md-text-font);
+}
+.glightbox-clean .gclose,
+.glightbox-clean .gnext,
+.glightbox-clean .gprev {
+  background-color: var(--kl-surface) !important;
+  border-radius: 10px;
+}
+
+/* Piè di pagina */
+.md-footer-meta {
+  border-top: 1px solid var(--kl-card-border);
+}

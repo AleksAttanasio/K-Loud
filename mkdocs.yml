@@ -12,24 +12,16 @@ exclude_docs: |
 theme:
   name: material
   language: it
+  font: false
+  logo: assets/logo.svg
+  favicon: assets/logo.svg
   icon:
-    logo: material/knob
     repo: fontawesome/brands/github
+  # L'app ha solo il tema scuro: il sito usa la stessa palette (vedi stylesheets/k-loud.css).
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      primary: indigo
-      accent: amber
-      toggle:
-        icon: material/weather-night
-        name: Tema scuro
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      primary: indigo
-      accent: amber
-      toggle:
-        icon: material/weather-sunny
-        name: Tema chiaro
+    scheme: slate
+    primary: custom
+    accent: custom
   features:
     - navigation.tabs
     - navigation.sections
@@ -44,6 +36,19 @@ theme:
 plugins:
   - search:
       lang: it
+  - glightbox:
+      zoomable: true
+      draggable: true
+      touchNavigation: true
+      loop: false
+      effect: fade
+      width: 100%
+      height: auto
+      auto_caption: true
+      caption_position: bottom
+
+extra_css:
+  - stylesheets/k-loud.css
 
 markdown_extensions:
   - admonition
