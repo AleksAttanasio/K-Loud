@@ -1,0 +1,9 @@
+# KiCad: file temporanei, impostazioni locali e cronologia
+~*.lck
+*.lck
+*.kicad_prl
+.history/
+*-backups/
+fp-info-cache
+_autosave-*
+*.bak
