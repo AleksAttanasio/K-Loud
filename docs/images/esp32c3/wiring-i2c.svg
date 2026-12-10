@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="800" viewBox="0 0 1140 800">
-<title>I2C: TCA9548A, MCP23017 e OLED → ESP32-C3</title>
-<rect x="0" y="0" width="1140" height="800" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="1139" height="799" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">I2C: TCA9548A, MCP23017 e OLED → ESP32-C3</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1110" height="724" viewBox="20 28 1110 724">
+<rect x="20" y="28" width="1110" height="724" rx="12" fill="#ffffff"/>
+<rect x="20.5" y="28.5" width="1109" height="723" rx="12" fill="none" stroke="#d0d7de"/>
 <rect x="658" y="140" width="44" height="50" rx="10" fill="#c9ccd1" stroke="#7d8288" stroke-width="2"/>
 <rect x="440" y="80" width="240" height="170" rx="8" fill="#1e3a5f" stroke="#0f2440" stroke-width="2"/>
 <rect x="454" y="132" width="12" height="66" rx="2" fill="#d4af37"/>
@@ -49,7 +47,7 @@
 <circle cx="291" cy="231" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <rect x="84" y="158" width="84" height="34" fill="#111"/>
 <text x="220" y="174" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">MCP23017</text>
-<text x="220" y="190" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#d9c9f0" text-anchor="middle" font-weight="normal">indirizzo 0x20</text>
+<text x="220" y="190" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#d9c9f0" text-anchor="middle" font-weight="normal">0x20</text>
 <rect x="90" y="118" width="12" height="12" fill="#1a1a1a"/><rect x="93.5" y="121.5" width="5" height="5" fill="#d4af37"/>
 <text x="96" y="144" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">GPA0</text>
 <rect x="114" y="118" width="12" height="12" fill="#1a1a1a"/><rect x="117.5" y="121.5" width="5" height="5" fill="#d4af37"/>
@@ -89,7 +87,7 @@
 <circle cx="781" cy="441" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <rect x="710" y="370" width="40" height="40" fill="#111"/>
 <text x="585" y="388" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">TCA9548A</text>
-<text x="585" y="408" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9" text-anchor="middle" font-weight="normal">indirizzo 0x70</text>
+<text x="585" y="408" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9" text-anchor="middle" font-weight="normal">0x70</text>
 <rect x="494" y="336" width="12" height="12" fill="#1a1a1a"/><rect x="497.5" y="339.5" width="5" height="5" fill="#d4af37"/>
 <text x="500" y="362" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffe066" text-anchor="middle" font-weight="bold">VIN</text>
 <rect x="518" y="336" width="12" height="12" fill="#1a1a1a"/><rect x="521.5" y="339.5" width="5" height="5" fill="#d4af37"/>
@@ -368,12 +366,4 @@
 <text x="144" y="104" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#57606a" text-anchor="middle" font-weight="bold">SW3</text>
 <text x="168" y="104" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#57606a" text-anchor="middle" font-weight="bold">SW4</text>
 <text x="192" y="104" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#57606a" text-anchor="middle" font-weight="bold">USB</text>
-<text x="740" y="130" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Blu = SDA · giallo = SCL</text>
-<text x="740" y="147" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Magenta = 3,3 V · nero = GND</text>
-<text x="740" y="164" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Tutto a 3,3 V: VIN del TCA9548A,</text>
-<text x="740" y="181" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">VCC degli OLED, VDD del MCP23017</text>
-<text x="740" y="198" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">TCA9548A: A0–A2 a GND → 0x70, RST libero</text>
-<text x="740" y="215" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">MCP23017: A0–A2 a GND → 0x20</text>
-<text x="740" y="232" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">RST del MCP23017 a 3,3 V: senza, resta in reset</text>
-<text x="740" y="249" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">100 nF fra VDD e VSS del MCP23017</text>
 </svg>

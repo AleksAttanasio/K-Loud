@@ -15,12 +15,26 @@ di disaccoppiamento consigliati già previsti. Il progetto KiCad è in
 | Fuori scheda | 4 encoder, 4 OLED, batteria e interruttore, collegati con connettori JST |
 
 !!! tip "Ingrandire le immagini"
-    Clicca su qualsiasi immagine per aprirla a schermo intero; nella vista
-    ingrandita puoi zoomare con un altro click o con la rotella e spostarti trascinando.
+    Clicca su qualsiasi immagine per aprirla a schermo intero. Zoom con la
+    rotella, con il pinch o con i tasti **+** / **−**; doppio click per
+    ingrandire un punto, trascina per spostarti, **0** per adattare alla
+    finestra, frecce per passare all'immagine successiva.
 
 ## Vista della scheda
 
-=== "Vista 3D"
+### Modello 3D interattivo
+
+<div class="kl-pcb3d" data-model="../../images/pcb/k-loud.glb" data-components="../../images/pcb/componenti.json"></div>
+
+Trascina per ruotare, rotella per lo zoom, tasto destro (o due dita) per
+spostare la vista. Passando sopra un componente compaiono il riferimento e il
+valore. Il modello viene dal progetto KiCad; Arduino Nano, HC-05, TCA9548A,
+TP4056 e MT3608 non hanno un modello 3D in KiCad e sono disegnati in modo
+semplificato (il pulsante *Moduli* li nasconde, per vedere le piazzole sotto).
+
+### Immagini
+
+=== "Render 3D"
 
     ![Render 3D della PCB K-Loud](../images/pcb/render-3d.jpg){ data-gallery="pcb" }
 
@@ -93,6 +107,10 @@ la piazzola quadrata.
 
 ![Connettori della PCB verso encoder, display, batteria e interruttore](../images/pcb/connettori.svg){ data-gallery="pcb" }
 
+Nel disegno ogni riquadro indica il modulo collegato, il connettore e l'ordine
+dei pin a partire dal pin 1 (`1 →`). Encoder e display usano connettori
+**JST XH** (passo 2,5 mm), batteria e interruttore **JST PH** (passo 2 mm).
+
 | Connettore | Pin 1 | Pin 2 | Pin 3 | Pin 4 | Pin 5 |
 |---|---|---|---|---|---|
 | ENC0 (CH1) | CLK → D2 | DT → D3 | SW → D4 | + (5 V) | GND |
@@ -120,6 +138,13 @@ dal proprio peso. I moduli vanno per ultimi, perché coprono le piazzole di
 altri componenti.
 
 ![Ordine di saldatura: i numeri indicano il passo di ciascun componente](../images/pcb/panoramica.svg){ data-gallery="saldatura" }
+
+!!! info "Come leggere le tavole"
+    - Nella panoramica ogni componente porta il **numero del passo** in cui si
+      salda; a destra lo stesso numero con l'elenco dei riferimenti.
+    - Nelle tavole dei singoli passi il numero in alto a destra è il passo;
+      in **arancio** i componenti da saldare in quel passo, **tratteggiati** quelli
+      già saldati nei passi precedenti.
 
 ### Consigli prima di iniziare
 

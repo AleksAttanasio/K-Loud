@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="840" viewBox="0 0 1000 840">
-<title>Encoder KY-040 → Arduino Nano</title>
-<rect x="0" y="0" width="1000" height="840" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="999" height="839" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1f2328">Encoder KY-040 → Arduino Nano</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="955" height="733" viewBox="15 84 955 733">
+<rect x="15" y="84" width="955" height="733" rx="12" fill="#ffffff"/>
+<rect x="15.5" y="84.5" width="954" height="732" rx="12" fill="none" stroke="#d0d7de"/>
 <rect x="266" y="472" width="48" height="46" rx="4" fill="#c9ccd1" stroke="#7d8288" stroke-width="2"/>
 <rect x="300" y="420" width="460" height="150" rx="8" fill="#1d5fa8" stroke="#0f3d70" stroke-width="2"/>
 <rect x="524" y="469" width="52" height="52" fill="#202020" transform="rotate(45 550 495)"/>
@@ -251,9 +249,4 @@
 <text x="56" y="288" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">GND</text>
 <rect x="43.9" y="299" width="24.1" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#d62728" stroke-width="1"/>
 <text x="56" y="312" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">5V</text>
-<text x="640" y="690" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Filo giallo = CLK (A) · blu = DT (B) · verde = SW</text>
-<text x="640" y="708" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Rosso = 5V · nero = GND</text>
-<text x="640" y="726" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Pallino = collegamento</text>
-<text x="640" y="744" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Ponticello = incrocio senza contatto</text>
-<text x="640" y="762" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Encoder al contrario? Scambia CLK e DT</text>
 </svg>

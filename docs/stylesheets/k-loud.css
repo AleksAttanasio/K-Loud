@@ -169,30 +169,551 @@
 .md-typeset img {
   border-radius: 10px;
 }
-.md-typeset a.glightbox img {
+.md-typeset img.kl-zoomable {
   cursor: zoom-in;
   transition: box-shadow 0.15s ease;
 }
-.md-typeset a.glightbox:hover img {
+.md-typeset img.kl-zoomable:hover,
+.md-typeset img.kl-zoomable:focus-visible {
   box-shadow: 0 0 0 2px var(--kl-accent);
+  outline: none;
 }
 
-/* Lightbox: sfondo scuro del tema */
-.goverlay {
-  background: rgba(10, 10, 10, 0.94) !important;
+/* Visualizzatore a schermo intero (javascripts/zoom.js) */
+html.kl-zoom-open {
+  overflow: hidden;
 }
-.glightbox-clean .gslide-description {
-  background: var(--kl-card) !important;
+.kl-zoom {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.96);
+  display: flex;
+  flex-direction: column;
 }
-.glightbox-clean .gslide-title {
-  color: var(--kl-text) !important;
+.kl-zoom[hidden] {
+  display: none;
+}
+.kl-zoom__stage {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+}
+.kl-zoom__stage.is-dragging {
+  cursor: grabbing;
+}
+.kl-zoom__img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none !important;
+  border-radius: 6px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.kl-zoom__toolbar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  background: var(--kl-card);
+  border: 1px solid var(--kl-card-border);
+  border-radius: 12px;
+}
+.kl-zoom__btn,
+.kl-zoom__nav {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--kl-text);
+  cursor: pointer;
+}
+.kl-zoom__btn:hover,
+.kl-zoom__nav:hover {
+  background: var(--kl-surface-hover);
+  color: var(--kl-accent);
+}
+.kl-zoom__btn svg,
+.kl-zoom__nav svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.kl-zoom__close {
+  margin-left: 4px;
+}
+.kl-zoom__level {
+  min-width: 52px;
+  text-align: center;
+  font: 600 0.75rem var(--md-code-font);
+  color: var(--kl-text-2);
+}
+.kl-zoom__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 64px;
+  background: var(--kl-card);
+  border: 1px solid var(--kl-card-border);
+}
+.kl-zoom__nav--prev {
+  left: 12px;
+}
+.kl-zoom__nav--next {
+  right: 12px;
+}
+.kl-zoom__nav[hidden] {
+  display: none;
+}
+.kl-zoom__foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px;
+  background: var(--kl-window);
+  border-top: 1px solid var(--kl-card-border);
+  color: var(--kl-text-2);
+  font: 0.8rem var(--md-text-font);
+}
+.kl-zoom__counter {
+  color: var(--kl-muted);
+  white-space: nowrap;
+}
+
+/* Visualizzatore 3D della PCB (javascripts/pcb3d.js) */
+.kl-pcb3d {
+  position: relative;
+  margin: 1em 0;
+  border: 1px solid var(--kl-card-border);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--kl-content);
+}
+.kl-pcb3d__start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: radial-gradient(circle at 50% 45%, #262626, #111111 70%);
+  color: var(--kl-text);
+  font: 600 0.8rem var(--md-text-font);
+  cursor: pointer;
+}
+.kl-pcb3d__start:hover {
+  color: var(--kl-accent);
+}
+.kl-pcb3d__start-icon {
+  font-size: 2.2rem;
+  color: var(--kl-accent);
+}
+.kl-pcb3d__view {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.kl-pcb3d:fullscreen .kl-pcb3d__view {
+  aspect-ratio: auto;
+  height: calc(100vh - 52px);
+}
+.kl-pcb3d__view canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+.kl-pcb3d__status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--kl-text-2);
+  font-size: 0.75rem;
+}
+.kl-pcb3d__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  background: var(--kl-card);
+  border-top: 1px solid var(--kl-card-border);
+}
+.kl-pcb3d__btn,
+.kl-sim button {
+  padding: 5px 12px;
+  border: 1px solid var(--kl-control-border);
+  border-radius: 10px;
+  background: var(--kl-surface);
+  color: var(--kl-text);
+  font: 600 0.7rem var(--md-text-font);
+  cursor: pointer;
+}
+.kl-pcb3d__btn:hover,
+.kl-sim button:hover {
+  border-color: var(--kl-accent);
+  color: var(--kl-accent);
+}
+.kl-pcb3d__btn[aria-pressed="false"] {
+  opacity: 0.55;
+}
+.kl-pcb3d__btn[aria-pressed="true"] {
+  border-color: var(--kl-accent);
+}
+.kl-pcb3d__sep {
+  width: 1px;
+  height: 20px;
+  background: var(--kl-card-border);
+}
+.kl-pcb3d__tip {
+  position: absolute;
+  pointer-events: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--kl-card);
+  border: 1px solid var(--kl-accent);
+  color: var(--kl-text);
+  font: 600 0.7rem var(--md-code-font);
+  white-space: nowrap;
+}
+
+/* Schemi interattivi (javascripts/circuito.js) */
+.kl-sim {
+  margin: 1.2em 0;
+  padding: 14px;
+  border: 1px solid var(--kl-card-border);
+  border-radius: 14px;
+  background: var(--kl-card);
+}
+.kl-sim svg {
+  display: block;
+  width: 100%;
+  height: auto;
   font-family: var(--md-text-font);
 }
-.glightbox-clean .gclose,
-.glightbox-clean .gnext,
-.glightbox-clean .gprev {
-  background-color: var(--kl-surface) !important;
+.kl-sim svg text {
+  fill: var(--kl-text);
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+}
+.kl-sim svg text.kl-sub {
+  fill: var(--kl-muted);
+  font-size: 10.5px;
+  font-weight: 400;
+}
+.kl-sim svg text.kl-lbl {
+  fill: var(--kl-text-2);
+  font-size: 11px;
+  font-weight: 400;
+}
+.kl-sim__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-bottom: 10px;
+  font-size: 0.75rem;
+}
+.kl-sim__controls label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.kl-sim input[type="checkbox"],
+.kl-sim input[type="range"] {
+  accent-color: var(--kl-accent);
+}
+.kl-sim__range input {
+  width: 160px;
+}
+.kl-sim__range output {
+  min-width: 52px;
+  font-family: var(--md-code-font);
+  color: var(--kl-accent);
+}
+.kl-sim button[aria-pressed="true"] {
+  border-color: var(--kl-accent);
+  background: var(--kl-accent-soft);
+  color: var(--kl-accent);
+}
+.kl-sim__log {
+  min-height: 7.5em;
+  margin: 10px 0 0;
+  padding: 10px 12px;
   border-radius: 10px;
+  background: var(--kl-content);
+  color: var(--kl-text-2);
+  font: 0.7rem/1.5 var(--md-code-font);
+  white-space: pre;
+  overflow-x: auto;
+}
+
+/* Blocchi */
+.kl-blk {
+  cursor: pointer;
+  outline: none;
+}
+.kl-blk rect {
+  fill: var(--kl-surface);
+  stroke: var(--kl-control-border);
+  stroke-width: 1.5;
+  transition: fill 0.15s, stroke 0.15s;
+}
+.kl-blk:hover rect,
+.kl-blk:focus-visible rect {
+  stroke: var(--kl-accent);
+}
+.kl-blk.is-active rect {
+  fill: var(--kl-accent-soft);
+  stroke: var(--kl-accent);
+  stroke-width: 2;
+}
+.kl-wire {
+  color: var(--kl-muted);
+}
+.kl-wire path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.kl-wire text {
+  fill: var(--kl-muted) !important;
+  font-size: 10.5px !important;
+  font-weight: 400 !important;
+}
+.kl-wire--radio path {
+  stroke-dasharray: 3 4;
+}
+.kl-wire--power {
+  color: #c0503a;
+}
+.kl-blocks__info {
+  min-height: 4.5em;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--kl-accent);
+  border-radius: 0 10px 10px 0;
+  background: var(--kl-content);
+  font-size: 0.75rem;
+}
+.kl-blocks__info p {
+  margin: 0;
+}
+
+/* Percorsi e componenti degli schemi animati */
+.kl-sim .kl-path path,
+.kl-sim path.kl-path {
+  fill: none;
+  stroke: var(--kl-control-border);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.2s;
+}
+.kl-sim .kl-path.is-on path,
+.kl-sim path.kl-path.is-on {
+  stroke: var(--kl-accent);
+  stroke-dasharray: 8 6;
+  animation: kl-flow 0.6s linear infinite;
+}
+@keyframes kl-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kl-sim .kl-path.is-on path,
+  .kl-sim path.kl-path.is-on {
+    animation: none;
+    stroke-dasharray: none;
+  }
+}
+.kl-sim .kl-node {
+  fill: var(--kl-text-2);
+}
+.kl-sim .kl-part rect {
+  fill: var(--kl-surface);
+  stroke: var(--kl-control-border);
+  stroke-width: 1.5;
+  transition: stroke 0.2s, fill 0.2s;
+}
+.kl-sim .kl-part.is-on rect {
+  stroke: var(--kl-accent);
+}
+.kl-sim .kl-part:not(.is-on) text {
+  fill: var(--kl-muted);
+}
+.kl-sim__readout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 6px 18px;
+  margin-top: 12px;
+  font-size: 0.72rem;
+}
+.kl-sim__readout > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--kl-card-border);
+}
+.kl-sim__readout span {
+  color: var(--kl-text-2);
+}
+.kl-sim__readout b {
+  text-align: right;
+}
+.kl-sim__readout [data-out="state"][data-state="low"],
+.kl-sim__readout [data-out="state"][data-state="off"] {
+  color: var(--kl-accent);
+}
+
+/* Encoder */
+.kl-enc__body {
+  display: grid;
+  grid-template-columns: minmax(140px, 200px) 1fr;
+  gap: 18px;
+  align-items: center;
+}
+@media (max-width: 600px) {
+  .kl-enc__body {
+    grid-template-columns: 1fr;
+  }
+}
+.kl-enc__knob {
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.kl-enc__ring {
+  fill: var(--kl-content);
+  stroke: var(--kl-control-border);
+  stroke-width: 2;
+  stroke-dasharray: 2 12.4;
+}
+.kl-enc__cap {
+  fill: var(--kl-surface);
+  stroke: var(--kl-control-border);
+  stroke-width: 2;
+}
+.kl-enc__mark {
+  fill: var(--kl-accent);
+}
+.kl-enc__btn {
+  fill: #1a1a1a;
+  stroke: var(--kl-control-border);
+  stroke-width: 2;
+  cursor: pointer;
+}
+.kl-enc__btn:hover {
+  stroke: var(--kl-accent);
+}
+.kl-enc__btn.is-pressed {
+  fill: var(--kl-accent);
+}
+.kl-enc__wave {
+  background: var(--kl-content);
+  border-radius: 10px;
+}
+.kl-enc__wave text {
+  text-anchor: start !important;
+  fill: var(--kl-muted) !important;
+  font-size: 12px !important;
+}
+.kl-enc__wave path {
+  fill: none;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.kl-enc__a {
+  stroke: #f2c200;
+}
+.kl-enc__b {
+  stroke: #3d8bfd;
+}
+.kl-enc__vols {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  font-size: 0.7rem;
+}
+.kl-enc__vol {
+  display: grid;
+  grid-template-columns: 36px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  color: var(--kl-muted);
+}
+.kl-enc__vol.is-active {
+  color: var(--kl-text);
+}
+.kl-enc__vol b {
+  text-align: right;
+  font-family: var(--md-code-font);
+}
+.kl-enc__bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--kl-surface);
+  overflow: hidden;
+}
+.kl-enc__bar i {
+  display: block;
+  height: 100%;
+  background: var(--kl-muted);
+  transition: width 0.15s;
+}
+.kl-enc__vol.is-active .kl-enc__bar i {
+  background: var(--kl-accent);
+}
+.kl-enc__ch {
+  display: inline-flex;
+  gap: 4px;
+}
+
+/* Multiplexer */
+.kl-mux__oled {
+  cursor: pointer;
+  outline: none;
+}
+.kl-mux__oled rect {
+  fill: #050505;
+  stroke: var(--kl-control-border);
+  stroke-width: 1.5;
+}
+.kl-mux__oled text {
+  fill: var(--kl-muted) !important;
+  font-family: var(--md-code-font);
+  font-size: 11.5px !important;
+}
+.kl-mux__oled:hover rect,
+.kl-mux__oled:focus-visible rect {
+  stroke: var(--kl-accent);
+}
+.kl-mux__ch.is-on .kl-mux__oled rect {
+  stroke: var(--kl-accent);
+}
+.kl-mux__ch.is-on .kl-mux__oled text {
+  fill: #ffffff !important;
 }
 
 /* Piè di pagina */

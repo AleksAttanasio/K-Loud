@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1226" viewBox="0 0 1400 1226">
-<title>Millefori a piste tipo breadboard (versione definitiva con batteria)</title>
-<rect x="0" y="0" width="1400" height="1226" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="1399" height="1225" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">Millefori a piste tipo breadboard (versione definitiva con batteria)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1378" height="1150" viewBox="16 31 1378 1150">
+<rect x="16" y="31" width="1378" height="1150" rx="12" fill="#ffffff"/>
+<rect x="16.5" y="31.5" width="1377" height="1149" rx="12" fill="none" stroke="#d0d7de"/>
 <rect x="42.0" y="310.0" width="1300.0" height="430.0" rx="10" fill="#e9dcc0" stroke="#b89a62" stroke-width="2"/>
 <rect x="64" y="389" width="12" height="94" rx="5" fill="#d9a066"/>
 <rect x="64" y="529" width="12" height="94" rx="5" fill="#d9a066"/>
@@ -1188,7 +1186,7 @@
 <rect x="1314" y="86" width="12" height="12" fill="#1a1a1a"/><rect x="1317.5" y="89.5" width="5" height="5" fill="#d4af37"/>
 <text x="1320" y="82" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">−</text>
 <rect x="1170" y="118" width="120" height="62" rx="6" fill="#3a3f45" stroke="#00000066" stroke-width="2"/>
-<text x="1230.0" y="137" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Interruttore</text>
+<text x="1230.0" y="137" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">SPDT</text>
 <rect x="1184" y="162" width="12" height="12" fill="#1a1a1a"/><rect x="1187.5" y="165.5" width="5" height="5" fill="#d4af37"/>
 <text x="1190" y="158" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">OFF</text>
 <rect x="1224" y="162" width="12" height="12" fill="#1a1a1a"/><rect x="1227.5" y="165.5" width="5" height="5" fill="#d4af37"/>
@@ -1280,7 +1278,7 @@
 <circle cx="651" cy="947" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <rect x="580" y="876" width="40" height="40" fill="#111"/>
 <text x="455" y="894" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">TCA9548A</text>
-<text x="455" y="914" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9" text-anchor="middle" font-weight="normal">indirizzo 0x70</text>
+<text x="455" y="914" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9" text-anchor="middle" font-weight="normal">0x70</text>
 <rect x="364" y="842" width="12" height="12" fill="#1a1a1a"/><rect x="367.5" y="845.5" width="5" height="5" fill="#d4af37"/>
 <text x="370" y="868" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffe066" text-anchor="middle" font-weight="bold">VIN</text>
 <rect x="388" y="842" width="12" height="12" fill="#1a1a1a"/><rect x="391.5" y="845.5" width="5" height="5" fill="#d4af37"/>
@@ -1802,7 +1800,4 @@
 <text x="930" y="1154" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 2</text>
 <text x="1100" y="1154" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 3</text>
 <text x="1270" y="1154" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 4</text>
-<text x="24" y="1182" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Stesse posizioni della breadboard, saldate. Encoder e TCA9548A: pettini maschi nei fori dei cavetti, collegati con Dupont femmina-femmina.</text>
-<text x="24" y="1199" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Il 5V ora arriva dall'MT3608 (tarato a 5,0 V PRIMA di collegarlo) e alimenta il Nano dal pin 5V. Nano su pettini femmina, per poterlo togliere.</text>
-<text x="24" y="1216" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Piste interrotte a metà sui binari? Ponticella le due metà. Verifica la piedinatura S-D-G degli adattatori SOT-23 prima di saldare.</text>
 </svg>

@@ -61,10 +61,19 @@ flowchart LR
 
 ## Tabella dei collegamenti
 
-Gli schemi seguenti mostrano i collegamenti modulo per modulo. Legenda comune:
-filo **rosso** = 5V, **nero** = GND; un **pallino** indica un collegamento, un
-**ponticello** (archetto) due fili che si incrociano senza toccarsi. Le etichette
-sui pin del Nano evidenziate in giallo sono quelle usate nello schema.
+Gli schemi seguenti mostrano i collegamenti modulo per modulo.
+
+!!! info "Legenda degli schemi"
+    | Colore / simbolo | Significato |
+    |---|---|
+    | Filo **rosso** | 5V |
+    | Filo **nero** | GND |
+    | Filo **giallo** | CLK (A) degli encoder · SCL del bus I2C |
+    | Filo **blu** | DT (B) degli encoder · SDA del bus I2C |
+    | Filo **verde** | SW (pulsante) degli encoder |
+    | **Pallino** | Collegamento fra due fili |
+    | **Ponticello** (archetto) | Due fili che si incrociano senza toccarsi |
+    | Etichetta **gialla** su un pin | Pin usato nello schema |
 
 ### Encoder (KY-040)
 
@@ -97,6 +106,7 @@ contrario scambia CLK e DT, oppure usa *Inverti direzione* nell'app.
 | SD1 / SC1 | OLED 2: SDA / SCL |
 | SD2 / SC2 | OLED 3: SDA / SCL |
 | SD3 / SC3 | OLED 4: SDA / SCL |
+| SD4 / SC4 … SD7 / SC7 | Liberi |
 
 Ogni OLED: VCC → 5V, GND → GND. I pull-up dei canali secondari sono quelli già
 presenti sui moduli OLED.
@@ -128,7 +138,14 @@ presenti sui moduli OLED.
                          E ── GND
 ```
 
-D13 HIGH → NPN in conduzione → gate a GND → HC-05 acceso.
+!!! info "Come funziona l'interruttore"
+    - **D13 HIGH** → l'NPN conduce → gate a GND → HC-05 **acceso**.
+    - **D13 LOW** → il pull-up da 10 kΩ porta il gate a 5 V → HC-05 **spento** (deep sleep).
+
+!!! warning "Piedinatura del transistor"
+    BC547 con il lato piatto verso di te: **C – B – E**. Se usi un 2N2222/PN2222 in
+    TO-92 l'ordine è invertito: **E – B – C**.
+
 Se preferisci saltare questo stadio collega VCC dell'HC-05 direttamente al 5 V:
 il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo maggiore).
 
@@ -157,7 +174,16 @@ del condensatore fa calare il rail e resetta il Nano.
 
 ![Catena di alimentazione: TP4056, load sharing, interruttore, MT3608](../images/wiring-power.svg)
 
+!!! danger "Tara l'MT3608 prima di collegare il Nano"
+    Regola il boost a **5,0 V** con il multimetro prima di collegarlo al resto del
+    circuito. Il 5 V va al **pin 5V** del Nano, non a VIN.
+
 ![Partitori di misura su A6 (batteria) e A7 (USB)](../images/wiring-sense.svg)
+
+!!! info "Valori attesi sui partitori"
+    - **A6** ≈ metà della tensione di batteria (4,2 V → 2,1 V).
+    - **A7** ≈ 2,5 V con USB collegato, 0 V senza.
+    - I condensatori da 100 nF stabilizzano la lettura dell'ADC.
 
 | Da | A | Note |
 |---|---|---|
@@ -214,12 +240,14 @@ automatico contro lo schema elettrico (40 reti). Righe a–j e colonne
 
 ![Disposizione su breadboard da 830 fori](../images/layout-breadboard.svg)
 
-Monta tutto ma **collega la LiPo per ultima**. Prima prova con batteria
-scollegata e interruttore su OFF: il circuito è alimentato dall'USB del Nano e
-puoi controllare display, encoder e Bluetooth senza rischi. Poi tara l'MT3608 a
-5,0 V da solo, collegalo, e solo alla fine collega la batteria. I contatti di una
-breadboard non sono affidabili: con la LiPo collegata non lasciare il prototipo
-in carica incustodito.
+Sui binari della breadboard il **+** è segnato in rosso e il **−** in blu.
+
+!!! warning "Collega la LiPo per ultima"
+    Prima prova con batteria scollegata e interruttore su OFF: il circuito è
+    alimentato dall'USB del Nano e puoi controllare display, encoder e Bluetooth
+    senza rischi. Poi tara l'MT3608 a 5,0 V da solo, collegalo, e solo alla fine
+    collega la batteria. I contatti di una breadboard non sono affidabili: con la
+    LiPo collegata **non lasciare il prototipo in carica incustodito**.
 
 | Componente | Posizione |
 |---|---|
@@ -353,9 +381,11 @@ colonne 1–28 da sinistra, viste dal lato componenti.
 ![Millefori 28×22: lato componenti e lato saldature](../images/layout-millefori-28x22.svg)
 
 Il disegno ha due viste:
-- **lato componenti**: posizione dei componenti e dei 29 fili isolati W1–W29;
-- **lato saldature (specchiato)**: le piste di filo stagnato da stendere fra le
-  piazzole. I cerchi colorati sono gli estremi dei fili W.
+- **TOP**, lato componenti: posizione dei componenti e dei 29 fili isolati
+  W1–W29 (rosso 5V, nero GND, gli altri colori come negli altri schemi); le
+  piste di stagno non sono mostrate;
+- **BOTTOM ↔**, lato saldature visto specchiato: le piste di filo stagnato da
+  stendere fra le piazzole. I cerchi colorati sono gli estremi dei fili W.
 
 I collegamenti sono stati verificati in automatico contro lo schema elettrico
 (40 reti, nessun corto e nessun collegamento mancante).

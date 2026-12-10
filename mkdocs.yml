@@ -11,6 +11,7 @@ exclude_docs: |
 
 theme:
   name: material
+  custom_dir: overrides
   language: it
   font: false
   logo: assets/logo.svg
@@ -36,19 +37,37 @@ theme:
 plugins:
   - search:
       lang: it
-  - glightbox:
-      zoomable: true
-      draggable: true
-      touchNavigation: true
-      loop: false
-      effect: fade
-      width: 100%
-      height: auto
-      auto_caption: true
-      caption_position: bottom
 
 extra_css:
   - stylesheets/k-loud.css
+
+extra_javascript:
+  - javascripts/zoom.js
+  - javascripts/pcb3d.js
+  - javascripts/circuito.js
+
+# Etichette dei componenti interattivi (visualizzatore immagini, modello 3D, schemi):
+# stanno qui per poterle tradurre insieme al resto della documentazione.
+extra:
+  i18n:
+    zoom:
+      in: Ingrandisci
+      out: Riduci
+      fit: Adatta alla finestra
+      actual: Dimensione reale
+      close: Chiudi
+      prev: Immagine precedente
+      next: Immagine successiva
+    pcb3d:
+      load: Carica il modello 3D (circa 6 MB)
+      loading: Caricamento del modello…
+      error: Impossibile caricare il modello 3D
+      iso: Prospettiva
+      top: Dall'alto
+      front: Di fronte
+      components: Componenti
+      modules: Moduli
+      fullscreen: Schermo intero
 
 markdown_extensions:
   - admonition
@@ -85,6 +104,7 @@ nav:
       - Arduino Nano cablato: assemblaggio/nano.md
       - ESP32-C3 SuperMini: assemblaggio/esp32c3.md
   - Dispositivo: dispositivo.md
+  - Come funziona: circuito.md
   - Applicazione: app.md
   - Documentazione tecnica:
       - Firmware: tecnica/firmware.md
