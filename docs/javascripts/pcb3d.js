@@ -132,13 +132,15 @@ function buildModules(THREE, data) {
     } else if (ref === "BT1") {
       // HC-05 parallelo alla scheda: i pin del modulo sono dritti, perpendicolari
       // alla sua schedina, e scendono nella strip 1x6 (già nel modello KiCad).
-      // La fila di pin sta su un bordo corto; il modulo si allunga verso il TCA9548A.
+      // La fila di pin sta su un bordo corto; il modulo si allunga verso l'interno
+      // della scheda (dalla v0.3.0 sopra l'MT3608, che resta più basso).
       const sock = 8.5, y = top + sock;
       const pins = Object.values(c.pads);
-      const u5 = comps.U5 ? (comps.U5.box[0] + comps.U5.box[2]) / 2 : info.cx + 1;
-      const u5z = comps.U5 ? (comps.U5.box[1] + comps.U5.box[3]) / 2 : info.cz + 1;
-      // Direzione verso il mux, perpendicolare alla fila di pin.
-      const dir = info.alongX ? Math.sign(u5z - info.cz) || 1 : Math.sign(u5 - info.cx) || 1;
+      const all = Object.values(comps).map((o) => o.box);
+      const bcx = (Math.min(...all.map((b) => b[0])) + Math.max(...all.map((b) => b[2]))) / 2;
+      const bcz = (Math.min(...all.map((b) => b[1])) + Math.max(...all.map((b) => b[3]))) / 2;
+      // Direzione verso il centro della scheda, perpendicolare alla fila di pin.
+      const dir = info.alongX ? Math.sign(bcz - info.cz) || 1 : Math.sign(bcx - info.cx) || 1;
       const L = 37, W = 15.2, row = info.alongX ? info.cz : info.cx;
       const mid = (offset) => row + dir * offset;           // coordinata lungo il modulo
       const at = (offset, w, d, h, mat, yy) => info.alongX
