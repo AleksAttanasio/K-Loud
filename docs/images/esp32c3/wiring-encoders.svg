@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="830" viewBox="0 0 1120 830">
-<title>Encoder KY-040 → ESP32-C3 e MCP23017</title>
-<rect x="0" y="0" width="1120" height="830" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="1119" height="829" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">Encoder KY-040 → ESP32-C3 e MCP23017</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1002" height="731" viewBox="2 62 1002 731">
+<rect x="2" y="62" width="1002" height="731" rx="12" fill="#ffffff"/>
+<rect x="2.5" y="62.5" width="1001" height="730" rx="12" fill="none" stroke="#d0d7de"/>
 <rect x="40" y="110" width="140" height="120" rx="6" fill="#1b1b1b" stroke="#00000066" stroke-width="2"/>
 <circle cx="49" cy="119" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <circle cx="171" cy="119" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
@@ -117,7 +115,7 @@
 <circle cx="971" cy="591" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <rect x="764" y="518" width="84" height="34" fill="#111"/>
 <text x="900" y="534" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">MCP23017</text>
-<text x="900" y="550" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#d9c9f0" text-anchor="middle" font-weight="normal">indirizzo 0x20</text>
+<text x="900" y="550" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#d9c9f0" text-anchor="middle" font-weight="normal">0x20</text>
 <rect x="770" y="478" width="12" height="12" fill="#1a1a1a"/><rect x="773.5" y="481.5" width="5" height="5" fill="#d4af37"/>
 <text x="776" y="504" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffe066" text-anchor="middle" font-weight="bold">GPA0</text>
 <rect x="794" y="478" width="12" height="12" fill="#1a1a1a"/><rect x="797.5" y="481.5" width="5" height="5" fill="#d4af37"/>
@@ -261,12 +259,6 @@
 <rect x="233.9" y="731" width="32.2" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#222222" stroke-width="1"/>
 <text x="250" y="744" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">GND</text>
 <rect x="197.7" y="751" width="104.6" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#d81b60" stroke-width="1"/>
-<text x="250" y="764" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">3V3 della C3</text>
+<text x="250" y="764" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">3V3</text>
 <text x="872" y="466" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#57606a" text-anchor="middle" font-weight="bold">USB ↓</text>
-<text x="700" y="650" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Filo giallo = CLK (A) · blu = DT (B) · verde = SW</text>
-<text x="700" y="667" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Magenta = 3,3 V · nero = GND</text>
-<text x="700" y="684" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">KY-040 alimentati a 3,3 V: la C3 NON tollera 5 V!</text>
-<text x="700" y="701" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">GPA4 del MCP23017: rilevamento USB (schema partitori)</text>
-<text x="700" y="718" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Alimentazione e bus I2C del MCP23017: schema I2C</text>
-<text x="700" y="735" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Encoder al contrario? Scambia CLK e DT</text>
 </svg>

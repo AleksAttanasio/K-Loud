@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1226" viewBox="0 0 1400 1226">
-<title>Prototipo su breadboard (con batteria e alimentazione)</title>
-<rect x="0" y="0" width="1400" height="1226" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="1399" height="1225" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">Prototipo su breadboard (con batteria e alimentazione)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1378" height="1150" viewBox="16 31 1378 1150">
+<rect x="16" y="31" width="1378" height="1150" rx="12" fill="#ffffff"/>
+<rect x="16.5" y="31.5" width="1377" height="1149" rx="12" fill="none" stroke="#d0d7de"/>
 <rect x="42.0" y="310.0" width="1300.0" height="430.0" rx="10" fill="#f4f1ea" stroke="#c9c2b3" stroke-width="2"/>
 <rect x="50.0" y="500.0" width="1284.0" height="12" fill="#e3ddd0"/>
 <line x1="60.0" y1="327" x2="1324.0" y2="327" stroke="#d62728" stroke-width="2"/>
@@ -1059,7 +1057,7 @@
 <rect x="1314" y="86" width="12" height="12" fill="#1a1a1a"/><rect x="1317.5" y="89.5" width="5" height="5" fill="#d4af37"/>
 <text x="1320" y="82" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">−</text>
 <rect x="1170" y="118" width="120" height="62" rx="6" fill="#3a3f45" stroke="#00000066" stroke-width="2"/>
-<text x="1230.0" y="137" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Interruttore</text>
+<text x="1230.0" y="137" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">SPDT</text>
 <rect x="1184" y="162" width="12" height="12" fill="#1a1a1a"/><rect x="1187.5" y="165.5" width="5" height="5" fill="#d4af37"/>
 <text x="1190" y="158" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">OFF</text>
 <rect x="1224" y="162" width="12" height="12" fill="#1a1a1a"/><rect x="1227.5" y="165.5" width="5" height="5" fill="#d4af37"/>
@@ -1151,7 +1149,7 @@
 <circle cx="651" cy="947" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <rect x="580" y="876" width="40" height="40" fill="#111"/>
 <text x="455" y="894" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">TCA9548A</text>
-<text x="455" y="914" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9" text-anchor="middle" font-weight="normal">indirizzo 0x70</text>
+<text x="455" y="914" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9" text-anchor="middle" font-weight="normal">0x70</text>
 <rect x="364" y="842" width="12" height="12" fill="#1a1a1a"/><rect x="367.5" y="845.5" width="5" height="5" fill="#d4af37"/>
 <text x="370" y="868" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffe066" text-anchor="middle" font-weight="bold">VIN</text>
 <rect x="388" y="842" width="12" height="12" fill="#1a1a1a"/><rect x="391.5" y="845.5" width="5" height="5" fill="#d4af37"/>
@@ -1673,7 +1671,4 @@
 <text x="930" y="1154" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 2</text>
 <text x="1100" y="1154" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 3</text>
 <text x="1270" y="1154" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 4</text>
-<text x="24" y="1182" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Rosso = 5V · nero = GND · sui binari + rosso e − blu. Prima prova: batteria scollegata e interruttore OFF, alimentazione dall'USB del Nano.</text>
-<text x="24" y="1199" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Poi tara l'MT3608 a 5,0 V da solo, collegalo e solo alla fine la LiPo. Non lasciare il prototipo in carica incustodito: i contatti della breadboard non sono affidabili.</text>
-<text x="24" y="1216" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Binari interrotti a metà? Aggiungi un ponticello fra le due metà. Controlla la piedinatura S-D-G del tuo adattatore SOT-23.</text>
 </svg>

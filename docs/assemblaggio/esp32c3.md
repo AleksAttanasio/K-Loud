@@ -95,10 +95,18 @@ per nome.
 
 ## Tabella dei collegamenti
 
-Legenda comune: filo **rosso** = 5V, **magenta** = 3,3 V, **nero** = GND; un
-**pallino** indica un collegamento, un **ponticello** (archetto) due fili che si
-incrociano senza toccarsi. Le etichette evidenziate in giallo sono i pin usati
-nello schema.
+!!! info "Legenda degli schemi"
+    | Colore / simbolo | Significato |
+    |---|---|
+    | Filo **rosso** | 5V |
+    | Filo **magenta** | 3,3 V |
+    | Filo **nero** | GND |
+    | Filo **giallo** | CLK (A) degli encoder · SCL del bus I2C |
+    | Filo **blu** | DT (B) degli encoder · SDA del bus I2C |
+    | Filo **verde** | SW (pulsante) degli encoder |
+    | **Pallino** | Collegamento fra due fili |
+    | **Ponticello** (archetto) | Due fili che si incrociano senza toccarsi |
+    | Etichetta **gialla** su un pin | Pin usato nello schema |
 
 ### Encoder (KY-040) e pulsanti
 
@@ -111,8 +119,13 @@ nello schema.
 | 3 | GPIO3 | GPIO10 | MCP23017 GPA2 | **3V3** | GND |
 | 4 | GPIO5 | GPIO20 | MCP23017 GPA3 | **3V3** | GND |
 
-Il "+" dei KY-040 va a **3,3 V**: i pull-up da 10 kΩ del modulo portano CLK e DT
-alla tensione di "+", e a 5 V danneggerebbero la C3.
+!!! danger "Encoder a 3,3 V: la C3 non tollera 5 V"
+    Il "+" dei KY-040 va a **3,3 V**: i pull-up da 10 kΩ del modulo portano CLK e
+    DT alla tensione di "+", e a 5 V danneggerebbero la C3.
+
+I pulsanti passano dal MCP23017 (GPA0–GPA3), sullo stesso bus I2C dei display
+(vedi [I2C](#i2c-tca9548a-mcp23017-e-oled)); GPA4 serve al rilevamento USB (vedi
+[Alimentazione](#alimentazione)).
 
 Il firmware attiva i pull-up interni, ma in deep sleep quelli della C3 non sono
 garantiti. Con encoder EC11 "nudi" aggiungi quindi un **10 kΩ fra ogni CLK e 3V3**,
@@ -153,7 +166,19 @@ sono sui moduli OLED.
 
 ![Catena di alimentazione con secondo Schottky verso la C3](../images/esp32c3/wiring-power.svg)
 
+!!! danger "Tara l'MT3608 prima di collegare la C3"
+    Regola il boost a **5,0 V** con il multimetro prima di collegarlo. Il secondo
+    1N5817 (D2) è indispensabile: la SuperMini non ha un diodo fra USB-C e pin
+    5V, e senza D2 boost e porta USB del PC si alimenterebbero a vicenda.
+    L'elettrolitico da 220 µF va vicino alla C3, con la striscia (−) a GND.
+
 ![Partitori di misura su GPIO4 (batteria) e GPA4 (USB)](../images/esp32c3/wiring-sense.svg)
+
+!!! info "Valori attesi sui partitori"
+    - **GPIO4** ≈ metà della tensione di batteria (4,2 V → 2,1 V); il 100 nF
+      stabilizza la lettura dell'ADC.
+    - **GPA4** ≈ 3,0 V con USB collegato (livello alto), 0 V senza. Il firmware
+      disattiva il pull-up interno di GPA4.
 
 La parte fino al boost è identica alla versione Nano (vedi [Arduino Nano](nano.md#alimentazione)
 per il funzionamento del load sharing).
