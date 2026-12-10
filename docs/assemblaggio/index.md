@@ -8,7 +8,7 @@ della sua distinta e segui la guida passo per passo.
 | Microcontrollore | Arduino Nano | Arduino Nano | ESP32-C3 SuperMini |
 | Bluetooth | HC-05 (SPP, porta COM) | HC-05 (SPP, porta COM) | BLE integrato |
 | Associazione in Windows | Sì, PIN | Sì, PIN | No |
-| Supporto | Circuito stampato 95 × 64 mm | Breadboard o millefori | Millefori |
+| Supporto | Circuito stampato 79,5 × 57,4 mm | Breadboard o millefori | Millefori |
 | Encoder e display | Su cavetti con connettori JST XH | Cavetti Dupont / saldati | Cavetti Dupont / saldati |
 | Difficoltà | Bassa: solo saldatura THT + 2 SOT-23 | Media | Media-alta (tutto a 3,3 V, expander I2C) |
 | Firmware | `firmware/K-Loud` | `firmware/K-Loud` | `firmware/K-Loud-ESP32C3` |

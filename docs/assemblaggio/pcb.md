@@ -4,12 +4,35 @@ Versione su circuito stampato della variante **Arduino Nano + HC-05**. Lo schema
 elettrico è lo stesso del [montaggio cablato](nano.md), con tutti i condensatori
 di disaccoppiamento consigliati già previsti. Il progetto KiCad è in
 [`hardware/pcb/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/hardware/pcb)
-(`K-Loud.kicad_pro`, salvato con KiCad 10).
+(`K-Loud.kicad_pro`, salvato con KiCad 10). Questa pagina descrive la
+revisione **v0.3.0** (la sigla è stampata sul retro, accanto al logo).
+
+!!! note "Differenze dalle revisioni precedenti"
+    **v0.3.0** (79,5 × 57,4 mm): la scheda è più piccola di circa il 28 %.
+    In alto ci sono TP4056, MT3608 e lo zoccolo dell'HC-05 sul bordo destro; al
+    centro il Nano (USB sul bordo sinistro) e il TCA9548A; in basso, in una sola
+    fila, i connettori di encoder, batteria, display e interruttore. Resistori,
+    condensatori ceramici, D1, Q1 e Q2 stanno **sotto il Nano e il TCA9548A**,
+    che sono su zoccoli alti 8,5 mm. L'HC-05 si corica sopra l'MT3608. I nomi
+    dei pin dei connettori, il logo e la versione sono stampati sul retro.
+
+    **v0.2.1** (99 × 64 mm): il TCA9548A è accostato all'MT3608 e i quattro
+    connettori dei display DIS0–DIS3 sono in colonna lungo il lato corto
+    destro, dall'alto (DIS0) al basso (DIS3), con il pin 1 in alto. Il foro H1
+    è sopra il TCA9548A. Rispetto alla v0.2.0 la scheda è più stretta di 6 mm.
+
+    **v0.2.0** (105 × 64 mm): i resistori R1–R9 sono spostati, così l'HC-05
+    montato parallelo alla scheda resta sopra i soli componenti bassi e non
+    schiaccia i cavi dei display. Accanto allo zoccolo dell'HC-05 sono stampati
+    i nomi dei pin.
+
+    Lo schema elettrico è lo stesso in tutte le revisioni. Le precedenti restano
+    disponibili con i tag `v0.1.0`, `v0.2.0` e `v0.2.1` del repository.
 
 | Caratteristica | Valore |
 |---|---|
-| Dimensioni | 95 × 64 mm, 2 strati |
-| Fissaggio | 2 fori M3 (H1, H2) agli angoli opposti |
+| Dimensioni | 79,5 × 57,4 mm, 2 strati |
+| Fissaggio | 2 fori M3 negli angoli in basso: H2 a sinistra, H1 a destra |
 | Componenti | Tutti a foro passante, tranne i due MOSFET AO3401A (SOT-23) |
 | Moduli | Arduino Nano, HC-05, TCA9548A, TP4056, MT3608 montati sulla scheda |
 | Fuori scheda | 4 encoder, 4 OLED, batteria e interruttore, collegati con connettori JST |
@@ -62,7 +85,7 @@ del produttore. Spessore 1,6 mm, finitura HASL e rame da 1 oz vanno bene.
 | Rif. | Valore | Contenitore | Funzione |
 |---|---|---|---|
 | A2 | Arduino Nano (ATmega328P, 5 V) | 2 file da 15 pin | Microcontrollore. Montalo su strip femmina per poterlo sostituire |
-| BT1 | HC-05 | Strip femmina 1×6 verticale | Bluetooth SPP. Ordine pin: EN, VCC, GND, TXD, RXD, STATE |
+| BT1 | HC-05 | Strip femmina 1×6 verticale | Bluetooth SPP. Ordine pin: EN, VCC, GND, TXD, RXD, STATE (stampato in serigrafia). Il modulo resta parallelo alla scheda |
 | U5 | TCA9548A (breakout) | 2 file da 12 pin | Multiplexer I2C per i 4 OLED (indirizzo 0x70, A0–A2 a GND sulla scheda) |
 | PWM1 | TP4056 USB-C con protezione | Pad del modulo | Caricatore LiPo |
 | PWM2 | MT3608 | Pad del modulo | Boost a 5,0 V |
@@ -103,7 +126,10 @@ del produttore. Spessore 1,6 mm, finitura HASL e rame da 1 oz vanno bene.
 
 I connettori sono numerati come in serigrafia. `ENCn` e `DISn` partono da 0:
 **ENC0 / DIS0 sono il canale 1** (CH1) dell'app. Il pin 1 di ogni connettore è
-la piazzola quadrata.
+la piazzola quadrata, in alto. I nomi dei pin (CLK, DT, SW, +, GND per gli
+encoder; GND, VCC, SCL, SDA per i display; + e − per la batteria) sono stampati
+sul **retro** della scheda, accanto alle piazzole: sul davanti i connettori sono
+troppo vicini per contenerli.
 
 ![Connettori della PCB verso encoder, display, batteria e interruttore](../images/pcb/connettori.svg){ data-gallery="pcb" }
 
@@ -159,8 +185,13 @@ altri componenti.
   controlla che il componente sia dritto e appoggiato, poi salda gli altri.
 - **Taglia i reofori** di resistori, diodo e condensatori subito dopo ogni passo,
   a 1 mm dalla saldatura: i reofori lunghi intralciano i passi successivi.
-- Tieni a portata di mano la [distinta](#sulla-scheda): i valori sono stampati
-  anche in serigrafia accanto a ogni riferimento.
+- Tieni a portata di mano la [distinta](#sulla-scheda): in serigrafia ci sono
+  solo i riferimenti (per i componenti sotto i moduli, piccoli e al centro del
+  corpo), i valori sono nella distinta.
+- **Componenti sotto i moduli**: R1–R9, CC0–CC5, D1, Q1 e Q2 restano sotto il
+  Nano e il TCA9548A. Saldali tutti, e controllali, **prima** degli zoccoli del
+  passo 7: dopo non si raggiungono più. Devono restare bassi (sotto 7 mm),
+  perché il modulo sullo zoccolo sta a 8,5 mm dalla scheda.
 
 ### 1 · MOSFET SMD (Q1, Q3)
 
@@ -184,8 +215,10 @@ serigrafia. Verifica con il multimetro che fra i tre piedini non ci siano ponti.
 | 1 kΩ | marrone, nero, rosso | R6 |
 
 Piega i reofori a filo del corpo, inseriscili e allargali leggermente dal lato
-rame perché non escano mentre giri la scheda. **D1 (1N5817) è polarizzato**: la
-fascia grigia va verso la piazzola marcata **K**.
+rame perché non escano mentre giri la scheda: tutti stanno sotto i moduli e
+devono restare aderenti alla scheda. **D1 (1N5817) è polarizzato**: la fascia
+grigia va verso la piazzola quadrata (catodo), dal lato della riga disegnata in
+serigrafia.
 
 ### 3 · Condensatori ceramici (CC0–CC6)
 
@@ -199,15 +232,17 @@ batteria e USB, CC6 disaccoppia l'HC-05, gli altri il rail 5 V.
 ![Passo 4: transistor Q2](../images/pcb/saldatura-4.svg){ data-gallery="saldatura" }
 
 Il lato piatto va orientato come il semicerchio in serigrafia (piedinatura
-C-B-E). Lascia 2–3 mm fra corpo e scheda e salda velocemente: il TO-92 non ama
-il calore prolungato.
+C-B-E). Q2 sta sotto il TCA9548A: lascia al massimo 1–2 mm fra corpo e scheda,
+così resta sotto i 7 mm di altezza, e salda velocemente: il TO-92 non ama il
+calore prolungato.
 
 ### 5 · Connettori JST (ENC, DIS, PW0, SW0)
 
 ![Passo 5: connettori JST](../images/pcb/saldatura-5.svg){ data-gallery="saldatura" }
 
 Orienta il connettore con la chiave come in serigrafia, salda un pin, verifica che
-sia appoggiato e dritto, poi gli altri. Fai lo stesso controllo sulla polarità
+sia appoggiato e dritto, poi gli altri. I nomi dei pin sono sul retro: puoi
+controllarli mentre saldi dal lato rame. Fai lo stesso controllo sulla polarità
 del connettore della batteria **PW0** rispetto al cavo della tua LiPo (vedi
 [regole di sicurezza](index.md#regole-di-sicurezza-comuni)).
 
@@ -227,6 +262,13 @@ Usa strip femmina per Arduino Nano (2 × 15), HC-05 (1 × 6) e TCA9548A (2 × 12
 così potrai sostituire i moduli. Trucco per allinearle: infila le strip sui pin
 del modulo, appoggia il tutto sulla scheda e salda i due pin agli estremi di ogni
 fila; poi togli il modulo e completa le saldature.
+
+L'HC-05 ha i pin perpendicolari alla sua schedina: infilato nella strip resta
+**parallelo alla PCB**, con i componenti rivolti verso l'alto, e si allunga verso
+sinistra sopra l'MT3608, Q3 e CC6. A circa 11 mm d'altezza passa sopra il
+trimmer dell'MT3608, che resta raggiungibile togliendo l'HC-05 dallo zoccolo. Controlla l'orientamento con le scritte EN, VCC, GND, TXD,
+RXD e STATE stampate accanto allo zoccolo: devono corrispondere a quelle
+dell'HC-05.
 
 ### 8 · Caricatore e boost (PWM1, PWM2)
 

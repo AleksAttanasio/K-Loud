@@ -1,0 +1,7 @@
+(version 1)
+(rule "Componenti bassi sotto Nano e TCA9548A"
+  (condition "A.Reference == 'A2' || A.Reference == 'U5'")
+  (constraint courtyard_clearance (min -100mm)))
+(rule "Serigrafia del Nano sopra i componenti bassi"
+  (condition "A.memberOfFootprint('A2') || B.memberOfFootprint('A2')")
+  (constraint silk_clearance (min -100mm)))

@@ -21,6 +21,7 @@ const COLORS = {
   gold: 0xd4a017,
   accent: 0xff6b00,
   trimmer: 0x2a6fd6,
+  radio: 0x2f8f5b,
 };
 
 function i18n() {
@@ -62,6 +63,7 @@ function buildModules(THREE, data) {
     header: mat(COLORS.header, { roughness: 0.8 }),
     gold: mat(COLORS.gold, { metalness: 0.9, roughness: 0.25 }),
     trimmer: mat(COLORS.trimmer),
+    radio: mat(COLORS.radio),
   };
   const top = data.board[2];
 
@@ -128,14 +130,36 @@ function buildModules(THREE, data) {
       box(x1 - x0, 1.6, z1 - z0, M.purple, (x0 + x1) / 2, y, (z0 + z1) / 2, g);
       box(4.5, 1.0, 7.8, M.chip, (x0 + x1) / 2, y + 1.6, (z0 + z1) / 2, g);
     } else if (ref === "BT1") {
-      // HC-05 in verticale sulla sua strip 1x6
-      // La strip 1x6 c'è già nel modello KiCad.
-      const sock = 8.5;
-      const along = info.alongX;
-      const w = 16, h = 37, y = top + sock;
-      box(along ? w : 1.6, h, along ? 1.6 : w, M.pcb, info.cx, y, info.cz, g);
-      box(along ? 13 : 2.2, 26, along ? 2.2 : 13, M.pcb, info.cx + (along ? 0 : 1.9), y + 9, info.cz + (along ? 1.9 : 0), g);
-      box(along ? 6 : 0.8, 6, along ? 0.8 : 6, M.chip, info.cx + (along ? 0 : 3.4), y + 14, info.cz + (along ? 3.4 : 0), g);
+      // HC-05 parallelo alla scheda: i pin del modulo sono dritti, perpendicolari
+      // alla sua schedina, e scendono nella strip 1x6 (già nel modello KiCad).
+      // La fila di pin sta su un bordo corto; il modulo si allunga verso l'interno
+      // della scheda (dalla v0.3.0 sopra l'MT3608, che resta più basso).
+      const sock = 8.5, y = top + sock;
+      const pins = Object.values(c.pads);
+      const all = Object.values(comps).map((o) => o.box);
+      const bcx = (Math.min(...all.map((b) => b[0])) + Math.max(...all.map((b) => b[2]))) / 2;
+      const bcz = (Math.min(...all.map((b) => b[1])) + Math.max(...all.map((b) => b[3]))) / 2;
+      // Direzione verso il centro della scheda, perpendicolare alla fila di pin.
+      const dir = info.alongX ? Math.sign(bcz - info.cz) || 1 : Math.sign(bcx - info.cx) || 1;
+      const L = 37, W = 15.2, row = info.alongX ? info.cz : info.cx;
+      const mid = (offset) => row + dir * offset;           // coordinata lungo il modulo
+      const at = (offset, w, d, h, mat, yy) => info.alongX
+        ? box(d, h, w, mat, info.cx, yy, mid(offset), g)
+        : box(w, h, d, mat, mid(offset), yy, info.cz, g);
+      // Pettine maschio dritto: plastica nera sotto la schedina, pin che
+      // escono sopra la schedina con la saldatura.
+      at(0, 2.5, W - 1.2, 2.5, M.header, y);
+      for (const p of pins) box(0.64, 1.0, 0.64, M.gold, p[0], y + 2.5 + 1.6, p[1], g);
+      // Scheda base (blu): la fila di pin è a 1,3 mm dal bordo
+      at(L / 2 - 1.3, L, W, 1.6, M.pcb, y + 2.5);
+      const yt = y + 2.5 + 1.6;
+      // Modulo radio sulla parte lontana dai pin, con il chip sopra
+      at(23, 24, 13, 0.9, M.radio, yt);
+      at(L - 17, 7, 7, 1.0, M.chip, yt + 0.9);
+      at(L - 6, 3, 2.5, 0.8, M.metal, yt + 0.9);              // quarzo
+      // Pulsante e regolatore vicino ai pin, come sul modulo reale
+      at(3.5, 3.5, 3.5, 1.4, M.metal, yt);
+      at(7.5, 3, 4, 1.2, M.chip, yt);
     } else if (ref === "PWM1" || ref === "PWM2") {
       // Moduli saldati con spezzoni di reoforo, 2 mm sopra la scheda
       const [x0, z0, x1, z1] = c.box;
