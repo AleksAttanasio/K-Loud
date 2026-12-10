@@ -120,7 +120,7 @@ del produttore. Spessore 1,6 mm, finitura HASL e rame da 1 oz vanno bene.
 | 1 | LiPo 1S 3,7 V 1500–2500 mAh con protezione, JST-PH | |
 | 1 | Interruttore a slitta o a levetta | Due fili verso SW0 |
 | 4 + 4 + 2 | Cavetti con connettore JST XH 5 pin, XH 4 pin, PH 2 pin | Lato modulo: Dupont femmina o saldati |
-| 4 | Manopole, viti M3, contenitore | |
+| 4 | Manopole, viti M3, contenitore | Scocca da stampare in 3D: vedi [Scocca stampata in 3D](scocca.md) |
 
 ## Piedinatura dei connettori
 

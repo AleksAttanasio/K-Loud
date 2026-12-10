@@ -103,6 +103,7 @@ nav:
       - Circuito stampato (PCB): assemblaggio/pcb.md
       - Arduino Nano cablato: assemblaggio/nano.md
       - ESP32-C3 SuperMini: assemblaggio/esp32c3.md
+      - Scocca stampata in 3D: assemblaggio/scocca.md
   - Dispositivo: dispositivo.md
   - Come funziona: circuito.md
   - Applicazione: app.md

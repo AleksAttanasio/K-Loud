@@ -1,0 +1,32 @@
+{
+  "pcb": "v0.3.0 79.5 x 57.4 mm",
+  "esterno_mm": [
+    185.7,
+    67.4,
+    37.5
+  ],
+  "interno_utile_mm": [
+    181.3,
+    63.0,
+    32.5
+  ],
+  "usb_c_centro_mm": {
+    "y": 14.47,
+    "z": 12.43
+  },
+  "pulsante_centro_mm": {
+    "y": 14.47,
+    "z": 24.31
+  },
+  "usb_nano_centro_mm": {
+    "y": 33.38,
+    "z": 19.2
+  },
+  "volume_guscio_cm3": 71.2,
+  "volume_base_cm3": 29.6,
+  "guscio_valido": true,
+  "base_valida": true,
+  "interferenze": [],
+  "giochi_sotto_1mm": [],
+  "urti_in_chiusura": []
+}

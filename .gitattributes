@@ -2,3 +2,6 @@
 *.sln text eol=crlf
 *.ico binary
 *.png binary
+*.stl binary
+*.FCStd binary
+*.step -diff
