@@ -5,22 +5,26 @@ elettrico è lo stesso del [montaggio cablato](nano.md), con tutti i condensator
 di disaccoppiamento consigliati già previsti. Il progetto KiCad è in
 [`hardware/pcb/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/hardware/pcb)
 (`K-Loud.kicad_pro`, salvato con KiCad 10). Questa pagina descrive la
-revisione **v0.2.0** (la sigla è stampata in serigrafia nell'angolo in basso a
-destra).
+revisione **v0.2.1** (la sigla è stampata in serigrafia sotto il logo).
 
-!!! note "Differenze dalla v0.1.0"
-    La v0.2.0 è più larga di 10 mm (105 mm invece di 95): il blocco dei
-    connettori dei display, il TCA9548A e il foro H1 si sono spostati a destra e
-    i resistori R1–R9 di 5 mm. Così l'HC-05, montato parallelo alla scheda,
-    resta sopra i soli componenti bassi e non schiaccia i cavi di DIS0 e DIS2.
-    Accanto allo zoccolo dell'HC-05 ora sono stampati i nomi dei pin. Lo schema
-    elettrico non cambia. La v0.1.0 resta disponibile con il tag `v0.1.0` del
-    repository.
+!!! note "Differenze dalle revisioni precedenti"
+    **v0.2.1** (99 × 64 mm): il TCA9548A è accostato all'MT3608 e i quattro
+    connettori dei display DIS0–DIS3 sono in colonna lungo il lato corto
+    destro, dall'alto (DIS0) al basso (DIS3), con il pin 1 in alto. Il foro H1
+    è sopra il TCA9548A. Rispetto alla v0.2.0 la scheda è più stretta di 6 mm.
+
+    **v0.2.0** (105 × 64 mm): i resistori R1–R9 sono spostati, così l'HC-05
+    montato parallelo alla scheda resta sopra i soli componenti bassi e non
+    schiaccia i cavi dei display. Accanto allo zoccolo dell'HC-05 sono stampati
+    i nomi dei pin.
+
+    Lo schema elettrico è lo stesso in tutte le revisioni. Le precedenti restano
+    disponibili con i tag `v0.1.0` e `v0.2.0` del repository.
 
 | Caratteristica | Valore |
 |---|---|
-| Dimensioni | 105 × 64 mm, 2 strati |
-| Fissaggio | 2 fori M3 (H1, H2) agli angoli opposti |
+| Dimensioni | 99 × 64 mm, 2 strati |
+| Fissaggio | 2 fori M3: H2 nell'angolo in basso a sinistra, H1 in alto sopra il TCA9548A |
 | Componenti | Tutti a foro passante, tranne i due MOSFET AO3401A (SOT-23) |
 | Moduli | Arduino Nano, HC-05, TCA9548A, TP4056, MT3608 montati sulla scheda |
 | Fuori scheda | 4 encoder, 4 OLED, batteria e interruttore, collegati con connettori JST |
