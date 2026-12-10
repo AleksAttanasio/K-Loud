@@ -24,3 +24,7 @@ Desktop.ini
 
 # --- Documentazione (MkDocs) ---
 site/
+
+# --- FreeCAD ---
+*.FCBak
+*.FCStd1

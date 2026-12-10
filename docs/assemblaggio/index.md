@@ -19,6 +19,9 @@ della sua distinta e segui la guida passo per passo.
     moduli si montano su zoccoli. La variante **ESP32-C3** è indicata se vuoi il
     Bluetooth LE (nessuna porta COM, nessun PIN) e consumi più bassi in deep sleep.
 
+Per la PCB c'è anche una [scocca da stampare in 3D](scocca.md), con display a
+incastro e alimentazione sul lato destro.
+
 ## Attrezzatura
 
 - Saldatore a punta fine (e, per la PCB, pinzette per i MOSFET SOT-23), stagno, flussante
