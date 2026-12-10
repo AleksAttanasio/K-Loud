@@ -4,11 +4,22 @@ Versione su circuito stampato della variante **Arduino Nano + HC-05**. Lo schema
 elettrico è lo stesso del [montaggio cablato](nano.md), con tutti i condensatori
 di disaccoppiamento consigliati già previsti. Il progetto KiCad è in
 [`hardware/pcb/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/hardware/pcb)
-(`K-Loud.kicad_pro`, salvato con KiCad 10).
+(`K-Loud.kicad_pro`, salvato con KiCad 10). Questa pagina descrive la
+revisione **v0.2.0** (la sigla è stampata in serigrafia nell'angolo in basso a
+destra).
+
+!!! note "Differenze dalla v0.1.0"
+    La v0.2.0 è più larga di 10 mm (105 mm invece di 95): il blocco dei
+    connettori dei display, il TCA9548A e il foro H1 si sono spostati a destra e
+    i resistori R1–R9 di 5 mm. Così l'HC-05, montato parallelo alla scheda,
+    resta sopra i soli componenti bassi e non schiaccia i cavi di DIS0 e DIS2.
+    Accanto allo zoccolo dell'HC-05 ora sono stampati i nomi dei pin. Lo schema
+    elettrico non cambia. La v0.1.0 resta disponibile con il tag `v0.1.0` del
+    repository.
 
 | Caratteristica | Valore |
 |---|---|
-| Dimensioni | 95 × 64 mm, 2 strati |
+| Dimensioni | 105 × 64 mm, 2 strati |
 | Fissaggio | 2 fori M3 (H1, H2) agli angoli opposti |
 | Componenti | Tutti a foro passante, tranne i due MOSFET AO3401A (SOT-23) |
 | Moduli | Arduino Nano, HC-05, TCA9548A, TP4056, MT3608 montati sulla scheda |
@@ -62,7 +73,7 @@ del produttore. Spessore 1,6 mm, finitura HASL e rame da 1 oz vanno bene.
 | Rif. | Valore | Contenitore | Funzione |
 |---|---|---|---|
 | A2 | Arduino Nano (ATmega328P, 5 V) | 2 file da 15 pin | Microcontrollore. Montalo su strip femmina per poterlo sostituire |
-| BT1 | HC-05 | Strip femmina 1×6 verticale | Bluetooth SPP. Ordine pin: EN, VCC, GND, TXD, RXD, STATE |
+| BT1 | HC-05 | Strip femmina 1×6 verticale | Bluetooth SPP. Ordine pin: EN, VCC, GND, TXD, RXD, STATE (stampato in serigrafia). Il modulo resta parallelo alla scheda |
 | U5 | TCA9548A (breakout) | 2 file da 12 pin | Multiplexer I2C per i 4 OLED (indirizzo 0x70, A0–A2 a GND sulla scheda) |
 | PWM1 | TP4056 USB-C con protezione | Pad del modulo | Caricatore LiPo |
 | PWM2 | MT3608 | Pad del modulo | Boost a 5,0 V |
@@ -227,6 +238,13 @@ Usa strip femmina per Arduino Nano (2 × 15), HC-05 (1 × 6) e TCA9548A (2 × 12
 così potrai sostituire i moduli. Trucco per allinearle: infila le strip sui pin
 del modulo, appoggia il tutto sulla scheda e salda i due pin agli estremi di ogni
 fila; poi togli il modulo e completa le saldature.
+
+L'HC-05 ha i pin perpendicolari alla sua schedina: infilato nella strip resta
+**parallelo alla PCB**, con i componenti rivolti verso l'alto, e si allunga verso
+il TCA9548A sopra i resistori R1–R9. Per questo i resistori vanno saldati
+aderenti alla scheda. Controlla l'orientamento con le scritte EN, VCC, GND, TXD,
+RXD e STATE stampate accanto allo zoccolo: devono corrispondere a quelle
+dell'HC-05.
 
 ### 8 · Caricatore e boost (PWM1, PWM2)
 
