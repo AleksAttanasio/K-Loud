@@ -130,8 +130,9 @@ function buildModules(THREE, data) {
       box(x1 - x0, 1.6, z1 - z0, M.purple, (x0 + x1) / 2, y, (z0 + z1) / 2, g);
       box(4.5, 1.0, 7.8, M.chip, (x0 + x1) / 2, y + 1.6, (z0 + z1) / 2, g);
     } else if (ref === "BT1") {
-      // HC-05 coricato, parallelo alla scheda: entra nella strip 1x6 (già nel
-      // modello KiCad) con un pettine a 90° e si allunga verso il TCA9548A.
+      // HC-05 parallelo alla scheda: i pin del modulo sono dritti, perpendicolari
+      // alla sua schedina, e scendono nella strip 1x6 (già nel modello KiCad).
+      // La fila di pin sta su un bordo corto; il modulo si allunga verso il TCA9548A.
       const sock = 8.5, y = top + sock;
       const pins = Object.values(c.pads);
       const u5 = comps.U5 ? (comps.U5.box[0] + comps.U5.box[2]) / 2 : info.cx + 1;
@@ -143,19 +144,20 @@ function buildModules(THREE, data) {
       const at = (offset, w, d, h, mat, yy) => info.alongX
         ? box(d, h, w, mat, info.cx, yy, mid(offset), g)
         : box(w, h, d, mat, mid(offset), yy, info.cz, g);
-      // Pettine a 90°: distanziale nero sopra la strip, pin dorati verso la scheda
-      at(1.3, 2.5, W - 1, 2.5, M.header, y);
-      for (const p of pins) box(0.64, 2.5, 0.64, M.gold, p[0], y + 0.6, p[1], g);
-      // Scheda base (blu), componenti rivolti verso l'alto
-      at(L / 2 + 1, L, W, 1.6, M.pcb, y + 2.5);
+      // Pettine maschio dritto: plastica nera sotto la schedina, pin che
+      // escono sopra la schedina con la saldatura.
+      at(0, 2.5, W - 1.2, 2.5, M.header, y);
+      for (const p of pins) box(0.64, 1.0, 0.64, M.gold, p[0], y + 2.5 + 1.6, p[1], g);
+      // Scheda base (blu): la fila di pin è a 1,3 mm dal bordo
+      at(L / 2 - 1.3, L, W, 1.6, M.pcb, y + 2.5);
       const yt = y + 2.5 + 1.6;
       // Modulo radio sulla parte lontana dai pin, con il chip sopra
-      at(25.5, 24, 13, 0.9, M.radio, yt);
+      at(23, 24, 13, 0.9, M.radio, yt);
       at(L - 17, 7, 7, 1.0, M.chip, yt + 0.9);
       at(L - 6, 3, 2.5, 0.8, M.metal, yt + 0.9);              // quarzo
       // Pulsante e regolatore vicino ai pin, come sul modulo reale
-      at(6.5, 3.5, 3.5, 1.4, M.metal, yt);
-      at(10.5, 3, 4, 1.2, M.chip, yt);
+      at(3.5, 3.5, 3.5, 1.4, M.metal, yt);
+      at(7.5, 3, 4, 1.2, M.chip, yt);
     } else if (ref === "PWM1" || ref === "PWM2") {
       // Moduli saldati con spezzoni di reoforo, 2 mm sopra la scheda
       const [x0, z0, x1, z1] = c.box;
