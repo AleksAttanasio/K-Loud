@@ -1,16 +1,36 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- La versione del Windows SDK abilita le API WinRT del Bluetooth LE (Windows 10 2004+). -->
-    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <!--
+      net10.0-windows: la versione del Windows SDK abilita le API WinRT del Bluetooth LE (Windows 10 2004+).
+      net10.0: parte portabile usata dall'app macOS (le implementazioni di piattaforma sono in KLoud.Platform.Mac).
+    -->
+    <TargetFrameworks>net10.0-windows10.0.19041.0;net10.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>KLoud.Core</RootNamespace>
   </PropertyGroup>
 
-  <ItemGroup>
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-windows10.0.19041.0'">
+    <IsWindowsTarget>true</IsWindowsTarget>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(IsWindowsTarget)' == 'true'">
     <PackageReference Include="NAudio.Wasapi" Version="2.2.1" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="System.IO.Ports" Version="10.0.0" />
+  </ItemGroup>
+
+  <!-- Implementazioni solo Windows (Core Audio, BLE WinRT, Win32, registro). -->
+  <ItemGroup Condition="'$(IsWindowsTarget)' != 'true'">
+    <Compile Remove="Audio/CoreAudioBackend.cs" />
+    <Compile Remove="Device/BleDeviceConnection.cs" />
+    <Compile Remove="Platform/AutoStart.cs" />
+    <Compile Remove="Platform/ForegroundTracker.cs" />
+    <Compile Remove="Platform/MediaKeys.cs" />
+    <Compile Remove="Platform/NativeMethods.cs" />
   </ItemGroup>
 
   <ItemGroup>

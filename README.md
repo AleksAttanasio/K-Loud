@@ -1,10 +1,10 @@
 # K-Loud
 
 [![Documentazione](https://img.shields.io/badge/docs-documentazione-ff6b00?style=for-the-badge&logo=materialformkdocs&logoColor=white)](https://aleksattanasio.github.io/K-Loud/)
-[![Scarica l'app](https://img.shields.io/github/v/release/AleksAttanasio/K-Loud?filter=app-v*&style=for-the-badge&label=app%20windows&color=1f1f1f&logo=windows&logoColor=white)](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+[![Scarica l'app](https://img.shields.io/github/v/release/AleksAttanasio/K-Loud?filter=app-v*&style=for-the-badge&label=app%20windows%20%7C%20macos&color=1f1f1f&logoColor=white)](https://github.com/AleksAttanasio/K-Loud/releases/latest)
 
-Un mixer di volume Bluetooth a 4 canali per Windows. Ogni canale ha una manopola e un display OLED che mostra
-l'applicazione controllata e il suo volume; un'app nella tray decide cosa controlla ogni manopola: volume
+Un mixer di volume Bluetooth a 4 canali per Windows e macOS. Ogni canale ha una manopola e un display OLED che mostra
+l'applicazione controllata e il suo volume; un'app nella tray (o nella barra dei menu) decide cosa controlla ogni manopola: volume
 generale, applicazione in primo piano, una o più app specifiche, microfono o suoni di sistema.
 Funziona a batteria, si ricarica via USB-C e si costruisce con un circuito stampato e una scocca stampata in 3D.
 
@@ -19,7 +19,7 @@ Funziona a batteria, si ricarica via USB-C e si costruisce con un circuito stamp
 - **Batteria** — LiPo 1S con ricarica USB-C, attenuazione e spegnimento dei display, deep sleep con risveglio
   dalle manopole.
 - **Bluetooth** — classico con HC-05 (porta COM) oppure Bluetooth LE con ESP32-C3, senza associazione.
-- **App per Windows** — nella tray, avvio automatico, assegnazione delle app alle manopole con drag & drop e
+- **App per Windows e macOS** — nella tray o nella barra dei menu, avvio automatico, assegnazione delle app alle manopole con drag & drop e
   anteprima dei display in tempo reale.
 - **Hardware aperto** — PCB in KiCad, scocca parametrica in FreeCAD con STL pronti da stampare, firmware Arduino.
 
@@ -56,10 +56,11 @@ stessa app; cambia solo il trasporto Bluetooth, scelto nelle impostazioni.
 1. Monta il dispositivo seguendo il [manuale di assemblaggio](https://aleksattanasio.github.io/K-Loud/assemblaggio/)
    e stampa la [scocca](https://aleksattanasio.github.io/K-Loud/assemblaggio/scocca/) (`hardware/enclosure/stl/`).
 2. Carica il firmware: `firmware/K-Loud` per il Nano, `firmware/K-Loud-ESP32C3` per l'ESP32-C3.
-3. Variante Nano: associa **K-Loud** da *Impostazioni → Bluetooth* di Windows (PIN `1234`).
+3. Variante Nano: associa **K-Loud** dalle impostazioni Bluetooth di Windows o macOS (PIN `1234`).
    Variante ESP32-C3: nessuna associazione, scegli **Bluetooth LE** nell'app.
-4. Scarica `K-Loud.exe` dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest) e avvialo
-   (Windows 10 2004 o successivo, nessuna installazione).
+4. Scarica l'app dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest): `K-Loud-…-win-x64.exe`
+   per Windows 10 2004 o successivo (nessuna installazione), oppure il `.dmg` per macOS 14.2+ (`osx-arm64` per Apple
+   Silicon, `osx-x64` per Intel; vedi il [manuale](https://aleksattanasio.github.io/K-Loud/app/) per il primo avvio).
 5. Nella pagina **Encoder** trascina le app sulle manopole e premi **Salva**.
 
 ## Documentazione
@@ -83,7 +84,7 @@ mkdocs serve
 
 | Cartella | Contenuto |
 |---|---|
-| [`desktop/`](desktop) | App Windows (C# / WPF, .NET 10) e test |
+| [`desktop/`](desktop) | App Windows (C# / WPF) e macOS (C# / Avalonia + Swift), .NET 10, e test |
 | [`firmware/K-Loud/`](firmware/K-Loud) | Firmware Arduino Nano + HC-05 |
 | [`firmware/K-Loud-ESP32C3/`](firmware/K-Loud-ESP32C3) | Firmware ESP32-C3 SuperMini (BLE) |
 | [`firmware/tools/hc05_setup/`](firmware/tools/hc05_setup) | Configurazione dell'HC-05 con i comandi AT |

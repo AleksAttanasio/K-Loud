@@ -1,0 +1,497 @@
+<!--
+  Finestra principale: porting 1:1 di desktop/src/KLoud.App/MainWindow.xaml (WPF).
+  Unica differenza visibile: la barra del titolo è integrata (semafori di macOS sopra la sidebar).
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:KLoud.App.ViewModels"
+        xmlns:b="using:KLoud.App.Behaviors"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
+        x:Class="KLoud.App.MainWindow"
+        Title="K-Loud" Width="1240" Height="820" MinWidth="980" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource WindowBg}" Foreground="{StaticResource TextPrimary}"
+        FontFamily="{StaticResource UiFont}" FontSize="13"
+        ExtendClientAreaToDecorationsHint="True"
+        ExtendClientAreaTitleBarHeightHint="28">
+
+    <Window.Resources>
+        <!-- Logo: quadrato arancione con riquadro bianco in alto a destra. -->
+        <DataTemplate x:Key="Logo">
+            <Canvas Width="30" Height="30">
+                <Rectangle Width="30" Height="30" Fill="{StaticResource Accent}" />
+                <Rectangle Canvas.Left="16" Width="14" Height="14" Fill="White" />
+            </Canvas>
+        </DataTemplate>
+
+        <!-- Icona dell'app (o la sua iniziale) su un quadrato arrotondato. DataContext: AudioAppViewModel. -->
+        <DataTemplate x:Key="AppGlyph">
+            <Grid Width="44" Height="44">
+                <Border CornerRadius="12" Background="{StaticResource SurfaceBg}" />
+                <Image Source="{Binding Icon}" Width="30" Height="30" RenderOptions.BitmapInterpolationMode="HighQuality"
+                       IsVisible="{Binding HasIcon}" />
+                <TextBlock Text="{Binding Initial}" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource Accent}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center"
+                           IsVisible="{Binding !HasIcon}" />
+            </Grid>
+        </DataTemplate>
+
+        <!-- Chip di un'app assegnata a un encoder (trascinabile). -->
+        <DataTemplate x:Key="AssignedAppChip">
+            <Grid Classes="chip" Classes.notrunning="{Binding !IsRunning}"
+                  Width="66" Margin="2,6" Background="Transparent" Cursor="Hand"
+                  ToolTip.Tip="{Binding ToolTipText}"
+                  b:AppDragDrop.App="{Binding}"
+                  b:AppDragDrop.SourceChannel="{Binding $parent[ItemsControl].DataContext}">
+                <StackPanel>
+                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource AppGlyph}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding DisplayName}" FontSize="11" Foreground="{StaticResource TextSecondary}"
+                               TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" MaxWidth="62" Margin="0,6,0,0" />
+                </StackPanel>
+                <Button Classes="remove" Theme="{StaticResource IconButton}" Width="20" Height="20" Padding="5"
+                        Background="{StaticResource SurfaceHover}" HorizontalAlignment="Right" VerticalAlignment="Top"
+                        Margin="0,-6,2,0" ToolTip.Tip="Rimuovi"
+                        Command="{Binding $parent[ItemsControl].DataContext.RemoveApplicationCommand}"
+                        CommandParameter="{Binding}">
+                    <Path Classes="icon" Data="{StaticResource IconClose}" Width="10" Height="10" StrokeThickness="2" />
+                </Button>
+            </Grid>
+        </DataTemplate>
+
+        <!-- Tile di un'app nel pool. -->
+        <DataTemplate x:Key="PoolAppTile">
+            <Border Classes="tile" Width="92" Padding="6,12,6,10" Margin="0,0,6,0" CornerRadius="12"
+                    Cursor="Hand" ToolTip.Tip="{Binding ToolTipText}"
+                    b:AppDragDrop.App="{Binding}">
+                <StackPanel>
+                    <ContentControl Content="{Binding}" ContentTemplate="{StaticResource AppGlyph}" HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding DisplayName}" FontSize="12" Foreground="{StaticResource TextSecondary}"
+                               TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" MaxWidth="80" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+
+        <!-- Card di un encoder. -->
+        <DataTemplate x:Key="EncoderCard">
+            <Border Classes="card encoder" Classes.apps="{Binding IsApplications}"
+                    b:AppDragDrop.DropCommand="{Binding AcceptAppCommand}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Classes="icon" Data="{StaticResource IconKnob}" Stroke="{StaticResource Accent}"
+                              Width="18" Height="18" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding Title}" Classes="sectionTitle" Margin="0" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- Anteprima del display OLED -->
+                    <Border Background="Black" CornerRadius="10" Padding="12,10" Margin="0,14,0,0"
+                            BorderBrush="{StaticResource CardBorder}" BorderThickness="1">
+                        <StackPanel>
+                            <Grid>
+                                <TextBlock Text="{Binding LiveName}" Foreground="{StaticResource OledFg}"
+                                           FontFamily="{StaticResource MonoFont}" FontWeight="Bold" FontSize="13"
+                                           TextTrimming="CharacterEllipsis" Margin="0,0,52,0" />
+                                <TextBlock Text="{Binding LiveVolumeText}" Foreground="{StaticResource OledFg}"
+                                           FontFamily="{StaticResource MonoFont}" FontSize="11"
+                                           HorizontalAlignment="Right" VerticalAlignment="Center" />
+                            </Grid>
+                            <ProgressBar Theme="{StaticResource OledBar}" Classes.muted="{Binding LiveMuted}"
+                                         Value="{Binding LiveVolume, Mode=OneWay}" Minimum="0" Maximum="100" Margin="0,8,0,0" />
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="Controlla" Classes="fieldLabel" />
+                    <ComboBox ItemsSource="{Binding $parent[Window].DataContext.TargetOptions}"
+                              DisplayMemberBinding="{Binding Label}" SelectedValueBinding="{Binding Value}"
+                              SelectedValue="{Binding Target}" />
+
+                    <TextBlock Text="Applicazioni" Classes="fieldLabel" />
+                    <Grid MinHeight="104">
+                        <Rectangle Classes="zone" RadiusX="12" RadiusY="12"
+                                   StrokeThickness="1.5" StrokeDashArray="4,3" />
+                        <ItemsControl ItemsSource="{Binding AssignedApps}" ItemTemplate="{StaticResource AssignedAppChip}"
+                                      Margin="6,4" IsVisible="{Binding HasAssignedApps}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12"
+                                    IsVisible="{Binding !HasAssignedApps}">
+                            <Path Classes="icon hintIcon" Data="{StaticResource IconDrop}" HorizontalAlignment="Center" />
+                            <TextBlock Classes="hintText"
+                                       FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center"
+                                       TextWrapping="Wrap" />
+                        </StackPanel>
+                    </Grid>
+
+                    <Expander Margin="-10,14,-10,0" HorizontalAlignment="Stretch">
+                        <Expander.Header>
+                            <TextBlock Text="Opzioni" FontSize="13" />
+                        </Expander.Header>
+                        <StackPanel>
+                            <TextBlock Text="Nome sul display (opzionale)" Classes="fieldLabel" />
+                            <TextBox Text="{Binding Label}" MaxLength="16" />
+
+                            <TextBlock Classes="fieldLabel">
+                                <Run Text="Sensibilità: " /><Run Text="{Binding StepText, Mode=OneWay}" Foreground="{StaticResource TextPrimary}" />
+                            </TextBlock>
+                            <Slider Minimum="0.5" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True"
+                                    Value="{Binding StepPercent}" />
+                            <CheckBox Content="Accelerazione" IsChecked="{Binding Acceleration}"
+                                      ToolTip.Tip="Ruotando velocemente il passo aumenta" />
+                            <CheckBox Content="Inverti direzione" IsChecked="{Binding Invert}" />
+
+                            <TextBlock Text="Pressione lunga" Classes="fieldLabel" />
+                            <ComboBox ItemsSource="{Binding $parent[Window].DataContext.LongPressOptions}"
+                                      DisplayMemberBinding="{Binding Label}" SelectedValueBinding="{Binding Value}"
+                                      SelectedValue="{Binding LongPress}" />
+                            <TextBlock Text="Pressione breve: mute / unmute" Classes="fieldLabel" />
+                        </StackPanel>
+                    </Expander>
+                </StackPanel>
+            </Border>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Window.Styles>
+        <!-- Chip: ✕ visibile al passaggio del mouse, semitrasparente se l'app non è in esecuzione. -->
+        <Style Selector="Grid.chip Button.remove">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+        <Style Selector="Grid.chip:pointerover Button.remove">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="Grid.chip.notrunning">
+            <Setter Property="Opacity" Value="0.5" />
+        </Style>
+        <!-- In Avalonia un valore scritto sull'elemento vince sugli stili (in WPF i trigger del
+             template lo sovrascrivono): i valori che cambiano con hover/drag stanno quindi qui. -->
+        <Style Selector="Border.tile">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="Border.tile:pointerover">
+            <Setter Property="Background" Value="{StaticResource SurfaceBg}" />
+        </Style>
+
+        <!-- Anteprima OLED: barra attenuata con il mute. -->
+        <Style Selector="ProgressBar.muted">
+            <Setter Property="Opacity" Value="0.35" />
+        </Style>
+
+        <!-- Zona di rilascio delle app di un encoder. -->
+        <Style Selector="Rectangle.zone">
+            <Setter Property="Stroke" Value="{StaticResource ControlBorder}" />
+            <Setter Property="Fill" Value="Transparent" />
+        </Style>
+        <Style Selector="Path.hintIcon">
+            <Setter Property="Stroke" Value="{StaticResource TextMuted}" />
+        </Style>
+        <Style Selector="TextBlock.hintText">
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
+        </Style>
+        <Style Selector="Border.encoder TextBlock.hintText">
+            <Setter Property="Text" Value="Trascina qui un'app per controllarla" />
+        </Style>
+        <Style Selector="Border.encoder.apps TextBlock.hintText">
+            <Setter Property="Text" Value="Trascina qui un'app" />
+        </Style>
+        <Style Selector="Border.encoder.dragover">
+            <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+        </Style>
+        <Style Selector="Border.encoder.dragover Rectangle.zone">
+            <Setter Property="Stroke" Value="{StaticResource Accent}" />
+            <Setter Property="Fill" Value="{StaticResource AccentSoft}" />
+        </Style>
+        <Style Selector="Border.encoder.dragover Path.hintIcon">
+            <Setter Property="Stroke" Value="{StaticResource Accent}" />
+        </Style>
+        <Style Selector="Border.encoder.dragover TextBlock.hintText">
+            <Setter Property="Foreground" Value="{StaticResource Accent}" />
+        </Style>
+        <Style Selector="Border.pool.dragover">
+            <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+        </Style>
+
+        <!-- Sidebar comprimibile. -->
+        <Style Selector="Border.sidebar">
+            <Setter Property="Width" Value="268" />
+        </Style>
+        <Style Selector="Border.sidebar.collapsed">
+            <Setter Property="Width" Value="96" />
+        </Style>
+        <Style Selector="Border.saveCard">
+            <Setter Property="Padding" Value="18" />
+        </Style>
+        <Style Selector="Border.saveCard.collapsed">
+            <Setter Property="Padding" Value="6" />
+        </Style>
+
+        <!-- Stato della connessione. -->
+        <Style Selector="Ellipse.status">
+            <Setter Property="Fill" Value="{StaticResource Danger}" />
+        </Style>
+        <Style Selector="Ellipse.status.connected">
+            <Setter Property="Fill" Value="{StaticResource Success}" />
+        </Style>
+    </Window.Styles>
+
+    <Grid Name="Root" ColumnDefinitions="Auto,*">
+
+        <!-- ============================== SIDEBAR ============================== -->
+        <Border Classes="sidebar" Classes.collapsed="{Binding IsSidebarCollapsed}"
+                Background="{StaticResource SidebarBg}" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,0,1,0">
+            <!-- In alto 14 px in più per i pulsanti della finestra di macOS. -->
+            <DockPanel Margin="18,36,18,22">
+                <!-- Logo -->
+                <StackPanel DockPanel.Dock="Top">
+                    <Border Background="{StaticResource SurfaceBg}" CornerRadius="14" Height="68" Padding="16,0">
+                        <Grid ColumnDefinitions="Auto,*,Auto">
+                            <ContentControl ContentTemplate="{StaticResource Logo}" Content="{Binding}"
+                                            VerticalAlignment="Center" HorizontalAlignment="Center" />
+                            <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center"
+                                        IsVisible="{Binding !IsSidebarCollapsed}">
+                                <TextBlock Text="K-Loud" FontSize="17" FontWeight="Bold" />
+                                <TextBlock Text="Volume mixer" FontSize="12" Foreground="{StaticResource TextMuted}" />
+                            </StackPanel>
+                            <Button Grid.Column="2" Theme="{StaticResource IconButton}" ToolTip.Tip="Comprimi"
+                                    Command="{Binding ToggleSidebarCommand}"
+                                    IsVisible="{Binding !IsSidebarCollapsed}">
+                                <Path Classes="icon" Data="{StaticResource IconCollapse}" />
+                            </Button>
+                        </Grid>
+                    </Border>
+                    <Button Theme="{StaticResource IconButton}" ToolTip.Tip="Espandi" Margin="0,10,0,0"
+                            HorizontalAlignment="Center"
+                            Command="{Binding ToggleSidebarCommand}"
+                            IsVisible="{Binding IsSidebarCollapsed}">
+                        <Path Classes="icon" Data="{StaticResource IconExpand}" />
+                    </Button>
+                </StackPanel>
+
+                <!-- Card salvataggio -->
+                <Border DockPanel.Dock="Bottom" Classes="saveCard" Classes.collapsed="{Binding IsSidebarCollapsed}"
+                        Background="{StaticResource SurfaceBg}" CornerRadius="14">
+                    <Grid>
+                        <StackPanel IsVisible="{Binding !IsSidebarCollapsed}">
+                            <Path Classes="icon" Data="{StaticResource IconSliders}" Stroke="{StaticResource TextSecondary}"
+                                  HorizontalAlignment="Left" />
+                            <TextBlock Foreground="{StaticResource TextSecondary}" TextWrapping="Wrap" LineHeight="20"
+                                       Margin="0,14,0,16" Text="{Binding StatusText}" />
+                            <Button Theme="{StaticResource AccentButton}" Command="{Binding SaveCommand}" IsDefault="True"
+                                    HorizontalAlignment="Stretch">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="Salva" VerticalAlignment="Center" />
+                                    <Path Classes="icon" Data="{StaticResource IconCheck}" Width="16" Height="16"
+                                          Margin="10,0,0,0" StrokeThickness="2.2" />
+                                </StackPanel>
+                            </Button>
+                            <Button Content="Annulla modifiche" Command="{Binding RevertCommand}" Margin="0,8,0,0"
+                                    HorizontalAlignment="Stretch"
+                                    Background="Transparent" Foreground="{StaticResource TextSecondary}" />
+                        </StackPanel>
+                        <StackPanel IsVisible="{Binding IsSidebarCollapsed}">
+                            <Button Theme="{StaticResource AccentButton}" Command="{Binding SaveCommand}" Padding="0"
+                                    Height="48" HorizontalAlignment="Stretch" ToolTip.Tip="Salva configurazione">
+                                <Path Classes="icon" Data="{StaticResource IconCheck}" StrokeThickness="2.2" />
+                            </Button>
+                            <Button Theme="{StaticResource IconButton}" Command="{Binding RevertCommand}" Margin="0,4,0,0"
+                                    HorizontalAlignment="Center" ToolTip.Tip="Annulla modifiche">
+                                <Path Classes="icon" Data="{StaticResource IconUndo}" Width="16" Height="16" />
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Navigazione -->
+                <StackPanel Margin="0,12,0,0">
+                    <TextBlock Text="Mixer" Classes="sectionLabel" Margin="18,18,0,8"
+                               IsVisible="{Binding !IsSidebarCollapsed}" />
+                    <RadioButton Theme="{StaticResource NavItem}" GroupName="Nav" ToolTip.Tip="Encoder"
+                                 IsChecked="{Binding SelectedPage, Converter={StaticResource PageToBool}, ConverterParameter=0}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Classes="icon" Data="{StaticResource IconGrid}" />
+                            <TextBlock Text="Encoder" Margin="16,0,0,0" VerticalAlignment="Center"
+                                       IsVisible="{Binding !IsSidebarCollapsed}" />
+                        </StackPanel>
+                    </RadioButton>
+                    <TextBlock Text="Sistema" Classes="sectionLabel" Margin="18,18,0,8"
+                               IsVisible="{Binding !IsSidebarCollapsed}" />
+                    <RadioButton Theme="{StaticResource NavItem}" GroupName="Nav" ToolTip.Tip="Impostazioni"
+                                 IsChecked="{Binding SelectedPage, Converter={StaticResource PageToBool}, ConverterParameter=1}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Classes="icon" Data="{StaticResource IconSliders}" />
+                            <TextBlock Text="Impostazioni" Margin="16,0,0,0" VerticalAlignment="Center"
+                                       IsVisible="{Binding !IsSidebarCollapsed}" />
+                        </StackPanel>
+                    </RadioButton>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <!-- ============================== CONTENUTO ============================== -->
+        <DockPanel Grid.Column="1" Background="{StaticResource ContentBg}">
+            <!-- Intestazione: titolo pagina e stato del dispositivo -->
+            <Grid DockPanel.Dock="Top" Margin="32,36,32,10">
+                <StackPanel>
+                    <TextBlock Text="{Binding PageTitle}" Classes="pageTitle" />
+                    <TextBlock Text="{Binding PageSubtitle}" Foreground="{StaticResource TextMuted}" Margin="0,4,0,0" />
+                </StackPanel>
+                <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="{StaticResource SurfaceBg}"
+                        CornerRadius="20" Padding="14,8">
+                    <StackPanel Orientation="Horizontal">
+                        <Ellipse Classes="status" Classes.connected="{Binding IsConnected}"
+                                 Width="8" Height="8" Margin="0,0,10,0" VerticalAlignment="Center" />
+                        <Path Classes="icon" Data="{StaticResource IconBluetooth}" Width="14" Height="14"
+                              Stroke="{StaticResource TextSecondary}" Margin="0,0,8,0" />
+                        <TextBlock Text="{Binding ConnectionText}" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding BatteryText}" Foreground="{StaticResource TextMuted}" Margin="14,0,0,0"
+                                   VerticalAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid>
+                <!-- ============================ ENCODER ============================ -->
+                <DockPanel IsVisible="{Binding SelectedPage, Converter={StaticResource PageEquals}, ConverterParameter=0}">
+                    <!-- Pool delle app con audio -->
+                    <Border Classes="card pool" DockPanel.Dock="Bottom" Margin="24,0,24,24" Padding="18,16"
+                            b:AppDragDrop.DropCommand="{Binding ReturnToPoolCommand}">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,8">
+                                <StackPanel Orientation="Horizontal">
+                                    <Path Classes="icon" Data="{StaticResource IconSpeaker}"
+                                          Stroke="{StaticResource Accent}" Width="18" Height="18" Margin="0,0,10,0" />
+                                    <TextBlock Text="App con audio" Classes="sectionTitle" Margin="0"
+                                               VerticalAlignment="Center" />
+                                    <Border Background="{StaticResource SurfaceBg}" CornerRadius="9" Padding="8,1" Margin="10,0,0,0"
+                                            VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding AvailableApps.Count}" FontSize="11" Foreground="{StaticResource TextSecondary}" />
+                                    </Border>
+                                </StackPanel>
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                    <TextBlock Text="Trascina un'icona su un encoder" Foreground="{StaticResource TextMuted}"
+                                               FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                    <Button Theme="{StaticResource IconButton}" ToolTip.Tip="Aggiorna l'elenco"
+                                            Command="{Binding RefreshAppsCommand}">
+                                        <Path Classes="icon" Data="{StaticResource IconRefresh}" Width="16" Height="16" />
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                            <Grid MinHeight="96">
+                                <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                                    <ItemsControl ItemsSource="{Binding AvailableApps}" ItemTemplate="{StaticResource PoolAppTile}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
+                                </ScrollViewer>
+                                <TextBlock Text="Nessuna app sta riproducendo audio. Avvia la riproduzione e l'app comparirà qui."
+                                           Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="4,0"
+                                           IsVisible="{Binding !AvailableApps.Count}" />
+                            </Grid>
+                        </DockPanel>
+                    </Border>
+
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,0,24,0">
+                        <ItemsControl ItemsSource="{Binding Channels}" ItemTemplate="{StaticResource EncoderCard}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <UniformGrid Columns="4" VerticalAlignment="Top" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+
+                <!-- ========================== IMPOSTAZIONI ========================== -->
+                <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24,0,24,16"
+                              IsVisible="{Binding SelectedPage, Converter={StaticResource PageEquals}, ConverterParameter=1}">
+                    <StackPanel MaxWidth="720" HorizontalAlignment="Left">
+
+                        <Border Classes="card">
+                            <StackPanel>
+                                <TextBlock Text="Connessione Bluetooth" Classes="sectionTitle" />
+                                <TextBlock Text="Trasporto" Classes="fieldLabel" />
+                                <ComboBox Width="320" HorizontalAlignment="Left" ItemsSource="{Binding TransportOptions}"
+                                          DisplayMemberBinding="{Binding Label}" SelectedValueBinding="{Binding Value}"
+                                          SelectedValue="{Binding Settings.Transport}" />
+
+                                <StackPanel IsVisible="{Binding Settings.IsSerial}">
+                                    <TextBlock Classes="mutedText" Margin="0,10,0,0"
+                                               Text="Associa l'HC-05 (nome K-Loud) da Impostazioni di Sistema → Bluetooth, poi scegli la sua porta seriale (/dev/cu.K-Loud…) oppure lascia 'auto' per cercarla automaticamente." />
+                                    <TextBlock Text="Porta seriale" Classes="fieldLabel" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <ComboBox Width="260" IsEditable="True" ItemsSource="{Binding AvailablePorts}"
+                                                  Text="{Binding Settings.PortName}" />
+                                        <Button Content="Aggiorna elenco" Margin="8,0,0,0" Command="{Binding RefreshPortsCommand}" />
+                                        <Button Content="Riconnetti" Margin="8,0,0,0" Command="{Binding ReconnectCommand}" />
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <StackPanel IsVisible="{Binding !Settings.IsSerial}">
+                                    <TextBlock Classes="mutedText" Margin="0,10,0,0"
+                                               Text="Nessun accoppiamento e nessuna porta seriale: con il Bluetooth del Mac acceso l'app cerca da sola il dispositivo K-Loud nelle vicinanze. Se il device è in deep sleep, ruota un encoder per risvegliarlo." />
+                                    <Button Content="Riconnetti" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                            Command="{Binding ReconnectCommand}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="card">
+                            <StackPanel>
+                                <TextBlock Text="Avvio" Classes="sectionTitle" />
+                                <CheckBox Content="Avvia K-Loud all'accesso a macOS" IsChecked="{Binding Settings.StartWithWindows}" />
+                                <CheckBox Content="All'avvio automatico resta solo nella barra dei menu"
+                                          IsChecked="{Binding Settings.StartMinimized}" />
+                                <TextBlock Classes="fieldLabel"
+                                           Text="Chiudendo la finestra K-Loud continua a funzionare in background: clicca l'icona nella barra dei menu per riaprirla, o usa il suo menu per uscire." />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="card">
+                            <StackPanel>
+                                <TextBlock Text="Display e risparmio energetico" Classes="sectionTitle" />
+                                <TextBlock Classes="mutedText"
+                                           Text="Impostazioni salvate sul dispositivo. Il valore 0 disattiva il singolo timeout." />
+                                <Grid Margin="0,10,0,0" ColumnDefinitions="300,100" RowDefinitions="Auto,Auto,Auto">
+                                    <TextBlock Text="Attenua i display dopo (secondi)" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBox Grid.Column="1" Margin="0,4" Text="{Binding Settings.DimSeconds}" />
+                                    <TextBlock Grid.Row="1" Text="Spegni i display dopo (secondi)" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBox Grid.Row="1" Grid.Column="1" Margin="0,4" Text="{Binding Settings.OffSeconds}" />
+                                    <TextBlock Grid.Row="2" Text="Deep sleep se scollegato dopo (minuti)" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBox Grid.Row="2" Grid.Column="1" Margin="0,4" Text="{Binding Settings.SleepMinutes}" />
+                                </Grid>
+                                <TextBlock Classes="fieldLabel">
+                                    <Run Text="Luminosità (contrasto): " /><Run Text="{Binding Settings.Contrast, Mode=OneWay}" Foreground="{StaticResource TextPrimary}" />
+                                </TextBlock>
+                                <Slider Minimum="1" Maximum="255" Value="{Binding Settings.Contrast}"
+                                        HorizontalAlignment="Left" Width="400"
+                                        IsSnapToTickEnabled="True" TickFrequency="1" />
+                                <CheckBox Content="Applica il risparmio energetico anche con l'USB collegato"
+                                          IsChecked="{Binding Settings.EnergySaverOnUsb}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Classes="card">
+                            <StackPanel>
+                                <TextBlock Text="Informazioni" Classes="sectionTitle" />
+                                <TextBlock Classes="mutedText">
+                                    <Run Text="File di configurazione: " /><Run Text="{Binding ConfigPath, Mode=OneWay}" />
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </DockPanel>
+
+        <!-- Fascia della barra del titolo: sopra a tutto, trasparente. Con il ruolo TitleBar
+             macOS la tratta come la sua barra del titolo (trascinamento, doppio click).
+             Sidebar e intestazione partono a 36 px, quindi non copre nessun controllo. -->
+        <Border Grid.ColumnSpan="2" Height="28" VerticalAlignment="Top" Background="Transparent"
+                chrome:WindowDecorationProperties.ElementRole="TitleBar" />
+    </Grid>
+</Window>
