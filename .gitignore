@@ -28,3 +28,6 @@ site/
 # --- FreeCAD ---
 *.FCBak
 *.FCStd1
+
+# --- Pacchetti dell'app (desktop/packaging/macos/build-macos.sh) ---
+dist/
