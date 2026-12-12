@@ -4,6 +4,8 @@ Questa pagina descrive come si usa K-Loud una volta montato e programmato. Il
 comportamento è lo stesso per tutte le varianti; le poche differenze della
 versione ESP32-C3 sono segnalate.
 
+![K-Loud visto dall'alto: i quattro display e, sotto, le manopole da 1 a 4 da sinistra a destra](images/scocca/02_dall_alto.png){ data-gallery="device" }
+
 ## Comandi
 
 | Elemento | Funzione |
@@ -18,6 +20,8 @@ Il passo del volume per ogni scatto, l'accelerazione con la rotazione veloce e
 l'inversione del verso si impostano per ciascuna manopola nell'app (vedi
 [pagina Encoder](app.md#pagina-encoder)).
 
+![La scocca di K-Loud: interruttore e USB-C del caricatore sono sul lato destro](images/scocca/01_assemblato.png){ data-gallery="device" }
+
 ## Display
 
 Ogni canale ha il suo display OLED. I testi qui sotto sono quelli del firmware
@@ -26,10 +30,13 @@ si leggono *Waiting for BT*, *inactive*, *Low battery / Plug in USB*.
 
 **In attesa del PC** — all'accensione e quando il collegamento Bluetooth cade:
 
-```
-K-Loud              CH1
-Attesa BT...        [▮▮▯]
-```
+<div class="grid" markdown>
+
+![Schermata di attesa: K-Loud, CH1, Attesa BT... e l'icona della batteria](images/display/it/waiting.svg){ data-gallery="display" }
+
+![Schermata di attesa con l'USB collegato: l'icona della batteria mostra un +](images/display/it/waiting-usb.svg){ data-gallery="display" }
+
+</div>
 
 A destra in basso c'è l'icona della batteria, riempita in proporzione alla
 carica; con l'USB collegato mostra un **+** (in carica).
@@ -37,15 +44,17 @@ carica; con l'USB collegato mostra un **+** (in carica).
 **Collegato** — in alto il nome dell'applicazione (o il nome personalizzato
 scelto nell'app, al massimo 16 caratteri), a destra il volume; sotto una barra:
 
-| Indicazione | Significato |
-|---|---|
-| `65%` e barra piena fino al livello | Volume attuale |
-| `MUTE` e barra tratteggiata | Canale silenziato: la barra mostra il livello che tornerà con l'unmute |
-| `--` e scritta *non attivo* | Il target non è disponibile (es. applicazione assegnata ma non in esecuzione) |
-| `---` al posto del nome | Il PC non ha ancora inviato il nome del canale |
+| Display | Indicazione | Significato |
+|---|---|---|
+| ![Spotify 65%](images/display/it/volume.svg){ .kl-oled } | `65%` e barra piena fino al livello | Volume attuale |
+| ![Discord MUTE](images/display/it/mute.svg){ .kl-oled } | `MUTE` e barra tratteggiata | Canale silenziato: la barra mostra il livello che tornerà con l'unmute |
+| ![Spotify non attivo](images/display/it/inactive.svg){ .kl-oled } | `--` e scritta *non attivo* | Il target non è disponibile (es. applicazione assegnata ma non in esecuzione) |
+| ![Nome non ancora ricevuto](images/display/it/no-name.svg){ .kl-oled } | `---` al posto del nome | Il PC non ha ancora inviato il nome del canale |
 
 **Batteria scarica** — sotto 3,4 V senza USB compare per 3 secondi
 `Batteria scarica / Collega l'USB`, poi il dispositivo va in deep sleep.
+
+![Batteria scarica / Collega l'USB](images/display/it/low-battery.svg){ .kl-oled data-gallery="display" }
 
 ## Collegamento al PC
 

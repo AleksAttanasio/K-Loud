@@ -136,6 +136,8 @@ sessione audio attiva, con icona e nome, aggiornato ogni 2 secondi.
   per toglierla.
 - Le app assegnate ma non in esecuzione appaiono semitrasparenti.
 
+![Card di un encoder con il pannello Opzioni aperto: nome sul display, sensibilità, accelerazione, inversione del verso e pressione lunga](images/app/opzioni.png){ .kl-side data-gallery="app" }
+
 Per ciascuno dei 4 encoder:
 
 | Opzione | Descrizione |

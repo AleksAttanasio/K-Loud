@@ -136,6 +136,8 @@ active audio session, with icon and name, refreshed every 2 seconds.
   ✕) to remove it.
 - Apps that are assigned but not running are shown semi-transparent.
 
+![Encoder card with the Options panel open: name on the display, sensitivity, acceleration, invert direction and long press](images/app/en/options.png){ .kl-side data-gallery="app" }
+
 For each of the 4 encoders:
 
 | Option | Description |
