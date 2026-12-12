@@ -1,4 +1,5 @@
 using KLoud.Core.Config;
+using KLoud.Core.Localization;
 
 namespace KLoud.App.ViewModels;
 
@@ -14,6 +15,7 @@ public sealed class SettingsViewModel : ObservableObject
     private int _sleepMinutes;
     private int _contrast;
     private bool _energySaverOnUsb;
+    private AppLanguage _language = Loc.Instance.Language;
 
     public event Action? Changed;
 
@@ -78,8 +80,20 @@ public sealed class SettingsViewModel : ObservableObject
         set => Set(ref _energySaverOnUsb, value);
     }
 
+    /// <summary>Lingua dell'app: applicata subito come anteprima, salvata con il resto.</summary>
+    public AppLanguage Language
+    {
+        get => _language;
+        set
+        {
+            if (Set(ref _language, value)) Loc.Instance.Language = value;
+        }
+    }
+
     public void Load(AppConfig c)
     {
+        Language = c.Language;
+        Loc.Instance.Language = c.Language;
         Transport = c.Transport;
         PortName = c.PortName;
         StartWithWindows = c.StartWithWindows;
@@ -97,6 +111,7 @@ public sealed class SettingsViewModel : ObservableObject
         c.PortName = string.IsNullOrWhiteSpace(PortName) ? AppConfig.AutoPort : PortName.Trim();
         c.StartWithWindows = StartWithWindows;
         c.StartMinimized = StartMinimized;
+        c.Language = Language;
         c.Device = new DeviceSettings
         {
             DimSeconds = DimSeconds,

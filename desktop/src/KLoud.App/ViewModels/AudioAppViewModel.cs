@@ -1,4 +1,5 @@
 using System.Globalization;
+using KLoud.Core.Localization;
 using ImageSource = System.Windows.Media.ImageSource;
 
 namespace KLoud.App.ViewModels;
@@ -16,6 +17,7 @@ public sealed class AudioAppViewModel : ObservableObject
         _displayName = processName.Length == 0
             ? processName
             : char.ToUpper(processName[0], CultureInfo.CurrentCulture) + processName[1..];
+        Loc.Instance.LanguageChanged += () => OnPropertyChanged(nameof(ToolTipText));
     }
 
     public string ProcessName { get; }
@@ -53,5 +55,5 @@ public sealed class AudioAppViewModel : ObservableObject
         }
     }
 
-    public string ToolTipText => IsRunning ? $"{DisplayName} ({ProcessName})" : $"{DisplayName} ({ProcessName}) · non in esecuzione";
+    public string ToolTipText => IsRunning ? $"{DisplayName} ({ProcessName})" : $"{DisplayName} ({ProcessName}) · {Loc.Instance["AppNotRunning"]}";
 }
