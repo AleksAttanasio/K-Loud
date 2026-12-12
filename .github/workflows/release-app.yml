@@ -35,13 +35,16 @@ jobs:
         include:
           - os: windows-latest
             rid: win-x64
-          # macOS: da aggiungere quando esisterà una versione portabile dell'app
-          # (l'attuale è WPF, solo Windows). Esempio:
-          #   - os: macos-13   # Intel
-          #     rid: osx-x64
-          #   - os: macos-14   # Apple Silicon
-          #     rid: osx-arm64
-          # con uno step che impacchetta il .app in un .dmg (hdiutil create).
+            kind: exe
+          # macOS (Avalonia + libreria Swift): entrambi i .dmg nascono sul runner
+          # Apple Silicon; quello Intel è cross-compilato (swift --arch x86_64,
+          # dotnet -r osx-x64).
+          - os: macos-15
+            rid: osx-arm64
+            kind: dmg
+          - os: macos-15
+            rid: osx-x64
+            kind: dmg
     defaults:
       run:
         shell: bash
@@ -64,9 +67,15 @@ jobs:
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: Test
+        if: matrix.kind == 'exe'
         run: dotnet test desktop/KLoud.sln -c Release
 
+      - name: Test (net10.0)
+        if: matrix.kind == 'dmg'
+        run: dotnet test desktop/tests/KLoud.Core.Tests -c Release -f net10.0
+
       - name: Publish
+        if: matrix.kind == 'exe'
         run: >
           dotnet publish desktop/src/KLoud.App
           -c Release -r ${{ matrix.rid }} --self-contained
@@ -77,9 +86,16 @@ jobs:
           -o publish
 
       - name: Prepara l'artefatto
+        if: matrix.kind == 'exe'
         run: |
           mkdir dist
           cp publish/K-Loud.exe "dist/K-Loud-$VERSION-${{ matrix.rid }}.exe"
+          ls -l dist
+
+      - name: Compila .app e .dmg
+        if: matrix.kind == 'dmg'
+        run: |
+          desktop/packaging/macos/build-macos.sh ${{ matrix.rid }} "$VERSION"
           ls -l dist
 
       - uses: actions/upload-artifact@v4

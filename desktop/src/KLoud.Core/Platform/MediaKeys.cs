@@ -2,11 +2,6 @@ using KLoud.Core.Config;
 
 namespace KLoud.Core.Platform;
 
-public interface IMediaKeys
-{
-    void Send(LongPressAction action);
-}
-
 /// <summary>Simula i tasti multimediali della tastiera.</summary>
 public sealed class MediaKeys : IMediaKeys
 {

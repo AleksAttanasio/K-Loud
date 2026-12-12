@@ -3,12 +3,6 @@ using KLoud.Core.Config;
 
 namespace KLoud.Core.Platform;
 
-public interface IForegroundTracker
-{
-    /// <summary>Nome processo normalizzato della finestra in primo piano, o null.</summary>
-    string? GetForegroundProcessName();
-}
-
 public sealed class ForegroundTracker : IForegroundTracker
 {
     public string? GetForegroundProcessName()

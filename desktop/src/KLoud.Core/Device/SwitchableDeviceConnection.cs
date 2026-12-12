@@ -18,7 +18,11 @@ public sealed class SwitchableDeviceConnection : IDeviceConnection
 
     public SwitchableDeviceConnection(AppConfig config, Func<DeviceTransport, IDeviceConnection>? factory = null)
     {
+#if WINDOWS
         _factory = factory ?? Create;
+#else
+        _factory = factory ?? throw new ArgumentNullException(nameof(factory));
+#endif
         _current = Attach(config);
     }
 
@@ -34,11 +38,13 @@ public sealed class SwitchableDeviceConnection : IDeviceConnection
 
     public bool IsConnected => _current.IsConnected;
 
+#if WINDOWS
     public static IDeviceConnection Create(DeviceTransport transport) => transport switch
     {
         DeviceTransport.Ble => new BleDeviceConnection(),
         _ => new DeviceConnection(),
     };
+#endif
 
     public void Send(string line) => _current.Send(line);
 

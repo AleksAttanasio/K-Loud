@@ -7,7 +7,7 @@ public static class AutoStart
 {
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string ValueName = "K-Loud";
-    public const string MinimizedArgument = "--minimized";
+    public const string MinimizedArgument = StartupArguments.Minimized;
 
     public static bool IsEnabled()
     {

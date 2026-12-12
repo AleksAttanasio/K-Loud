@@ -3,7 +3,10 @@ using System.Text.Json.Serialization;
 
 namespace KLoud.Core.Config;
 
-/// <summary>Salva e carica la configurazione in %APPDATA%\K-Loud\config.json.</summary>
+/// <summary>
+/// Salva e carica la configurazione in %APPDATA%\K-Loud\config.json
+/// (su macOS in ~/Library/Application Support/K-Loud/config.json).
+/// </summary>
 public static class ConfigStore
 {
     public static readonly JsonSerializerOptions JsonOptions = new()
@@ -12,8 +15,12 @@ public static class ConfigStore
         Converters = { new JsonStringEnumConverter() },
     };
 
-    public static string DefaultPath { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "K-Loud", "config.json");
+    /// <summary>Cartella dei dati dell'app (configurazione, log).</summary>
+    public static string DataDirectory { get; } = OperatingSystem.IsMacOS()
+        ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Library", "Application Support", "K-Loud")
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "K-Loud");
+
+    public static string DefaultPath { get; } = Path.Combine(DataDirectory, "config.json");
 
     public static AppConfig Load(string? path = null)
     {
