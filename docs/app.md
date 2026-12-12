@@ -72,6 +72,10 @@ La finestra ha una barra laterale (comprimibile con «) con le pagine **Encoder*
 e **Impostazioni** e, in basso, il pulsante **Salva**.
 
 ### Pagina Encoder
+
+![Pagina Encoder: quattro card, una per manopola, e in basso il pool delle app con audio](images/app/encoder.png){ data-gallery="app" }
+
+In alto ci sono le quattro card degli encoder, ognuna con l'anteprima del display.
 In basso c'è il **pool delle app con audio**: le applicazioni che hanno una
 sessione audio attiva, con icona e nome, aggiornato ogni 2 secondi.
 
@@ -102,6 +106,9 @@ una sessione audio. Passando a una finestra senza audio (es. Esplora risorse o l
 finestra di K-Loud stessa) l'encoder continua a controllare l'ultima app valida.
 
 ### Pagina Impostazioni
+
+![Pagina Impostazioni: connessione Bluetooth, avvio, display e risparmio energetico](images/app/impostazioni.png){ data-gallery="app" }
+
 - **Trasporto**: *Seriale / porta COM* (variante Nano, default) oppure *Bluetooth LE* (variante ESP32-C3). Cambiandolo e salvando, l'app chiude il collegamento corrente e cerca il device con il nuovo trasporto.
 - **Porta seriale** (solo trasporto seriale): `auto` o la porta COM dell'HC-05; *Riconnetti* forza una nuova ricerca.
 - **Avvio**: avvio automatico con Windows (chiave `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, nessun privilegio amministrativo) e avvio silenzioso nella tray.

@@ -7,6 +7,8 @@ tray, avvio automatico) decide cosa controlla ogni manopola: volume generale,
 applicazione attiva in primo piano, una o più applicazioni specifiche, microfono
 o suoni di sistema.
 
+![K-Loud nella scocca stampata in 3D](images/scocca/01_assemblato.png){ data-gallery="home" }
+
 - Funziona a batteria (LiPo 1S) e mentre è in carica via USB-C
 - Energy saver: attenuazione e spegnimento dei display, deep sleep con risveglio dagli encoder
 - Pressione breve = mute, pressione lunga = play/pausa o cambio traccia (configurabile)
@@ -22,6 +24,22 @@ o suoni di sistema.
 
 Le tre varianti usano gli stessi messaggi e la stessa app desktop; cambia solo il
 trasporto Bluetooth, da scegliere nelle impostazioni dell'app.
+
+<div class="grid" markdown>
+
+![Render 3D della PCB v0.3.0](images/pcb/render-3d.jpg){ data-gallery="home" }
+
+![Vista esplosa della scocca con PCB e batteria](images/scocca/03_esploso.png){ data-gallery="home" }
+
+</div>
+
+## L'applicazione
+
+L'app per Windows assegna le applicazioni alle manopole con un trascinamento e
+mostra in anteprima cosa comparirà sui display. Tutti i dettagli nel
+[manuale dell'applicazione](app.md).
+
+![Pagina Encoder dell'app K-Loud](images/app/encoder.png){ data-gallery="home" }
 
 ## Manuali
 
