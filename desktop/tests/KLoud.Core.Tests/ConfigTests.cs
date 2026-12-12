@@ -1,4 +1,5 @@
 using KLoud.Core.Config;
+using KLoud.Core.Localization;
 
 namespace KLoud.Core.Tests;
 
@@ -16,6 +17,17 @@ public sealed class ConfigTests : IDisposable
         Assert.Equal(TargetKind.Master, config.Channels[0].Target);
         Assert.Equal(AppConfig.AutoPort, config.PortName);
         Assert.Equal(DeviceTransport.Serial, config.Transport);
+    }
+
+    [Fact]
+    public void Round_trips_language_and_old_files_default_to_english()
+    {
+        ConfigStore.Save(new AppConfig { Language = AppLanguage.Italian }, ConfigPath);
+        Assert.Contains("\"Italian\"", File.ReadAllText(ConfigPath));
+        Assert.Equal(AppLanguage.Italian, ConfigStore.Load(ConfigPath).Language);
+
+        File.WriteAllText(ConfigPath, """{ "PortName": "COM5" }""");
+        Assert.Equal(AppLanguage.English, ConfigStore.Load(ConfigPath).Language);
     }
 
     [Fact]

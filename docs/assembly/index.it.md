@@ -19,7 +19,7 @@ della sua distinta e segui la guida passo per passo.
     moduli si montano su zoccoli. La variante **ESP32-C3** è indicata se vuoi il
     Bluetooth LE (nessuna porta COM, nessun PIN) e consumi più bassi in deep sleep.
 
-Per la PCB c'è anche una [scocca da stampare in 3D](scocca.md), con display a
+Per la PCB c'è anche una [scocca da stampare in 3D](enclosure.md), con display a
 incastro e alimentazione sul lato destro.
 
 ## Attrezzatura
@@ -86,7 +86,9 @@ multimetro prima che possa danneggiare i moduli più delicati.
 
 ## Dopo l'assemblaggio
 
-1. Carica il firmware: [Arduino Nano](../tecnica/firmware.md#arduino-nano) oppure
-   [ESP32-C3](../tecnica/firmware.md#esp32-c3).
-2. All'accensione ogni display mostra `K-Loud CHn` e `Attesa BT...` con l'icona della batteria.
+1. Carica il firmware: [Arduino Nano](../technical/firmware.md#arduino-nano) oppure
+   [ESP32-C3](../technical/firmware.md#esp32-c3). Per avere i display in
+   italiano scegli la [lingua dei display](../technical/firmware.md#lingua-dei-display)
+   prima di caricarlo (il default è l'inglese).
+2. All'accensione ogni display mostra `K-Loud CHn` e `Attesa BT...` (`Waiting for BT` in inglese) con l'icona della batteria.
 3. Collega il dispositivo al PC con l'[applicazione](../app.md#primo-collegamento).

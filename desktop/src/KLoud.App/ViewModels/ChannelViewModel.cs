@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Globalization;
 using KLoud.App.Behaviors;
 using KLoud.Core.Config;
+using KLoud.Core.Localization;
 using KLoud.Core.Mixing;
 
 namespace KLoud.App.ViewModels;
@@ -27,6 +28,12 @@ public sealed class ChannelViewModel : ObservableObject
     {
         Index = index;
         _resolveApp = resolveApp;
+        Loc.Instance.LanguageChanged += () =>
+        {
+            OnPropertyChanged(nameof(Title));
+            OnPropertyChanged(nameof(StepText));
+            OnPropertyChanged(nameof(LiveVolumeText));
+        };
         Applications.CollectionChanged += (_, _) =>
         {
             SyncAssignedApps();
@@ -52,7 +59,7 @@ public sealed class ChannelViewModel : ObservableObject
 
     public int Index { get; }
 
-    public string Title => $"Encoder {Index + 1}";
+    public string Title => Loc.Instance.Format("ChannelTitle", Index + 1);
 
     /// <summary>Nomi processo assegnati (quelli salvati nella configurazione).</summary>
     public ObservableCollection<string> Applications { get; } = [];
@@ -102,7 +109,7 @@ public sealed class ChannelViewModel : ObservableObject
         }
     }
 
-    public string StepText => string.Format(CultureInfo.CurrentCulture, "{0:0.#}% per scatto", StepPercent);
+    public string StepText => Loc.Instance.Format("ChannelStep", StepPercent);
 
     public bool Acceleration
     {
@@ -158,7 +165,7 @@ public sealed class ChannelViewModel : ObservableObject
     }
 
     public string LiveVolumeText =>
-        !LiveAvailable ? "non attivo" : LiveMuted ? "MUTE" : $"{LiveVolume}%";
+        !LiveAvailable ? Loc.Instance["PreviewInactive"] : LiveMuted ? "MUTE" : $"{LiveVolume}%";
 
     public void UpdateLive(ChannelSnapshot s)
     {

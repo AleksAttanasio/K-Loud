@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:KLoud.App.ViewModels"
+        xmlns:loc="clr-namespace:KLoud.Core.Localization;assembly=KLoud.Core"
         xmlns:b="clr-namespace:KLoud.App.Behaviors"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=vm:MainViewModel}"
@@ -35,7 +36,7 @@
                 </StackPanel>
                 <Button x:Name="Remove" Style="{StaticResource IconButton}" Width="20" Height="20" Padding="5"
                         Background="{StaticResource SurfaceHover}" HorizontalAlignment="Right" VerticalAlignment="Top"
-                        Margin="0,-6,2,0" Visibility="Hidden" ToolTip="Rimuovi"
+                        Margin="0,-6,2,0" Visibility="Hidden" ToolTip="{Binding [Remove], Source={x:Static loc:Loc.Instance}}"
                         Command="{Binding DataContext.RemoveApplicationCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
                         CommandParameter="{Binding}">
                     <Path Data="{StaticResource IconClose}" Style="{StaticResource Icon}" Width="10" Height="10" StrokeThickness="2" />
@@ -108,12 +109,12 @@
                         </StackPanel>
                     </Border>
 
-                    <TextBlock Text="Controlla" Style="{StaticResource FieldLabel}" />
+                    <TextBlock Text="{Binding [ChannelControls], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}" />
                     <ComboBox ItemsSource="{Binding DataContext.TargetOptions, RelativeSource={RelativeSource AncestorType=Window}}"
                               DisplayMemberPath="Label" SelectedValuePath="Value"
                               SelectedValue="{Binding Target}" />
 
-                    <TextBlock Text="Applicazioni" Style="{StaticResource FieldLabel}" />
+                    <TextBlock Text="{Binding [ChannelApplications], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}" />
                     <Grid MinHeight="104">
                         <Rectangle x:Name="Zone" RadiusX="12" RadiusY="12" Stroke="{StaticResource ControlBorder}"
                                    StrokeThickness="1.5" StrokeDashArray="4 3" Fill="Transparent" />
@@ -130,7 +131,7 @@
                                     Visibility="{Binding HasAssignedApps, Converter={StaticResource InverseBoolToVisibility}}">
                             <Path x:Name="HintIcon" Data="{StaticResource IconDrop}" Style="{StaticResource Icon}"
                                   Stroke="{StaticResource TextMuted}" HorizontalAlignment="Center" />
-                            <TextBlock x:Name="HintText" Text="Trascina qui un'app" Foreground="{StaticResource TextMuted}"
+                            <TextBlock x:Name="HintText" Text="{Binding [ChannelDropHint], Source={x:Static loc:Loc.Instance}}" Foreground="{StaticResource TextMuted}"
                                        FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center"
                                        TextWrapping="Wrap" />
                         </StackPanel>
@@ -138,33 +139,33 @@
 
                     <Expander Margin="-10,14,-10,0">
                         <Expander.Header>
-                            <TextBlock Text="Opzioni" FontSize="13" />
+                            <TextBlock Text="{Binding [ChannelOptions], Source={x:Static loc:Loc.Instance}}" FontSize="13" />
                         </Expander.Header>
                         <StackPanel>
-                            <TextBlock Text="Nome sul display (opzionale)" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="{Binding [ChannelDisplayName], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}" />
                             <TextBox Text="{Binding Label, UpdateSourceTrigger=PropertyChanged}" MaxLength="16" />
 
                             <TextBlock Style="{StaticResource FieldLabel}">
-                                <Run Text="Sensibilità: " /><Run Text="{Binding StepText, Mode=OneWay}" Foreground="{StaticResource TextPrimary}" />
+                                <Run Text="{Binding [ChannelSensitivity], Source={x:Static loc:Loc.Instance}}" /><Run Text="{Binding StepText, Mode=OneWay}" Foreground="{StaticResource TextPrimary}" />
                             </TextBlock>
                             <Slider Minimum="0.5" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True"
                                     Value="{Binding StepPercent}" />
-                            <CheckBox Content="Accelerazione" IsChecked="{Binding Acceleration}"
-                                      ToolTip="Ruotando velocemente il passo aumenta" />
-                            <CheckBox Content="Inverti direzione" IsChecked="{Binding Invert}" />
+                            <CheckBox Content="{Binding [ChannelAcceleration], Source={x:Static loc:Loc.Instance}}" IsChecked="{Binding Acceleration}"
+                                      ToolTip="{Binding [ChannelAccelerationTip], Source={x:Static loc:Loc.Instance}}" />
+                            <CheckBox Content="{Binding [ChannelInvert], Source={x:Static loc:Loc.Instance}}" IsChecked="{Binding Invert}" />
 
-                            <TextBlock Text="Pressione lunga" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="{Binding [ChannelLongPress], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}" />
                             <ComboBox ItemsSource="{Binding DataContext.LongPressOptions, RelativeSource={RelativeSource AncestorType=Window}}"
                                       DisplayMemberPath="Label" SelectedValuePath="Value"
                                       SelectedValue="{Binding LongPress}" />
-                            <TextBlock Text="Pressione breve: mute / unmute" Style="{StaticResource FieldLabel}" />
+                            <TextBlock Text="{Binding [ChannelShortPress], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}" />
                         </StackPanel>
                     </Expander>
                 </StackPanel>
             </Border>
             <DataTemplate.Triggers>
                 <DataTrigger Binding="{Binding IsApplications}" Value="False">
-                    <Setter TargetName="HintText" Property="Text" Value="Trascina qui un'app per controllarla" />
+                    <Setter TargetName="HintText" Property="Text" Value="{Binding [ChannelDropHintLong], Source={x:Static loc:Loc.Instance}}" />
                 </DataTrigger>
                 <Trigger SourceName="CardRoot" Property="b:AppDragDrop.IsDragOver" Value="True">
                     <Setter TargetName="CardRoot" Property="BorderBrush" Value="{StaticResource Accent}" />
@@ -210,16 +211,16 @@
                             <StackPanel Grid.Column="1" Margin="12,0,0,0" VerticalAlignment="Center"
                                         Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisibility}}">
                                 <TextBlock Text="K-Loud" FontSize="17" FontWeight="Bold" />
-                                <TextBlock Text="Volume mixer" FontSize="12" Foreground="{StaticResource TextMuted}" />
+                                <TextBlock Text="{Binding [SidebarSubtitle], Source={x:Static loc:Loc.Instance}}" FontSize="12" Foreground="{StaticResource TextMuted}" />
                             </StackPanel>
-                            <Button Grid.Column="2" Style="{StaticResource IconButton}" ToolTip="Comprimi"
+                            <Button Grid.Column="2" Style="{StaticResource IconButton}" ToolTip="{Binding [SidebarCollapse], Source={x:Static loc:Loc.Instance}}"
                                     Command="{Binding ToggleSidebarCommand}"
                                     Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisibility}}">
                                 <Path Data="{StaticResource IconCollapse}" Style="{StaticResource Icon}" />
                             </Button>
                         </Grid>
                     </Border>
-                    <Button Style="{StaticResource IconButton}" ToolTip="Espandi" Margin="0,10,0,0"
+                    <Button Style="{StaticResource IconButton}" ToolTip="{Binding [SidebarExpand], Source={x:Static loc:Loc.Instance}}" Margin="0,10,0,0"
                             Command="{Binding ToggleSidebarCommand}"
                             Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVisibility}}">
                         <Path Data="{StaticResource IconExpand}" Style="{StaticResource Icon}" />
@@ -248,7 +249,7 @@
                                         <Setter Property="Text" Value="{Binding StatusMessage}" />
                                         <Style.Triggers>
                                             <DataTrigger Binding="{Binding StatusMessage}" Value="">
-                                                <Setter Property="Text" Value="Le modifiche diventano effettive dopo il salvataggio" />
+                                                <Setter Property="Text" Value="{Binding [StatusHint], Source={x:Static loc:Loc.Instance}}" />
                                             </DataTrigger>
                                         </Style.Triggers>
                                     </Style>
@@ -256,21 +257,21 @@
                             </TextBlock>
                             <Button Style="{StaticResource AccentButton}" Command="{Binding SaveCommand}" IsDefault="True">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="Salva" VerticalAlignment="Center" />
+                                    <TextBlock Text="{Binding [Save], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" />
                                     <Path Data="{StaticResource IconCheck}" Style="{StaticResource Icon}" Width="16" Height="16"
                                           Margin="10,0,0,0" StrokeThickness="2.2" />
                                 </StackPanel>
                             </Button>
-                            <Button Content="Annulla modifiche" Command="{Binding RevertCommand}" Margin="0,8,0,0"
+                            <Button Content="{Binding [Revert], Source={x:Static loc:Loc.Instance}}" Command="{Binding RevertCommand}" Margin="0,8,0,0"
                                     Background="Transparent" Foreground="{StaticResource TextSecondary}" />
                         </StackPanel>
                         <StackPanel Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVisibility}}">
                             <Button Style="{StaticResource AccentButton}" Command="{Binding SaveCommand}" Padding="0"
-                                    Height="48" ToolTip="Salva configurazione">
+                                    Height="48" ToolTip="{Binding [SaveTip], Source={x:Static loc:Loc.Instance}}">
                                 <Path Data="{StaticResource IconCheck}" Style="{StaticResource Icon}" StrokeThickness="2.2" />
                             </Button>
                             <Button Style="{StaticResource IconButton}" Command="{Binding RevertCommand}" Margin="0,4,0,0"
-                                    HorizontalAlignment="Center" ToolTip="Annulla modifiche">
+                                    HorizontalAlignment="Center" ToolTip="{Binding [Revert], Source={x:Static loc:Loc.Instance}}">
                                 <Path Data="{StaticResource IconUndo}" Style="{StaticResource Icon}" Width="16" Height="16" />
                             </Button>
                         </StackPanel>
@@ -279,23 +280,23 @@
 
                 <!-- Navigazione -->
                 <StackPanel Margin="0,12,0,0">
-                    <TextBlock Text="Mixer" Style="{StaticResource SectionLabel}" Margin="18,18,0,8"
+                    <TextBlock Text="{Binding [NavMixer], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource SectionLabel}" Margin="18,18,0,8"
                                Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisibility}}" />
-                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" ToolTip="Encoder"
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" ToolTip="{Binding [NavEncoders], Source={x:Static loc:Loc.Instance}}"
                                  IsChecked="{Binding SelectedPage, Converter={StaticResource PageToBool}, ConverterParameter=0}">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource IconGrid}" Style="{StaticResource Icon}" />
-                            <TextBlock Text="Encoder" Margin="16,0,0,0" VerticalAlignment="Center"
+                            <TextBlock Text="{Binding [NavEncoders], Source={x:Static loc:Loc.Instance}}" Margin="16,0,0,0" VerticalAlignment="Center"
                                        Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisibility}}" />
                         </StackPanel>
                     </RadioButton>
-                    <TextBlock Text="Sistema" Style="{StaticResource SectionLabel}" Margin="18,18,0,8"
+                    <TextBlock Text="{Binding [NavSystem], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource SectionLabel}" Margin="18,18,0,8"
                                Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisibility}}" />
-                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" ToolTip="Impostazioni"
+                    <RadioButton Style="{StaticResource NavItem}" GroupName="Nav" ToolTip="{Binding [NavSettings], Source={x:Static loc:Loc.Instance}}"
                                  IsChecked="{Binding SelectedPage, Converter={StaticResource PageToBool}, ConverterParameter=1}">
                         <StackPanel Orientation="Horizontal">
                             <Path Data="{StaticResource IconSliders}" Style="{StaticResource Icon}" />
-                            <TextBlock Text="Impostazioni" Margin="16,0,0,0" VerticalAlignment="Center"
+                            <TextBlock Text="{Binding [NavSettings], Source={x:Static loc:Loc.Instance}}" Margin="16,0,0,0" VerticalAlignment="Center"
                                        Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisibility}}" />
                         </StackPanel>
                     </RadioButton>
@@ -355,7 +356,7 @@
                                 <StackPanel Orientation="Horizontal">
                                     <Path Data="{StaticResource IconSpeaker}" Style="{StaticResource Icon}"
                                           Stroke="{StaticResource Accent}" Width="18" Height="18" Margin="0,0,10,0" />
-                                    <TextBlock Text="App con audio" Style="{StaticResource SectionTitle}" Margin="0"
+                                    <TextBlock Text="{Binding [PoolTitle], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource SectionTitle}" Margin="0"
                                                VerticalAlignment="Center" />
                                     <Border Background="{StaticResource SurfaceBg}" CornerRadius="9" Padding="8,1" Margin="10,0,0,0"
                                             VerticalAlignment="Center">
@@ -363,9 +364,9 @@
                                     </Border>
                                 </StackPanel>
                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                                    <TextBlock Text="Trascina un'icona su un encoder" Foreground="{StaticResource TextMuted}"
+                                    <TextBlock Text="{Binding [PoolHint], Source={x:Static loc:Loc.Instance}}" Foreground="{StaticResource TextMuted}"
                                                FontSize="12" VerticalAlignment="Center" Margin="0,0,8,0" />
-                                    <Button Style="{StaticResource IconButton}" ToolTip="Aggiorna l'elenco"
+                                    <Button Style="{StaticResource IconButton}" ToolTip="{Binding [PoolRefresh], Source={x:Static loc:Loc.Instance}}"
                                             Command="{Binding RefreshAppsCommand}">
                                         <Path Data="{StaticResource IconRefresh}" Style="{StaticResource Icon}" Width="16" Height="16" />
                                     </Button>
@@ -381,7 +382,7 @@
                                         </ItemsControl.ItemsPanel>
                                     </ItemsControl>
                                 </ScrollViewer>
-                                <TextBlock Text="Nessuna app sta riproducendo audio. Avvia la riproduzione e l'app comparirà qui."
+                                <TextBlock Text="{Binding [PoolEmpty], Source={x:Static loc:Loc.Instance}}"
                                            Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="4,0">
                                     <TextBlock.Style>
                                         <Style TargetType="TextBlock">
@@ -416,28 +417,39 @@
 
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
-                                <TextBlock Text="Connessione Bluetooth" Style="{StaticResource SectionTitle}" />
-                                <TextBlock Text="Trasporto" Style="{StaticResource FieldLabel}" />
+                                <TextBlock Text="{Binding [SettingsLanguage], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource SectionTitle}" />
+                                <ComboBox Width="320" HorizontalAlignment="Left" ItemsSource="{Binding LanguageOptions}"
+                                          DisplayMemberPath="Label" SelectedValuePath="Value"
+                                          SelectedValue="{Binding Settings.Language}" />
+                                <TextBlock Style="{StaticResource MutedText}" Margin="0,10,0,0"
+                                           Text="{Binding [SettingsLanguageHint], Source={x:Static loc:Loc.Instance}}" />
+                            </StackPanel>
+                        </Border>
+
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="{Binding [SettingsBluetooth], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Text="{Binding [SettingsTransport], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}" />
                                 <ComboBox Width="320" HorizontalAlignment="Left" ItemsSource="{Binding TransportOptions}"
                                           DisplayMemberPath="Label" SelectedValuePath="Value"
                                           SelectedValue="{Binding Settings.Transport}" />
 
                                 <StackPanel Visibility="{Binding Settings.IsSerial, Converter={StaticResource BoolToVisibility}}">
                                     <TextBlock Style="{StaticResource MutedText}" Margin="0,10,0,0"
-                                               Text="Associa l'HC-05 (nome K-Loud) da Impostazioni di Windows → Bluetooth, poi scegli la sua porta COM in uscita oppure lascia 'auto' per cercarla automaticamente." />
-                                    <TextBlock Text="Porta seriale" Style="{StaticResource FieldLabel}" />
+                                               Text="{Binding [SettingsSerialHelpWindows], Source={x:Static loc:Loc.Instance}}" />
+                                    <TextBlock Text="{Binding [SettingsSerialPort], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource FieldLabel}" />
                                     <StackPanel Orientation="Horizontal">
                                         <ComboBox Width="180" IsEditable="True" ItemsSource="{Binding AvailablePorts}"
                                                   Text="{Binding Settings.PortName, UpdateSourceTrigger=PropertyChanged}" />
-                                        <Button Content="Aggiorna elenco" Margin="8,0,0,0" Command="{Binding RefreshPortsCommand}" />
-                                        <Button Content="Riconnetti" Margin="8,0,0,0" Command="{Binding ReconnectCommand}" />
+                                        <Button Content="{Binding [SettingsRefreshList], Source={x:Static loc:Loc.Instance}}" Margin="8,0,0,0" Command="{Binding RefreshPortsCommand}" />
+                                        <Button Content="{Binding [SettingsReconnect], Source={x:Static loc:Loc.Instance}}" Margin="8,0,0,0" Command="{Binding ReconnectCommand}" />
                                     </StackPanel>
                                 </StackPanel>
 
                                 <StackPanel Visibility="{Binding Settings.IsSerial, Converter={StaticResource InverseBoolToVisibility}}">
                                     <TextBlock Style="{StaticResource MutedText}" Margin="0,10,0,0"
-                                               Text="Nessun accoppiamento e nessuna porta COM: con il Bluetooth del PC acceso l'app cerca da sola il dispositivo K-Loud nelle vicinanze. Se il device è in deep sleep, ruota un encoder per risvegliarlo." />
-                                    <Button Content="Riconnetti" Margin="0,10,0,0" HorizontalAlignment="Left"
+                                               Text="{Binding [SettingsBleHelpWindows], Source={x:Static loc:Loc.Instance}}" />
+                                    <Button Content="{Binding [SettingsReconnect], Source={x:Static loc:Loc.Instance}}" Margin="0,10,0,0" HorizontalAlignment="Left"
                                             Command="{Binding ReconnectCommand}" />
                                 </StackPanel>
                             </StackPanel>
@@ -445,20 +457,20 @@
 
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
-                                <TextBlock Text="Avvio" Style="{StaticResource SectionTitle}" />
-                                <CheckBox Content="Avvia K-Loud all'avvio di Windows" IsChecked="{Binding Settings.StartWithWindows}" />
-                                <CheckBox Content="All'avvio automatico resta solo nell'area di notifica"
+                                <TextBlock Text="{Binding [SettingsStartup], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource SectionTitle}" />
+                                <CheckBox Content="{Binding [SettingsStartWithOsWindows], Source={x:Static loc:Loc.Instance}}" IsChecked="{Binding Settings.StartWithWindows}" />
+                                <CheckBox Content="{Binding [SettingsStartMinimizedWindows], Source={x:Static loc:Loc.Instance}}"
                                           IsChecked="{Binding Settings.StartMinimized}" />
                                 <TextBlock Style="{StaticResource FieldLabel}"
-                                           Text="Chiudendo la finestra K-Loud continua a funzionare in background: clicca l'icona vicino all'orologio per riaprirla, o usa il suo menu per uscire." />
+                                           Text="{Binding [SettingsCloseHintWindows], Source={x:Static loc:Loc.Instance}}" />
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
-                                <TextBlock Text="Display e risparmio energetico" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Text="{Binding [SettingsDisplay], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource SectionTitle}" />
                                 <TextBlock Style="{StaticResource MutedText}"
-                                           Text="Impostazioni salvate sul dispositivo. Il valore 0 disattiva il singolo timeout." />
+                                           Text="{Binding [SettingsDisplayHint], Source={x:Static loc:Loc.Instance}}" />
                                 <Grid Margin="0,10,0,0">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="300" />
@@ -467,29 +479,29 @@
                                     <Grid.RowDefinitions>
                                         <RowDefinition /><RowDefinition /><RowDefinition />
                                     </Grid.RowDefinitions>
-                                    <TextBlock Text="Attenua i display dopo (secondi)" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBlock Text="{Binding [SettingsDimAfter], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
                                     <TextBox Grid.Column="1" Margin="0,4" Text="{Binding Settings.DimSeconds}" />
-                                    <TextBlock Grid.Row="1" Text="Spegni i display dopo (secondi)" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBlock Grid.Row="1" Text="{Binding [SettingsOffAfter], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
                                     <TextBox Grid.Row="1" Grid.Column="1" Margin="0,4" Text="{Binding Settings.OffSeconds}" />
-                                    <TextBlock Grid.Row="2" Text="Deep sleep se scollegato dopo (minuti)" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
+                                    <TextBlock Grid.Row="2" Text="{Binding [SettingsSleepAfter], Source={x:Static loc:Loc.Instance}}" VerticalAlignment="Center" Foreground="{StaticResource TextSecondary}" />
                                     <TextBox Grid.Row="2" Grid.Column="1" Margin="0,4" Text="{Binding Settings.SleepMinutes}" />
                                 </Grid>
                                 <TextBlock Style="{StaticResource FieldLabel}">
-                                    <Run Text="Luminosità (contrasto): " /><Run Text="{Binding Settings.Contrast, Mode=OneWay}" Foreground="{StaticResource TextPrimary}" />
+                                    <Run Text="{Binding [SettingsBrightness], Source={x:Static loc:Loc.Instance}}" /><Run Text="{Binding Settings.Contrast, Mode=OneWay}" Foreground="{StaticResource TextPrimary}" />
                                 </TextBlock>
                                 <Slider Minimum="1" Maximum="255" Value="{Binding Settings.Contrast}" MaxWidth="400"
                                         HorizontalAlignment="Left" Width="400"
                                         IsSnapToTickEnabled="True" TickFrequency="1" />
-                                <CheckBox Content="Applica il risparmio energetico anche con l'USB collegato"
+                                <CheckBox Content="{Binding [SettingsSaverOnUsb], Source={x:Static loc:Loc.Instance}}"
                                           IsChecked="{Binding Settings.EnergySaverOnUsb}" />
                             </StackPanel>
                         </Border>
 
                         <Border Style="{StaticResource Card}">
                             <StackPanel>
-                                <TextBlock Text="Informazioni" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Text="{Binding [SettingsAbout], Source={x:Static loc:Loc.Instance}}" Style="{StaticResource SectionTitle}" />
                                 <TextBlock Style="{StaticResource MutedText}">
-                                    <Run Text="File di configurazione: " /><Run Text="{Binding ConfigPath, Mode=OneWay}" />
+                                    <Run Text="{Binding [SettingsConfigFile], Source={x:Static loc:Loc.Instance}}" /><Run Text="{Binding ConfigPath, Mode=OneWay}" />
                                 </TextBlock>
                             </StackPanel>
                         </Border>

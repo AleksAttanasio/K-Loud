@@ -1,4 +1,4 @@
-// K-Loud — protocollo seriale su Bluetooth (vedi docs/tecnica/protocollo.md).
+// K-Loud — protocollo seriale su Bluetooth (vedi docs/technical/protocol.it.md).
 #pragma once
 
 #include <Arduino.h>

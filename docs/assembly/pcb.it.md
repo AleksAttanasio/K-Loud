@@ -47,7 +47,7 @@ revisione **v0.3.0** (la sigla è stampata sul retro, accanto al logo).
 
 ### Modello 3D interattivo
 
-<div class="kl-pcb3d" data-model="../../images/pcb/k-loud.glb" data-components="../../images/pcb/componenti.json"></div>
+<div class="kl-pcb3d" data-model="../../../images/pcb/k-loud.glb" data-components="../../../images/pcb/componenti.json"></div>
 
 Trascina per ruotare, rotella per lo zoom, tasto destro (o due dita) per
 spostare la vista. Passando sopra un componente compaiono il riferimento e il
@@ -120,7 +120,7 @@ del produttore. Spessore 1,6 mm, finitura HASL e rame da 1 oz vanno bene.
 | 1 | LiPo 1S 3,7 V 1500–2500 mAh con protezione, JST-PH | |
 | 1 | Interruttore a slitta o a levetta | Due fili verso SW0 |
 | 4 + 4 + 2 | Cavetti con connettore JST XH 5 pin, XH 4 pin, PH 2 pin | Lato modulo: Dupont femmina o saldati |
-| 4 | Manopole, viti M3, contenitore | Scocca da stampare in 3D: vedi [Scocca stampata in 3D](scocca.md) |
+| 4 | Manopole, viti M3, contenitore | Scocca da stampare in 3D: vedi [Scocca stampata in 3D](enclosure.md) |
 
 ## Piedinatura dei connettori
 
@@ -293,8 +293,8 @@ connettori di encoder e display scollegati.
 4. Sullo zoccolo del Nano: pin A6 ≈ metà della tensione di batteria; pin A7 ≈ 2,5 V
    con USB e 0 V senza.
 5. Spegni, inserisci il Nano (con il firmware già caricato, vedi
-   [firmware](../tecnica/firmware.md#arduino-nano)), il TCA9548A e un display su DIS0:
-   all'accensione deve comparire `K-Loud CH1 / Attesa BT...`.
+   [firmware](../technical/firmware.md#arduino-nano)), il TCA9548A e un display su DIS0:
+   all'accensione deve comparire `K-Loud CH1 / Attesa BT...` (`Waiting for BT` con il firmware in inglese).
 6. Collega gli altri display, poi gli encoder.
 7. Inserisci l'HC-05 già configurato (vedi [configurazione HC-05](nano.md#configurazione-hc-05)):
    il suo LED lampeggia velocemente in attesa di connessione. Sulla PCB il pin

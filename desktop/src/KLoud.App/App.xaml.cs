@@ -3,6 +3,7 @@ using System.Windows;
 using KLoud.App.ViewModels;
 using KLoud.Core.Audio;
 using KLoud.Core.Config;
+using KLoud.Core.Localization;
 using KLoud.Core.Device;
 using KLoud.Core.Mixing;
 using KLoud.Core.Platform;
@@ -49,6 +50,7 @@ public partial class App : Application
             (_, _) => Dispatcher.BeginInvoke(ShowMainWindow), null, Timeout.Infinite, executeOnlyOnce: false);
 
         var config = ConfigStore.Load();
+        Loc.Instance.Language = config.Language;
         SyncAutoStart(config);
 
         _connection = new SwitchableDeviceConnection(config);

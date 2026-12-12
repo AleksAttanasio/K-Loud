@@ -6,7 +6,7 @@ riquadri **Dettagli tecnici** (da aprire con un click) per chi vuole i numeri.
 Gli schemi interattivi si usano con il mouse o con il dito.
 
 La descrizione segue la variante **Arduino Nano + HC-05**, la stessa della
-[PCB](assemblaggio/pcb.md); le differenze della variante ESP32-C3 sono
+[PCB](assembly/pcb.md); le differenze della variante ESP32-C3 sono
 [in fondo](#e-la-variante-esp32-c3).
 
 ## Il quadro d'insieme
@@ -85,7 +85,7 @@ tutto quando va in sleep. → [Il Bluetooth](#il-bluetooth)
 <div class="kl-blocks__info" data-k="pc" hidden markdown>
 **PC con l'app K-Loud.** Riceve gli scatti, cambia il volume della sorgente
 assegnata a ogni manopola e rimanda nome e volume da mostrare. Vedi il
-[manuale dell'applicazione](app.md) e il [protocollo](tecnica/protocollo.md).
+[manuale dell'applicazione](app.md) e il [protocollo](technical/protocol.md).
 </div>
 
 <div class="kl-blocks__info" data-k="bat" hidden markdown>
@@ -356,11 +356,11 @@ A batteria il dispositivo si «addormenta» per gradi quando non lo tocchi
 Basta girare o premere una manopola per svegliarlo: il primo gesto serve solo a
 risvegliarlo e non cambia il volume. Con l'USB collegato i tempi non si
 applicano, a meno di attivare l'opzione nell'app. I consumi misurati sono nella
-tabella [consumi stimati](assemblaggio/nano.md#consumi-stimati).
+tabella [consumi stimati](assembly/nano.md#consumi-stimati).
 
 ## E la variante ESP32-C3?
 
-L'idea è la stessa, con alcune differenze (vedi [ESP32-C3](assemblaggio/esp32c3.md)):
+L'idea è la stessa, con alcune differenze (vedi [ESP32-C3](assembly/esp32c3.md)):
 
 - il **Bluetooth Low Energy è integrato** nel microcontrollore: niente HC-05,
   partitore e transistor di spegnimento;

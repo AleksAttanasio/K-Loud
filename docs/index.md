@@ -1,85 +1,86 @@
 # K-Loud
 
-**K-Loud** è un mixer di volume Bluetooth a 4 canali per Windows. Ogni canale ha
-un encoder rotativo e un display OLED 0.91" che mostra il nome dell'applicazione
-controllata e una barra con il volume corrente. Un'app per Windows (icona nella
-tray, avvio automatico) decide cosa controlla ogni manopola: volume generale,
-applicazione attiva in primo piano, una o più applicazioni specifiche, microfono
-o suoni di sistema.
+**K-Loud** is a 4-channel Bluetooth volume mixer for Windows and macOS. Each
+channel has a rotary encoder and a 0.91" OLED display showing the name of the
+controlled application and a bar with the current volume. A desktop app (tray /
+menu bar icon, automatic startup) decides what each knob controls: master
+volume, the active foreground application, one or more specific applications,
+the microphone or the system sounds.
 
-![K-Loud nella scocca stampata in 3D](images/scocca/01_assemblato.png){ data-gallery="home" }
+![K-Loud in its 3D-printed enclosure](images/scocca/01_assemblato.png){ data-gallery="home" }
 
-- Funziona a batteria (LiPo 1S) e mentre è in carica via USB-C
-- Energy saver: attenuazione e spegnimento dei display, deep sleep con risveglio dagli encoder
-- Pressione breve = mute, pressione lunga = play/pausa o cambio traccia (configurabile)
-- Sensibilità per encoder con accelerazione, configurazione salvata e applicata dal pannello Impostazioni
+- Runs on battery (1S LiPo) and while charging over USB-C
+- Energy saver: dims and turns off the displays, deep sleep with wake-up from the encoders
+- Short press = mute, long press = play/pause or track change (configurable)
+- Per-encoder sensitivity with acceleration, configuration saved and applied from the Settings page
+- English or Italian: in the app (language selector) and on the displays (chosen when installing the firmware)
 
-## Varianti hardware
+## Hardware variants
 
-| Variante | Microcontrollore | Bluetooth | Montaggio |
+| Variant | Microcontroller | Bluetooth | Build |
 |---|---|---|---|
-| **PCB** | Arduino Nano | HC-05 (classico, porta COM) | [Circuito stampato](assemblaggio/pcb.md) con connettori JST per encoder e display |
-| **Nano cablato** | Arduino Nano | HC-05 (classico, porta COM) | [Breadboard o millefori](assemblaggio/nano.md) |
-| **ESP32-C3** | ESP32-C3 SuperMini | Bluetooth LE integrato | [Millefori](assemblaggio/esp32c3.md), con expander MCP23017 |
+| **PCB** | Arduino Nano | HC-05 (classic, COM port) | [Printed circuit board](assembly/pcb.md) with JST connectors for encoders and displays |
+| **Hand-wired Nano** | Arduino Nano | HC-05 (classic, COM port) | [Breadboard or perfboard](assembly/nano.md) |
+| **ESP32-C3** | ESP32-C3 SuperMini | Built-in Bluetooth LE | [Perfboard](assembly/esp32c3.md), with an MCP23017 expander |
 
-Le tre varianti usano gli stessi messaggi e la stessa app desktop; cambia solo il
-trasporto Bluetooth, da scegliere nelle impostazioni dell'app.
+All three variants use the same messages and the same desktop app; only the
+Bluetooth transport changes, and you pick it in the app settings.
 
 <div class="grid" markdown>
 
-![Render 3D della PCB v0.3.0](images/pcb/render-3d.jpg){ data-gallery="home" }
+![3D render of PCB v0.3.0](images/pcb/render-3d.jpg){ data-gallery="home" }
 
-![Vista esplosa della scocca con PCB e batteria](images/scocca/03_esploso.png){ data-gallery="home" }
+![Exploded view of the enclosure with PCB and battery](images/scocca/03_esploso.png){ data-gallery="home" }
 
 </div>
 
-## L'applicazione
+## The app
 
-L'app per Windows assegna le applicazioni alle manopole con un trascinamento e
-mostra in anteprima cosa comparirà sui display. Tutti i dettagli nel
-[manuale dell'applicazione](app.md).
+The desktop app assigns applications to the knobs with drag and drop and shows
+a preview of what will appear on the displays. All the details are in the
+[app manual](app.md).
 
-![Pagina Encoder dell'app K-Loud](images/app/encoder.png){ data-gallery="home" }
+![Encoders page of the K-Loud app](images/app/en/encoders.png){ data-gallery="home" }
 
-## Manuali
+## Manuals
 
 <div class="grid cards" markdown>
 
-- :material-screwdriver: **[Manuale di assemblaggio](assemblaggio/index.md)**
+- :material-screwdriver: **[Assembly manual](assembly/index.md)**
 
-    Componenti, saldatura, cablaggio e collaudo di ciascuna variante.
+    Parts, soldering, wiring and testing of each variant.
 
-- :material-knob: **[Manuale del dispositivo](dispositivo.md)**
+- :material-knob: **[Device manual](device.md)**
 
-    Manopole, display, batteria, risparmio energetico.
+    Knobs, displays, battery, power saving.
 
-- :material-microsoft-windows: **[Manuale dell'applicazione](app.md)**
+- :material-monitor: **[App manual](app.md)**
 
-    Installazione, collegamento Bluetooth, assegnazione delle app agli encoder.
+    Installation, Bluetooth connection, assigning apps to the encoders, language.
 
-- :material-chip: **[Documentazione tecnica del firmware](tecnica/firmware.md)**
+- :material-chip: **[Firmware technical documentation](technical/firmware.md)**
 
-    Compilazione, struttura del codice, macchina a stati, [protocollo](tecnica/protocollo.md).
+    Building, display language, code structure, state machine, [protocol](technical/protocol.md).
 
-- :material-code-braces: **[Documentazione tecnica dell'applicazione](tecnica/app.md)**
+- :material-code-braces: **[App technical documentation](technical/app.md)**
 
-    Build, architettura, trasporti, configurazione, test.
+    Build, architecture, transports, configuration, localization, tests.
 
 </div>
 
-## Avvio rapido (variante Nano / PCB)
+## Quick start (Nano / PCB variant)
 
-1. Monta il dispositivo seguendo il [manuale di assemblaggio](assemblaggio/index.md) e configura l'HC-05.
-2. Carica `firmware/K-Loud/K-Loud.ino` sul Nano (vedi [firmware](tecnica/firmware.md#arduino-nano)).
-3. Associa "K-Loud" in Windows (*Impostazioni → Bluetooth*), PIN `1234`.
-4. Avvia l'app `K-Loud.exe` (vedi [compilazione](tecnica/app.md#compilazione)).
-5. Nella pagina **Encoder** scegli cosa controlla ogni manopola, poi **Salva**.
+1. Build the device following the [assembly manual](assembly/index.md) and configure the HC-05.
+2. Upload `firmware/K-Loud/K-Loud.ino` to the Nano (see [firmware](technical/firmware.md#arduino-nano)); the displays are in English unless you [choose Italian](technical/firmware.md#display-language).
+3. Pair "K-Loud" in Windows (*Settings → Bluetooth*), PIN `1234`.
+4. Start the `K-Loud.exe` app (see [build](technical/app.md#build)).
+5. On the **Encoders** page choose what each knob controls, then **Save**.
 
-Per la variante ESP32-C3 non serve associare il dispositivo: basta scegliere il
-trasporto **Bluetooth LE** nell'app (vedi [primo collegamento](app.md#variante-esp32-c3-bluetooth-le)).
+The ESP32-C3 variant doesn't need pairing: just pick the **Bluetooth LE**
+transport in the app (see [first connection](app.md#esp32-c3-variant-bluetooth-le)).
 
-## Autori
+## Authors
 
 - **Aleks Attanasio** — [@AleksAttanasio](https://github.com/AleksAttanasio)
 
-Sorgenti, firmware e progetto KiCad: [github.com/AleksAttanasio/K-Loud](https://github.com/AleksAttanasio/K-Loud).
+Sources, firmware and KiCad project: [github.com/AleksAttanasio/K-Loud](https://github.com/AleksAttanasio/K-Loud).

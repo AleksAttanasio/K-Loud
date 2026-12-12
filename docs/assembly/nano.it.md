@@ -215,13 +215,13 @@ L'interruttore spegne il dispositivo ma la batteria continua a caricarsi se l'US
    alimentatore), misura l'uscita col multimetro e gira il trimmer fino a **5,0 V**.
    Gira in senso antiorario per abbassare: di fabbrica può uscire anche a 20 V+.
 2. **Configura l'HC-05** (vedi sotto).
-3. **Carica il firmware** sul Nano via USB (vedi [firmware](../tecnica/firmware.md#arduino-nano)).
+3. **Carica il firmware** sul Nano via USB (vedi [firmware](../technical/firmware.md#arduino-nano)).
 4. Monta la sezione di alimentazione su millefori e verifica, senza il Nano:
    - senza USB e interruttore ON: 5,0 V in uscita dal boost;
    - con USB: 5,0 V in uscita, LED di carica del TP4056 acceso;
    - tensione su A6 ≈ metà della tensione di batteria; su A7 ≈ 2,5 V con USB e 0 V senza.
 5. Collega TCA9548A e un OLED alla volta: all'accensione ogni display mostra
-   `K-Loud CHn / Attesa BT...` con l'icona della batteria.
+   `K-Loud CHn / Attesa BT...` (`Waiting for BT` con il firmware in inglese) con l'icona della batteria.
 6. Collega gli encoder e l'HC-05.
 7. Associa il dispositivo al PC e avvia l'app (vedi [manuale dell'applicazione](../app.md)).
 
@@ -493,7 +493,7 @@ invia automaticamente i comandi:
 Procedura:
 1. Carica `hc05_setup.ino` sul Nano.
 2. Collega EN/KEY dell'HC-05 a 3,3 V (o tieni premuto il suo pulsantino) e premi RESET sul Nano: il LED dell'HC-05 lampeggia lentamente (modalità AT).
-3. Apri il Serial Monitor a **115200** baud, fine riga **NL & CR**: devi vedere `OK` dopo ogni comando.
+3. Apri il Serial Monitor a **115200** baud, fine riga **NL & CR**: devi vedere `OK` dopo ogni comando, poi `Done. You can now type more AT commands.`
 4. Scollega EN/KEY e ricarica il firmware K-Loud.
 
 ## Consumi stimati

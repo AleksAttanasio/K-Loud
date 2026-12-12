@@ -8,6 +8,7 @@ using Avalonia.Threading;
 using KLoud.App.ViewModels;
 using KLoud.Core.Config;
 using KLoud.Core.Device;
+using KLoud.Core.Localization;
 using KLoud.Core.Mixing;
 using KLoud.Core.Platform;
 using KLoud.Platform.Mac;
@@ -52,6 +53,9 @@ public partial class App : Application
         Instance?.Listen(() => Dispatcher.UIThread.Post(ShowMainWindow));
 
         var config = ConfigStore.Load();
+        Loc.Instance.Language = config.Language;
+        LocalizeAppMenu();
+        Loc.Instance.LanguageChanged += LocalizeAppMenu;
         MacAutoStart.Sync(config.StartWithWindows, Environment.ProcessPath!);
 
         _connection = new SwitchableDeviceConnection(config, transport => transport switch
@@ -123,10 +127,21 @@ public partial class App : Application
     private void CreateTrayIcon()
     {
         var menu = new NativeMenu();
-        menu.Add(MenuItem("Apri K-Loud", ShowMainWindow));
-        menu.Add(MenuItem("Riconnetti dispositivo", () => _connection?.Reconnect()));
+        var open = MenuItem(ShowMainWindow);
+        var reconnect = MenuItem(() => _connection?.Reconnect());
+        var exit = MenuItem(ExitApplication);
+        menu.Add(open);
+        menu.Add(reconnect);
         menu.Add(new NativeMenuItemSeparator());
-        menu.Add(MenuItem("Esci", ExitApplication));
+        menu.Add(exit);
+        void Localize()
+        {
+            open.Header = Loc.Instance["MenuOpen"];
+            reconnect.Header = Loc.Instance["MenuReconnect"];
+            exit.Header = Loc.Instance["MenuExit"];
+        }
+        Localize();
+        Loc.Instance.LanguageChanged += Localize;
 
         _tray = new TrayIcon
         {
@@ -148,9 +163,18 @@ public partial class App : Application
 
     private void OnQuitClick(object? sender, EventArgs e) => ExitApplication();
 
-    private static NativeMenuItem MenuItem(string header, Action action)
+    /// <summary>Testi del menu dell'app (App.axaml), nell'ordine in cui sono dichiarate le voci.</summary>
+    private void LocalizeAppMenu()
     {
-        var item = new NativeMenuItem(header);
+        string[] keys = ["MenuOpen", "MenuReconnect", "MenuHide", "MenuCloseWindow", "MenuQuitApp"];
+        var items = NativeMenu.GetMenu(this)?.Items.OfType<NativeMenuItem>().ToList();
+        if (items == null) return;
+        for (var i = 0; i < items.Count && i < keys.Length; i++) items[i].Header = Loc.Instance[keys[i]];
+    }
+
+    private static NativeMenuItem MenuItem(Action action)
+    {
+        var item = new NativeMenuItem();
         item.Click += (_, _) => action();
         return item;
     }

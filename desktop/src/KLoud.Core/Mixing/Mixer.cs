@@ -1,6 +1,7 @@
 using KLoud.Core.Audio;
 using KLoud.Core.Config;
 using KLoud.Core.Device;
+using KLoud.Core.Localization;
 using KLoud.Core.Platform;
 using KLoud.Core.Protocol;
 
@@ -161,10 +162,10 @@ public sealed class Mixer : IDisposable
 
         return c.Target switch
         {
-            TargetKind.Master => "Master",
-            TargetKind.Microphone => "Microfono",
-            TargetKind.SystemSounds => "Sistema",
-            TargetKind.ActiveApplication => _activeProcess is { } p ? _audio.GetDisplayName(p) : "App attiva",
+            TargetKind.Master => Text("DeviceMaster"),
+            TargetKind.Microphone => Text("DeviceMicrophone"),
+            TargetKind.SystemSounds => Text("DeviceSystem"),
+            TargetKind.ActiveApplication => _activeProcess is { } p ? _audio.GetDisplayName(p) : Text("DeviceActiveApp"),
             TargetKind.Applications => c.Applications.Count switch
             {
                 0 => "---",
@@ -174,6 +175,9 @@ public sealed class Mixer : IDisposable
             _ => "---",
         };
     }
+
+    /// <summary>Nome generico nella lingua della configurazione (non quella della UI: il mixer gira su un altro thread).</summary>
+    private string Text(string key) => Strings.Get(_config.Language, key);
 
     private void Publish(int channel)
     {

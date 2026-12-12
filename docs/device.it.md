@@ -20,7 +20,9 @@ l'inversione del verso si impostano per ciascuna manopola nell'app (vedi
 
 ## Display
 
-Ogni canale ha il suo display OLED.
+Ogni canale ha il suo display OLED. I testi qui sotto sono quelli del firmware
+in italiano; con il firmware in inglese (default, vedi [lingua dei display](technical/firmware.md#lingua-dei-display))
+si leggono *Waiting for BT*, *inactive*, *Low battery / Plug in USB*.
 
 **In attesa del PC** — all'accensione e quando il collegamento Bluetooth cade:
 
@@ -106,7 +108,7 @@ Autonomia indicativa con una batteria da 2000 mAh:
 | Deep sleep | ~10–25 giorni (fino a 3–8 settimane senza i LED del Nano) | ~2–10 settimane |
 
 I valori dettagliati sono nelle pagine di assemblaggio:
-[Nano](assemblaggio/nano.md#consumi-stimati), [ESP32-C3](assemblaggio/esp32c3.md#consumi-stimati).
+[Nano](assembly/nano.md#consumi-stimati), [ESP32-C3](assembly/esp32c3.md#consumi-stimati).
 
 ## Problemi comuni
 
@@ -118,8 +120,8 @@ I valori dettagliati sono nelle pagine di assemblaggio:
 | Il volume cambia troppo o troppo poco a ogni scatto | Regola *Sensibilità* e *Accelerazione* nell'app |
 | `non attivo` su un canale | L'app assegnata non è in esecuzione o non ha ancora prodotto audio |
 | `Batteria scarica` appena acceso | Ricarica con l'USB-C. Se succede con batteria carica, vedi la risoluzione problemi della variante |
-| Display che si spengono e riaccendono girando le manopole (solo a batteria) | Problema di alimentazione: vedi [risoluzione problemi](assemblaggio/nano.md#risoluzione-problemi) |
+| Display che si spengono e riaccendono girando le manopole (solo a batteria) | Problema di alimentazione: vedi [risoluzione problemi](assembly/nano.md#risoluzione-problemi) |
 
 Per i problemi hardware vedi anche la risoluzione problemi della
-[variante Nano](assemblaggio/nano.md#risoluzione-problemi) e della
-[variante ESP32-C3](assemblaggio/esp32c3.md#risoluzione-problemi).
+[variante Nano](assembly/nano.md#risoluzione-problemi) e della
+[variante ESP32-C3](assembly/esp32c3.md#risoluzione-problemi).

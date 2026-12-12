@@ -1,4 +1,5 @@
 using System.Text.Json;
+using KLoud.Core.Localization;
 
 namespace KLoud.Core.Config;
 
@@ -87,6 +88,9 @@ public sealed class AppConfig
 
     public bool StartMinimized { get; set; } = true;
 
+    /// <summary>Lingua dell'interfaccia; il default è l'inglese.</summary>
+    public AppLanguage Language { get; set; } = AppLanguage.English;
+
     public DeviceSettings Device { get; set; } = new();
 
     public List<ChannelConfig> Channels { get; set; } = CreateDefaultChannels();
@@ -124,6 +128,7 @@ public sealed class AppConfig
         Device.Contrast = Math.Clamp(Device.Contrast, 1, 255);
         if (string.IsNullOrWhiteSpace(PortName)) PortName = AutoPort;
         if (!Enum.IsDefined(Transport)) Transport = DeviceTransport.Serial;
+        if (!Enum.IsDefined(Language)) Language = AppLanguage.English;
     }
 
     public AppConfig Clone() =>

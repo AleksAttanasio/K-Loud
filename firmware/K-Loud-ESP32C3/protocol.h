@@ -1,5 +1,5 @@
 // K-Loud — protocollo a righe di testo su BLE (servizio Nordic UART).
-// Stessi messaggi della versione HC-05: vedi docs/tecnica/protocollo.md.
+// Stessi messaggi della versione HC-05: vedi docs/technical/protocol.it.md.
 #pragma once
 
 #include <Arduino.h>

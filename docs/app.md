@@ -1,174 +1,189 @@
-# Manuale dell'applicazione
+# App manual
 
-L'app **K-Loud** per Windows (Windows 10 versione 2004 o successiva, Windows 11)
-e per macOS (14.2 Sonoma o successivo, Intel e Apple Silicon) gira in background
-con un'icona nell'area di notifica o nella barra dei menu, riceve gli eventi del
-dispositivo via Bluetooth e regola i volumi delle applicazioni. Le due versioni
-hanno le stesse pagine e le stesse funzioni.
+The **K-Loud** app for Windows (Windows 10 version 2004 or later, Windows 11)
+and macOS (14.2 Sonoma or later, Intel and Apple Silicon) runs in the
+background with an icon in the notification area or in the menu bar, receives
+the device events over Bluetooth and adjusts the volume of the applications.
+Both versions have the same pages and the same features.
 
-Supporta tutte le varianti del dispositivo, scegliendo il trasporto nelle
-Impostazioni:
+It supports every variant of the device; you choose the transport in Settings:
 
-| Variante | Trasporto | Collegamento |
+| Variant | Transport | Connection |
 |---|---|---|
-| Arduino Nano + HC-05 (cablato o PCB) | **Seriale / porta COM** (Bluetooth classico SPP), default | Associazione in Windows, poi porta COM |
-| ESP32-C3 SuperMini | **Bluetooth LE** (servizio Nordic UART) | Nessuna associazione e nessuna porta COM |
+| Arduino Nano + HC-05 (hand-wired or PCB) | **Serial / COM port** (classic Bluetooth SPP), default | Pair in Windows, then COM port |
+| ESP32-C3 SuperMini | **Bluetooth LE** (Nordic UART service) | No pairing and no COM port |
 
-## Installazione
+## Installation
 
-L'app è un unico eseguibile per Windows 10 2004 o successivo, che non richiede
-installazione né il runtime .NET. Scaricalo dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
-(`K-Loud-X.Y.Z-win-x64.exe`) e rinominalo pure in `K-Loud.exe`.
+The app is a single executable for Windows 10 2004 or later; it needs no
+installation and no .NET runtime. Download it from the [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+(`K-Loud-X.Y.Z-win-x64.exe`) and feel free to rename it to `K-Loud.exe`.
 
-Solo l'ultima release contiene l'eseguibile: le versioni precedenti si
-ottengono compilando l'archivio sorgente allegato alla loro release (vedi
-[compilazione](tecnica/app.md#compilazione)).
+Only the latest release contains the executable: older versions can be built
+from the source archive attached to their release (see
+[build](technical/app.md#build)).
 
-1. Copia `K-Loud.exe` in una cartella stabile, ad esempio `%LOCALAPPDATA%\K-Loud`.
-2. Avvialo con un doppio click: si apre la finestra principale. Chiudendola
-   l'app resta attiva nell'area di notifica.
-3. Se vuoi che parta con Windows attiva **Avvio automatico** nella pagina
-   *Impostazioni* e premi **Salva**. Con *Avvio silenzioso* (default) all'avvio
-   di Windows compare solo l'icona nella tray.
+1. Copy `K-Loud.exe` to a permanent folder, for example `%LOCALAPPDATA%\K-Loud`.
+2. Double-click it: the main window opens. When you close it the app keeps
+   running in the notification area.
+3. If you want it to start with Windows, turn on **Automatic startup** on the
+   *Settings* page and press **Save**. With *Silent startup* (default) only the
+   tray icon appears when Windows starts.
 
 !!! warning
-    Sposta l'eseguibile nella cartella definitiva **prima** di attivare l'avvio
-    automatico: il registro di Windows punta al percorso del file.
+    Move the executable to its final folder **before** turning on automatic
+    startup: the Windows registry points to the file path.
 
-Per disinstallare: disattiva l'avvio automatico, chiudi l'app da *Esci* nel menu
-della tray e cancella l'eseguibile e la cartella `%APPDATA%\K-Loud`.
+To uninstall: turn off automatic startup, close the app with *Quit* in the tray
+menu and delete the executable and the `%APPDATA%\K-Loud` folder.
 
 ### macOS
 
-Dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
-scarica il `.dmg` adatto al tuo Mac (menu  → *Informazioni su questo Mac*):
+From the [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+download the `.dmg` that fits your Mac ( menu → *About This Mac*):
 
 | Mac | File |
 |---|---|
 | Apple Silicon (M1, M2, M3, M4…) | `K-Loud-X.Y.Z-osx-arm64.dmg` |
 | Intel | `K-Loud-X.Y.Z-osx-x64.dmg` |
 
-1. Apri il `.dmg` e trascina **K-Loud** in **Applicazioni**.
-2. L'app è firmata ad-hoc ma non notarizzata da Apple, quindi al primo avvio
-   macOS la blocca. Apri *Impostazioni di Sistema → Privacy e sicurezza* e
-   premi **Apri comunque** accanto al messaggio su K-Loud (oppure, da Terminale,
+1. Open the `.dmg` and drag **K-Loud** to **Applications**.
+2. The app is ad-hoc signed but not notarized by Apple, so macOS blocks it the
+   first time. Open *System Settings → Privacy & Security* and press
+   **Open Anyway** next to the message about K-Loud (or, from Terminal,
    `xattr -dr com.apple.quarantine /Applications/K-Loud.app`).
-3. Concedi i permessi che macOS chiede:
-    - **Bluetooth**: per la variante ESP32-C3 (Bluetooth LE);
-    - **Registrazione audio di sistema**: per regolare il volume delle singole
-      app (senza questo permesso funzionano solo Master, Microfono e Suoni di sistema);
-    - **Accessibilità** (*Privacy e sicurezza → Accessibilità*): per Play/Pausa e
-      brano successivo/precedente con la pressione lunga.
-4. Chiudendo la finestra l'app resta nella barra dei menu e sparisce dal Dock.
-   **Avvio automatico** nella pagina *Impostazioni* crea un LaunchAgent
+3. Grant the permissions macOS asks for:
+    - **Bluetooth**: for the ESP32-C3 variant (Bluetooth LE);
+    - **System audio recording**: to adjust the volume of individual apps
+      (without it only Master, Microphone and System sounds work);
+    - **Accessibility** (*Privacy & Security → Accessibility*): for Play/Pause
+      and next/previous track with a long press.
+4. When you close the window the app stays in the menu bar and leaves the Dock.
+   **Automatic startup** on the *Settings* page creates a LaunchAgent
    (`~/Library/LaunchAgents/com.kloud.app.plist`).
 
-Il volume per-app usa i *process tap* di Core Audio: finché un'app è al 100% e
-non è muta il suo audio non passa da K-Loud.
+Per-app volume uses Core Audio *process taps*: as long as an app is at 100% and
+not muted, its audio doesn't go through K-Loud.
 
-Per disinstallare: disattiva l'avvio automatico, chiudi l'app da *Esci* nel menu
-della barra dei menu, sposta K-Loud nel Cestino e cancella
+To uninstall: turn off automatic startup, close the app with *Quit* in the menu
+bar menu, move K-Loud to the Trash and delete
 `~/Library/Application Support/K-Loud`.
 
-## Primo collegamento
+## Language
 
-### Variante Nano (porta COM)
+The app is in **English** by default. To switch to Italian open **Settings →
+Language** and pick **Italiano**: the whole interface, the tray / menu bar menu
+and the tooltips change immediately. Press **Save** to keep the choice
+(*Revert changes* goes back to the previous language).
 
-1. Accendi il device. In Windows: **Impostazioni → Bluetooth e dispositivi → Aggiungi dispositivo → Bluetooth**, scegli **K-Loud** (PIN impostato sull'HC-05, default `1234`).
-2. Windows crea due porte COM. Quella giusta è la porta **in uscita**: *Altre impostazioni Bluetooth → Porte COM*, riga "Uscita" con nome K-Loud.
+The generic names the app sends to the displays (*Microphone*, *System*,
+*Active app*) follow the saved language too. The firmware's own messages
+(*Waiting for BT*, *inactive*, *Low battery*…) are chosen when you install the
+firmware: see [display language](technical/firmware.md#display-language).
 
-Su macOS associa **K-Loud** da *Impostazioni di Sistema → Bluetooth*: compare la
-porta `/dev/cu.K-Loud` (o col nome del modulo, es. `/dev/cu.HC-05`), che con
-`auto` viene provata per prima.
-3. Avvia `K-Loud.exe`. Con la porta su `auto` l'app prova prima l'ultima porta funzionante, poi tutte le altre (invia `PING`, attende `PONG`). Per un collegamento più rapido imposta la porta esatta nel pannello **Impostazioni**.
+## First connection
 
-### Variante ESP32-C3 (Bluetooth LE)
+### Nano variant (COM port)
 
-Il BLE non crea porte COM e il device non va aggiunto da *Bluetooth e
-dispositivi*: l'app lo trova e si collega da sola.
+1. Turn the device on. In Windows: **Settings → Bluetooth & devices → Add device → Bluetooth**, choose **K-Loud** (PIN set on the HC-05, default `1234`).
+2. Windows creates two COM ports. The right one is the **outgoing** port: *More Bluetooth settings → COM Ports*, the "Outgoing" row named K-Loud.
+3. Start `K-Loud.exe`. With the port set to `auto` the app tries the last working port first, then all the others (it sends `PING` and waits for `PONG`). For a faster connection set the exact port on the **Settings** page.
 
-1. Verifica che il Bluetooth del PC sia acceso e accendi il device: i display
-   mostrano `Attesa BT...`.
-2. Avvia `K-Loud.exe`, apri **Impostazioni → Connessione Bluetooth** e scegli
-   il trasporto **Bluetooth LE (ESP32-C3)**, poi **Salva**.
-3. L'app cerca l'advertising del device (servizio Nordic UART o nome `K-Loud`),
-   si collega, abilita le notifiche e invia `PING`; alla risposta il device manda
-   `HELLO` e l'app gli rinvia nomi, volumi e configurazione. La barra di stato
-   mostra *Connesso (BLE)*.
-4. L'indirizzo del device viene salvato (`LastBleAddress` in `config.json`) e
-   provato per primo ai collegamenti successivi; se non risponde l'app torna a
-   cercare con una scansione. Con più K-Loud accesi l'app si collega al primo
-   trovato: cancella `LastBleAddress` per cambiarlo.
+On macOS pair **K-Loud** in *System Settings → Bluetooth*: the
+`/dev/cu.K-Loud` port appears (or one named after the module, e.g.
+`/dev/cu.HC-05`), and `auto` tries it first.
 
-Se il device va in deep sleep non è più visibile: l'app continua a cercarlo con
-backoff (fino a 30 s fra un tentativo e l'altro) e si ricollega da sola quando
-lo risvegli ruotando un encoder. *Riconnetti* forza subito una nuova ricerca.
+### ESP32-C3 variant (Bluetooth LE)
 
-## Uso
+BLE creates no COM ports and the device must not be added from *Bluetooth &
+devices*: the app finds it and connects by itself.
 
-La finestra ha una barra laterale (comprimibile con «) con le pagine **Encoder**
-e **Impostazioni** e, in basso, il pulsante **Salva**.
+1. Make sure the computer's Bluetooth is on and turn the device on: the
+   displays show `Waiting for BT`.
+2. Start the app, open **Settings → Bluetooth connection** and choose the
+   **Bluetooth LE (ESP32-C3)** transport, then **Save**.
+3. The app looks for the device's advertising (Nordic UART service or the name
+   `K-Loud`), connects, enables notifications and sends `PING`; on the reply the
+   device sends `HELLO` and the app sends back names, volumes and configuration.
+   The status bar shows *Connected (BLE)*.
+4. The device address is saved (`LastBleAddress` in `config.json`) and tried
+   first on the next connections; if it doesn't answer the app goes back to
+   scanning. With more than one K-Loud turned on the app connects to the first
+   one it finds: delete `LastBleAddress` to change it.
 
-### Pagina Encoder
+When the device goes into deep sleep it is no longer visible: the app keeps
+looking for it with a backoff (up to 30 s between attempts) and reconnects by
+itself when you wake it up by turning an encoder. *Reconnect* starts a new
+search right away.
 
-![Pagina Encoder: quattro card, una per manopola, e in basso il pool delle app con audio](images/app/encoder.png){ data-gallery="app" }
+## Usage
 
-In alto ci sono le quattro card degli encoder, ognuna con l'anteprima del display.
-In basso c'è il **pool delle app con audio**: le applicazioni che hanno una
-sessione audio attiva, con icona e nome, aggiornato ogni 2 secondi.
+The window has a sidebar (collapsible with «) with the **Encoders** and
+**Settings** pages and, at the bottom, the **Save** button.
 
-- **Trascina** un'icona dal pool su un encoder per assegnargli l'app. Se l'encoder
-  controllava altro passa ad *App specifiche*. La stessa app può essere assegnata
-  a più encoder.
-- Trascina un'app da un encoder a un altro per spostarla, oppure sul pool (o usa ✕)
-  per toglierla.
-- Le app assegnate ma non in esecuzione appaiono semitrasparenti.
+### Encoders page
 
-Per ciascuno dei 4 encoder:
+![Encoders page: four cards, one per knob, and the pool of apps playing audio at the bottom](images/app/en/encoders.png){ data-gallery="app" }
 
-| Opzione | Descrizione |
+At the top are the four encoder cards, each with a preview of its display. At
+the bottom is the **pool of apps with audio**: the applications that have an
+active audio session, with icon and name, refreshed every 2 seconds.
+
+- **Drag** an icon from the pool onto an encoder to assign the app to it. If
+  the encoder was controlling something else it switches to *Specific apps*.
+  The same app can be assigned to more than one encoder.
+- Drag an app from one encoder to another to move it, or onto the pool (or use
+  ✕) to remove it.
+- Apps that are assigned but not running are shown semi-transparent.
+
+For each of the 4 encoders:
+
+| Option | Description |
 |---|---|
-| **Controlla** | *Volume generale*, *Applicazione attiva*, *App specifiche*, *Microfono*, *Suoni di sistema* |
-| **Applicazioni** | Solo per *App specifiche*: una o più app trascinate dal pool; con più app il volume viene applicato a tutte |
-| **Opzioni** ▾ | Le voci seguenti sono nel pannello comprimibile della card |
-| **Nome sul display** | Testo alternativo (max 16 caratteri) |
-| **Sensibilità** | Punti percentuali per scatto (0,5 – 10%) |
-| **Accelerazione** | Ruotando velocemente il passo aumenta fino a ×4 |
-| **Inverti direzione** | Per encoder montati al contrario |
-| **Pressione lunga** | Nessuna, Play/Pausa, Traccia successiva/precedente. La pressione breve fa sempre mute/unmute |
+| **Controls** | *Master volume*, *Active application*, *Specific apps*, *Microphone*, *System sounds* |
+| **Applications** | Only for *Specific apps*: one or more apps dragged from the pool; with several apps the volume is applied to all of them |
+| **Options** ▾ | The following items are in the card's collapsible panel |
+| **Name on the display** | Alternative text (max 16 characters) |
+| **Sensitivity** | Percentage points per step (0.5 – 10%) |
+| **Acceleration** | Turning fast increases the step up to ×4 |
+| **Invert direction** | For encoders mounted the other way round |
+| **Long press** | None, Play/Pause, Next/Previous track. A short press always toggles mute |
 
-L'anteprima nera mostra in tempo reale ciò che compare sull'OLED.
+The black preview shows in real time what appears on the OLED.
 
-**Applicazione attiva**: segue la finestra in primo piano, ma solo se quell'app ha
-una sessione audio. Passando a una finestra senza audio (es. Esplora risorse o la
-finestra di K-Loud stessa) l'encoder continua a controllare l'ultima app valida.
+**Active application**: follows the foreground window, but only if that app has
+an audio session. When you switch to a window without audio (e.g. File
+Explorer or the K-Loud window itself) the encoder keeps controlling the last
+valid app.
 
-### Pagina Impostazioni
+### Settings page
 
-![Pagina Impostazioni: connessione Bluetooth, avvio, display e risparmio energetico](images/app/impostazioni.png){ data-gallery="app" }
+![Settings page: language, Bluetooth connection, startup, displays and power saving](images/app/en/settings.png){ data-gallery="app" }
 
-- **Trasporto**: *Seriale / porta COM* (variante Nano, default) oppure *Bluetooth LE* (variante ESP32-C3). Cambiandolo e salvando, l'app chiude il collegamento corrente e cerca il device con il nuovo trasporto.
-- **Porta seriale** (solo trasporto seriale): `auto` o la porta COM dell'HC-05; *Riconnetti* forza una nuova ricerca.
-- **Avvio**: avvio automatico con Windows (chiave `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, nessun privilegio amministrativo) o con macOS (LaunchAgent) e avvio silenzioso nella tray / barra dei menu.
-- **Display e risparmio energetico**: tempi di attenuazione, spegnimento display e deep sleep, luminosità, risparmio anche con USB. Inviati al device e salvati nella sua EEPROM (Nano) o NVS (ESP32-C3).
+- **Language**: *English* (default) or *Italiano*, see [Language](#language).
+- **Transport**: *Serial / COM port* (Nano variant, default) or *Bluetooth LE* (ESP32-C3 variant). When you change it and save, the app closes the current connection and looks for the device with the new transport.
+- **Serial port** (serial transport only): `auto` or the HC-05's COM port; *Reconnect* starts a new search.
+- **Startup**: automatic startup with Windows (`HKCU\Software\Microsoft\Windows\CurrentVersion\Run` key, no administrator rights) or with macOS (LaunchAgent) and silent startup in the tray / menu bar.
+- **Displays and power saving**: dim, display-off and deep sleep timeouts, brightness, power saving with USB too. Sent to the device and stored in its EEPROM (Nano) or NVS (ESP32-C3).
 
-Le modifiche diventano effettive con **Salva**; *Annulla modifiche*
-torna all'ultima configurazione salvata.
+Changes take effect with **Save**; *Revert changes* goes back to the last saved
+configuration.
 
 ### Tray
-- Chiudere la finestra **non** termina l'app: resta nell'area di notifica.
-- Click sull'icona: apre la finestra. Tasto destro: *Apri*, *Riconnetti dispositivo*, *Esci*.
-- Il tooltip mostra stato della connessione e batteria.
-- Avviare `K-Loud.exe` una seconda volta riapre la finestra dell'istanza già attiva.
-- Su macOS l'icona è nella barra dei menu, con lo stesso menu; anche un click sull'icona nel Dock o una nuova apertura dell'app riaprono la finestra.
 
-## File
+- Closing the window does **not** quit the app: it stays in the notification area.
+- Click the icon: opens the window. Right-click: *Open K-Loud*, *Reconnect device*, *Quit*.
+- The tooltip shows the connection state and the battery.
+- Starting `K-Loud.exe` a second time reopens the window of the instance that is already running.
+- On macOS the icon is in the menu bar, with the same menu; clicking the Dock icon or opening the app again also reopens the window.
 
-| Percorso | Contenuto |
+## Files
+
+| Path | Contents |
 |---|---|
-| `%APPDATA%\K-Loud\config.json` | Configurazione (se corrotta viene salvata come `.bak` e si riparte dai default) |
-| `%APPDATA%\K-Loud\error.log` | Errori non gestiti |
+| `%APPDATA%\K-Loud\config.json` | Configuration (if corrupted it is saved as `.bak` and the app starts from the defaults) |
+| `%APPDATA%\K-Loud\error.log` | Unhandled errors |
 
-Su macOS gli stessi file sono in `~/Library/Application Support/K-Loud/`.
+On macOS the same files are in `~/Library/Application Support/K-Loud/`.
 
-Per la struttura interna dell'app vedi la [documentazione tecnica](tecnica/app.md).
+For the internal structure of the app see the [technical documentation](technical/app.md).

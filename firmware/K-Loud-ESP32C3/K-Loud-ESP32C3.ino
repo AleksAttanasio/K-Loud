@@ -3,13 +3,14 @@
 // Hardware: ESP32-C3 SuperMini, 4 encoder KY-040 (pulsanti su MCP23017),
 // 4 OLED SSD1306 128x32 dietro un TCA9548A, BLE integrato (servizio Nordic
 // UART), LiPo 1S + TP4056 + boost a 5 V.
-// Vedi docs/assemblaggio/esp32c3.md per il cablaggio e docs/tecnica/protocollo.md per il protocollo.
+// Vedi docs/assembly/esp32c3.it.md per il cablaggio e docs/technical/protocol.it.md per il protocollo.
 //
 // Core: esp32 by Espressif (3.x). Librerie richieste: U8g2.
 
 #include <esp_sleep.h>
 
 #include "config.h"
+#include "strings.h"
 #include "displays.h"
 #include "encoders.h"
 #include "expander.h"
@@ -63,7 +64,7 @@ void reportPower() {
 
 void handleCriticalBattery() {
   wake();
-  Displays::showMessage("Batteria scarica", "Collega l'USB");
+  Displays::showMessage(STR_LOW_BATTERY, STR_PLUG_USB);
   Displays::flush();
   delay(LOW_BATTERY_MSG_MS);
   Displays::clearMessage();

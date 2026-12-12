@@ -1,5 +1,5 @@
 /*
- * K-Loud: schemi interattivi della pagina "Come funziona il circuito".
+ * K-Loud: schemi interattivi della pagina "How it works" / "Come funziona il circuito".
  *
  * Nessun testo nel codice: etichette e stati stanno nella pagina, negli attributi
  * data-v-<stato> degli elementi data-out (es. data-v-on="conduce"), così si
@@ -8,7 +8,7 @@
 (() => {
   "use strict";
 
-  const lang = () => document.documentElement.lang || "it";
+  const lang = () => document.documentElement.lang || "en";
   const fmt = (v, digits = 2) =>
     new Intl.NumberFormat(lang(), { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(v);
 
