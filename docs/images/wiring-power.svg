@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="690" viewBox="0 0 1120 690">
-<title>Alimentazione: TP4056, load sharing, interruttore, MT3608</title>
-<rect x="0" y="0" width="1120" height="690" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="1119" height="689" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1f2328">Alimentazione: TP4056, load sharing, interruttore, MT3608</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="565" viewBox="74 89 1020 565">
+<rect x="74" y="89" width="1020" height="565" rx="12" fill="#ffffff"/>
+<rect x="74.5" y="89.5" width="1019" height="564" rx="12" fill="none" stroke="#d0d7de"/>
 <rect x="120" y="240" width="200" height="140" rx="6" fill="#1f5fae" stroke="#00000066" stroke-width="2"/>
 <circle cx="129" cy="249" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <circle cx="311" cy="249" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
@@ -27,7 +25,7 @@
 <rect x="108" y="440" width="200" height="74" rx="8" fill="#9fb4c8" stroke="#5f7486" stroke-width="2"/>
 <rect x="120" y="450" width="176" height="54" rx="4" fill="#2b3a4a"/>
 <text x="208.0" y="474" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">LiPo 1S 3,7 V</text>
-<text x="208.0" y="492" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#c9d1d9" text-anchor="middle" font-weight="normal">1500–2500 mAh, con protezione</text>
+<text x="208.0" y="492" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#c9d1d9" text-anchor="middle" font-weight="normal">1500–2500 mAh</text>
 <rect x="540" y="236" width="80" height="84" rx="6" fill="#2b7a3d" stroke="#00000066" stroke-width="2"/>
 <circle cx="549" cy="245" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <circle cx="611" cy="245" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
@@ -210,7 +208,7 @@
 <text x="424" y="164" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="bold">A</text>
 <text x="516" y="164" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="bold">K</text>
 <text x="580.0" y="338" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">AO3401</text>
-<text x="785.0" y="406" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Interruttore</text>
+<text x="785.0" y="406" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">SPDT</text>
 <text x="188" y="432" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#d62728" text-anchor="end" font-weight="bold">+</text>
 <text x="228" y="432" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222" text-anchor="start" font-weight="bold">−</text>
 <rect x="217.6" y="133" width="104.7" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#ff7f0e" stroke-width="1"/>
@@ -226,11 +224,5 @@
 <rect x="483.9" y="403" width="32.2" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#222222" stroke-width="1"/>
 <text x="500" y="416" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">GND</text>
 <rect x="791.4" y="443" width="177.3" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#d62728" stroke-width="1"/>
-<text x="880" y="456" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">5V → pin 5V (non VIN)</text>
-<text x="24" y="560" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Tara l'MT3608 a 5,0 V prima di collegare il Nano.</text>
-<text x="24" y="577" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Con USB: gate alto → MOSFET spento, SYS dall'USB</text>
-<text x="24" y="594" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">via Schottky; la batteria si carica.</text>
-<text x="24" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Senza USB: gate a GND (100 kΩ) → SYS dalla batteria.</text>
-<text x="24" y="628" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">IN+ va anche al partitore di A7, OUT+ a quello di A6.</text>
-<text x="24" y="645" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">220 µF: + al 5V, striscia (−) a GND; montalo vicino a HC-05 e OLED.</text>
+<text x="880" y="456" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">5V → 5V</text>
 </svg>

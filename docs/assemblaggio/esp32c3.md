@@ -1,14 +1,14 @@
-# Hardware e cablaggio: versione ESP32-C3
+# ESP32-C3 SuperMini (Bluetooth LE)
 
 Variante di K-Loud basata sulla scheda **ESP32-C3 SuperMini** (es. DUBEUYEW
 "ESP32-C3 Mini") con il **Bluetooth Low Energy integrato** al posto dell'HC-05.
-La versione con Arduino Nano resta documentata in [hardware.md](hardware.md).
+La versione con Arduino Nano resta documentata in [Arduino Nano + HC-05](nano.md).
 
 > **App desktop:** la C3 ha solo Bluetooth LE, senza il profilo seriale SPP, e
 > Windows non crea una porta COM. Nell'app scegli il trasporto **Bluetooth LE**
 > in *Impostazioni*: si collega da sola al servizio descritto in
-> [protocol.md](protocol.md#trasporto-ble-esp32-c3), senza associazione
-> (vedi [desktop.md](desktop.md#variante-esp32-c3-bluetooth-le)).
+> [protocollo](../tecnica/protocollo.md#trasporto-ble-esp32-c3), senza associazione
+> (vedi [manuale dell'applicazione](../app.md#variante-esp32-c3-bluetooth-le)).
 
 ## Panoramica
 
@@ -95,14 +95,22 @@ per nome.
 
 ## Tabella dei collegamenti
 
-Legenda comune: filo **rosso** = 5V, **magenta** = 3,3 V, **nero** = GND; un
-**pallino** indica un collegamento, un **ponticello** (archetto) due fili che si
-incrociano senza toccarsi. Le etichette evidenziate in giallo sono i pin usati
-nello schema.
+!!! info "Legenda degli schemi"
+    | Colore / simbolo | Significato |
+    |---|---|
+    | Filo **rosso** | 5V |
+    | Filo **magenta** | 3,3 V |
+    | Filo **nero** | GND |
+    | Filo **giallo** | CLK (A) degli encoder · SCL del bus I2C |
+    | Filo **blu** | DT (B) degli encoder · SDA del bus I2C |
+    | Filo **verde** | SW (pulsante) degli encoder |
+    | **Pallino** | Collegamento fra due fili |
+    | **Ponticello** (archetto) | Due fili che si incrociano senza toccarsi |
+    | Etichetta **gialla** su un pin | Pin usato nello schema |
 
 ### Encoder (KY-040) e pulsanti
 
-![Collegamento dei 4 encoder KY-040 alla C3 e al MCP23017](images/esp32c3/wiring-encoders.svg)
+![Collegamento dei 4 encoder KY-040 alla C3 e al MCP23017](../images/esp32c3/wiring-encoders.svg)
 
 | Encoder | CLK (A) | DT (B) | SW | + | GND |
 |---|---|---|---|---|---|
@@ -111,8 +119,13 @@ nello schema.
 | 3 | GPIO3 | GPIO10 | MCP23017 GPA2 | **3V3** | GND |
 | 4 | GPIO5 | GPIO20 | MCP23017 GPA3 | **3V3** | GND |
 
-Il "+" dei KY-040 va a **3,3 V**: i pull-up da 10 kΩ del modulo portano CLK e DT
-alla tensione di "+", e a 5 V danneggerebbero la C3.
+!!! danger "Encoder a 3,3 V: la C3 non tollera 5 V"
+    Il "+" dei KY-040 va a **3,3 V**: i pull-up da 10 kΩ del modulo portano CLK e
+    DT alla tensione di "+", e a 5 V danneggerebbero la C3.
+
+I pulsanti passano dal MCP23017 (GPA0–GPA3), sullo stesso bus I2C dei display
+(vedi [I2C](#i2c-tca9548a-mcp23017-e-oled)); GPA4 serve al rilevamento USB (vedi
+[Alimentazione](#alimentazione)).
 
 Il firmware attiva i pull-up interni, ma in deep sleep quelli della C3 non sono
 garantiti. Con encoder EC11 "nudi" aggiungi quindi un **10 kΩ fra ogni CLK e 3V3**,
@@ -122,7 +135,7 @@ contrario scambia CLK e DT, oppure usa *Inverti direzione* nell'app.
 
 ### I2C: TCA9548A, MCP23017 e OLED
 
-![Collegamento di TCA9548A, MCP23017 e dei 4 OLED](images/esp32c3/wiring-i2c.svg)
+![Collegamento di TCA9548A, MCP23017 e dei 4 OLED](../images/esp32c3/wiring-i2c.svg)
 
 | TCA9548A | Collegamento |
 |---|---|
@@ -151,11 +164,23 @@ sono sui moduli OLED.
 
 ### Alimentazione
 
-![Catena di alimentazione con secondo Schottky verso la C3](images/esp32c3/wiring-power.svg)
+![Catena di alimentazione con secondo Schottky verso la C3](../images/esp32c3/wiring-power.svg)
 
-![Partitori di misura su GPIO4 (batteria) e GPA4 (USB)](images/esp32c3/wiring-sense.svg)
+!!! danger "Tara l'MT3608 prima di collegare la C3"
+    Regola il boost a **5,0 V** con il multimetro prima di collegarlo. Il secondo
+    1N5817 (D2) è indispensabile: la SuperMini non ha un diodo fra USB-C e pin
+    5V, e senza D2 boost e porta USB del PC si alimenterebbero a vicenda.
+    L'elettrolitico da 220 µF va vicino alla C3, con la striscia (−) a GND.
 
-La parte fino al boost è identica alla versione Nano (vedi [hardware.md](hardware.md#alimentazione)
+![Partitori di misura su GPIO4 (batteria) e GPA4 (USB)](../images/esp32c3/wiring-sense.svg)
+
+!!! info "Valori attesi sui partitori"
+    - **GPIO4** ≈ metà della tensione di batteria (4,2 V → 2,1 V); il 100 nF
+      stabilizza la lettura dell'ADC.
+    - **GPA4** ≈ 3,0 V con USB collegato (livello alto), 0 V senza. Il firmware
+      disattiva il pull-up interno di GPA4.
+
+La parte fino al boost è identica alla versione Nano (vedi [Arduino Nano](nano.md#alimentazione)
 per il funzionamento del load sharing).
 
 | Da | A | Note |
@@ -186,7 +211,7 @@ all'indietro, e D2 impedisce che il boost alimenti la porta USB del PC.
 1. **Tara l'MT3608** prima di collegarlo: alimentalo dalla batteria (o 3,7 V da
    alimentatore), misura l'uscita col multimetro e gira il trimmer fino a **5,0 V**.
    Di fabbrica può uscire anche a 20 V e più.
-2. **Carica il firmware** sulla C3 via USB-C, prima di cablarla (vedi [firmware-esp32c3.md](firmware-esp32c3.md)).
+2. **Carica il firmware** sulla C3 via USB-C, prima di cablarla (vedi [firmware](../tecnica/firmware.md#esp32-c3)).
 3. Monta la sezione di alimentazione su millefori e verifica, senza la C3:
    - senza USB e interruttore ON: 5,0 V all'uscita del boost, ~4,7 V dopo D2;
    - con USB: stessi valori, LED di carica del TP4056 acceso;

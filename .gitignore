@@ -21,3 +21,10 @@ build/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# --- Documentazione (MkDocs) ---
+site/
+
+# --- FreeCAD ---
+*.FCBak
+*.FCStd1

@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="710" viewBox="0 0 1120 710">
-<title>Alimentazione (ESP32-C3): TP4056, load sharing, MT3608</title>
-<rect x="0" y="0" width="1120" height="710" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="1119" height="709" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" text-anchor="start" font-weight="bold">Alimentazione (ESP32-C3): TP4056, load sharing, MT3608</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1035" height="575" viewBox="74 89 1035 575">
+<rect x="74" y="89" width="1035" height="575" rx="12" fill="#ffffff"/>
+<rect x="74.5" y="89.5" width="1034" height="574" rx="12" fill="none" stroke="#d0d7de"/>
 <rect x="120" y="240" width="200" height="140" rx="6" fill="#1f5fae" stroke="#00000066" stroke-width="2"/>
 <circle cx="129" cy="249" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <circle cx="311" cy="249" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
@@ -27,7 +25,7 @@
 <rect x="108" y="440" width="200" height="74" rx="8" fill="#9fb4c8" stroke="#5f7486" stroke-width="2"/>
 <rect x="120" y="450" width="176" height="54" rx="4" fill="#2b3a4a"/>
 <text x="208.0" y="474" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">LiPo 1S 3,7 V</text>
-<text x="208.0" y="492" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#c9d1d9" text-anchor="middle" font-weight="normal">1500–2500 mAh, con protezione</text>
+<text x="208.0" y="492" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#c9d1d9" text-anchor="middle" font-weight="normal">1500–2500 mAh</text>
 <rect x="540" y="236" width="80" height="84" rx="6" fill="#2b7a3d" stroke="#00000066" stroke-width="2"/>
 <circle cx="549" cy="245" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <circle cx="611" cy="245" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
@@ -127,7 +125,7 @@
 <text x="424" y="164" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="bold">A</text>
 <text x="516" y="164" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="bold">K</text>
 <text x="580.0" y="338" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">AO3401</text>
-<text x="785.0" y="406" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">Interruttore</text>
+<text x="785.0" y="406" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328" text-anchor="middle" font-weight="bold">SPDT</text>
 <text x="188" y="432" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#d62728" text-anchor="end" font-weight="bold">+</text>
 <text x="228" y="432" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#222" text-anchor="start" font-weight="bold">−</text>
 <rect x="217.6" y="133" width="104.7" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#ff7f0e" stroke-width="1"/>
@@ -142,12 +140,6 @@
 <text x="761.0" y="324" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#57606a" text-anchor="middle" font-weight="normal">n.c.</text>
 <rect x="483.9" y="403" width="32.2" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#222222" stroke-width="1"/>
 <text x="500" y="416" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">GND</text>
-<text x="24" y="560" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Tara l'MT3608 a 5,0 V prima di collegare la C3.</text>
-<text x="24" y="577" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Con USB: gate alto → MOSFET spento, SYS dall'USB</text>
-<text x="24" y="594" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">via Schottky; la batteria si carica.</text>
-<text x="24" y="611" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">Senza USB: gate a GND (100 kΩ) → SYS dalla batteria.</text>
-<text x="24" y="628" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">IN+ va anche al partitore USB (GPA4), OUT+ a quello di GPIO4.</text>
-<text x="24" y="645" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">220 µF: + al 5V, striscia (−) a GND, vicino alla C3.</text>
 <rect x="858" y="530" width="44" height="50" rx="10" fill="#c9ccd1" stroke="#7d8288" stroke-width="2"/>
 <rect x="640" y="470" width="240" height="170" rx="8" fill="#1e3a5f" stroke="#0f2440" stroke-width="2"/>
 <rect x="654" y="522" width="12" height="66" rx="2" fill="#d4af37"/>
@@ -208,8 +200,6 @@
 <circle cx="828" cy="484" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="828" cy="410" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="828" cy="410" r="6" fill="#222222" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
-<text x="24" y="662" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">2° 1N5817: la C3 non ha diodo fra USB-C e pin 5V; senza,</text>
-<text x="24" y="679" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a" text-anchor="start" font-weight="normal">boost e porta USB del PC si alimenterebbero a vicenda.</text>
 <text x="1000.0" y="434" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="middle" font-weight="bold">1N5817</text>
 <text x="1030.0" y="474" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="bold">A</text>
 <text x="970.0" y="474" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="bold">K</text>
@@ -217,5 +207,5 @@
 <text x="887" y="434.0" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2328" text-anchor="end" font-weight="bold">220 µF</text>
 <text x="887" y="446.0" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#57606a" text-anchor="end" font-weight="normal">10 V</text>
 <rect x="915.5" y="493" width="169.0" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#d62728" stroke-width="1"/>
-<text x="1000" y="506" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">5V → pin 5V della C3</text>
+<text x="1000" y="506" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">5V → 5V</text>
 </svg>

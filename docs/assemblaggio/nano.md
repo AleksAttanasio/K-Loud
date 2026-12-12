@@ -1,7 +1,8 @@
-# Hardware e cablaggio
+# Arduino Nano + HC-05 (cablato)
 
-Questa guida descrive la variante con **Arduino Nano + HC-05**. Per la variante
-con **ESP32-C3 SuperMini** e Bluetooth LE integrato vedi [hardware-esp32c3.md](hardware-esp32c3.md).
+Questa guida descrive la variante con **Arduino Nano + HC-05** montata su breadboard
+o millefori. Per la stessa variante su circuito stampato vedi [PCB](pcb.md); per la variante
+con **ESP32-C3 SuperMini** e Bluetooth LE integrato vedi [ESP32-C3](esp32c3.md).
 
 ## Panoramica
 
@@ -60,14 +61,23 @@ flowchart LR
 
 ## Tabella dei collegamenti
 
-Gli schemi seguenti mostrano i collegamenti modulo per modulo. Legenda comune:
-filo **rosso** = 5V, **nero** = GND; un **pallino** indica un collegamento, un
-**ponticello** (archetto) due fili che si incrociano senza toccarsi. Le etichette
-sui pin del Nano evidenziate in giallo sono quelle usate nello schema.
+Gli schemi seguenti mostrano i collegamenti modulo per modulo.
+
+!!! info "Legenda degli schemi"
+    | Colore / simbolo | Significato |
+    |---|---|
+    | Filo **rosso** | 5V |
+    | Filo **nero** | GND |
+    | Filo **giallo** | CLK (A) degli encoder · SCL del bus I2C |
+    | Filo **blu** | DT (B) degli encoder · SDA del bus I2C |
+    | Filo **verde** | SW (pulsante) degli encoder |
+    | **Pallino** | Collegamento fra due fili |
+    | **Ponticello** (archetto) | Due fili che si incrociano senza toccarsi |
+    | Etichetta **gialla** su un pin | Pin usato nello schema |
 
 ### Encoder (KY-040)
 
-![Collegamento dei 4 encoder KY-040 al Nano](images/wiring-encoders.svg)
+![Collegamento dei 4 encoder KY-040 al Nano](../images/wiring-encoders.svg)
 
 | Encoder | CLK (A) | DT (B) | SW | + | GND |
 |---|---|---|---|---|---|
@@ -82,7 +92,7 @@ contrario scambia CLK e DT, oppure usa *Inverti direzione* nell'app.
 
 ### I2C: TCA9548A e OLED
 
-![Collegamento del TCA9548A e dei 4 OLED](images/wiring-i2c.svg)
+![Collegamento del TCA9548A e dei 4 OLED](../images/wiring-i2c.svg)
 
 | TCA9548A | Collegamento |
 |---|---|
@@ -96,13 +106,14 @@ contrario scambia CLK e DT, oppure usa *Inverti direzione* nell'app.
 | SD1 / SC1 | OLED 2: SDA / SCL |
 | SD2 / SC2 | OLED 3: SDA / SCL |
 | SD3 / SC3 | OLED 4: SDA / SCL |
+| SD4 / SC4 … SD7 / SC7 | Liberi |
 
 Ogni OLED: VCC → 5V, GND → GND. I pull-up dei canali secondari sono quelli già
 presenti sui moduli OLED.
 
 ### Bluetooth HC-05
 
-![Collegamento dell'HC-05 con partitore su RXD e interruttore D13](images/wiring-hc05.svg)
+![Collegamento dell'HC-05 con partitore su RXD e interruttore D13](../images/wiring-hc05.svg)
 
 | HC-05 | Collegamento |
 |---|---|
@@ -127,7 +138,14 @@ presenti sui moduli OLED.
                          E ── GND
 ```
 
-D13 HIGH → NPN in conduzione → gate a GND → HC-05 acceso.
+!!! info "Come funziona l'interruttore"
+    - **D13 HIGH** → l'NPN conduce → gate a GND → HC-05 **acceso**.
+    - **D13 LOW** → il pull-up da 10 kΩ porta il gate a 5 V → HC-05 **spento** (deep sleep).
+
+!!! warning "Piedinatura del transistor"
+    BC547 con il lato piatto verso di te: **C – B – E**. Se usi un 2N2222/PN2222 in
+    TO-92 l'ordine è invertito: **E – B – C**.
+
 Se preferisci saltare questo stadio collega VCC dell'HC-05 direttamente al 5 V:
 il firmware funziona uguale, ma in deep sleep l'HC-05 resta acceso (consumo maggiore).
 
@@ -141,7 +159,7 @@ il boost non riesce a seguirli e il 5 V cala per un istante: il Nano si riavvia
 e i display si spengono e riaccendono, tipicamente mentre giri le manopole
 (ogni scatto viene trasmesso al PC). Con l'USB collegato il problema non si presenta.
 
-![HC-05 con i condensatori di disaccoppiamento evidenziati](images/wiring-hc05-decoupling.svg)
+![HC-05 con i condensatori di disaccoppiamento evidenziati](../images/wiring-hc05-decoupling.svg)
 
 | # | Componente | Dove |
 |---|---|---|
@@ -154,9 +172,18 @@ del condensatore fa calare il rail e resetta il Nano.
 
 ### Alimentazione
 
-![Catena di alimentazione: TP4056, load sharing, interruttore, MT3608](images/wiring-power.svg)
+![Catena di alimentazione: TP4056, load sharing, interruttore, MT3608](../images/wiring-power.svg)
 
-![Partitori di misura su A6 (batteria) e A7 (USB)](images/wiring-sense.svg)
+!!! danger "Tara l'MT3608 prima di collegare il Nano"
+    Regola il boost a **5,0 V** con il multimetro prima di collegarlo al resto del
+    circuito. Il 5 V va al **pin 5V** del Nano, non a VIN.
+
+![Partitori di misura su A6 (batteria) e A7 (USB)](../images/wiring-sense.svg)
+
+!!! info "Valori attesi sui partitori"
+    - **A6** ≈ metà della tensione di batteria (4,2 V → 2,1 V).
+    - **A7** ≈ 2,5 V con USB collegato, 0 V senza.
+    - I condensatori da 100 nF stabilizzano la lettura dell'ADC.
 
 | Da | A | Note |
 |---|---|---|
@@ -188,7 +215,7 @@ L'interruttore spegne il dispositivo ma la batteria continua a caricarsi se l'US
    alimentatore), misura l'uscita col multimetro e gira il trimmer fino a **5,0 V**.
    Gira in senso antiorario per abbassare: di fabbrica può uscire anche a 20 V+.
 2. **Configura l'HC-05** (vedi sotto).
-3. **Carica il firmware** sul Nano via USB (vedi [firmware.md](firmware.md)).
+3. **Carica il firmware** sul Nano via USB (vedi [firmware](../tecnica/firmware.md#arduino-nano)).
 4. Monta la sezione di alimentazione su millefori e verifica, senza il Nano:
    - senza USB e interruttore ON: 5,0 V in uscita dal boost;
    - con USB: 5,0 V in uscita, LED di carica del TP4056 acceso;
@@ -196,7 +223,7 @@ L'interruttore spegne il dispositivo ma la batteria continua a caricarsi se l'US
 5. Collega TCA9548A e un OLED alla volta: all'accensione ogni display mostra
    `K-Loud CHn / Attesa BT...` con l'icona della batteria.
 6. Collega gli encoder e l'HC-05.
-7. Associa il dispositivo al PC e avvia l'app (vedi [desktop.md](desktop.md)).
+7. Associa il dispositivo al PC e avvia l'app (vedi [manuale dell'applicazione](../app.md)).
 
 Durante l'upload via USB con la batteria montata, porta l'interruttore su OFF:
 così il 5 V arriva solo dall'USB del Nano.
@@ -211,14 +238,16 @@ automatico contro lo schema elettrico (40 reti). Righe a–j e colonne
 
 ### Prototipo su breadboard
 
-![Disposizione su breadboard da 830 fori](images/layout-breadboard.svg)
+![Disposizione su breadboard da 830 fori](../images/layout-breadboard.svg)
 
-Monta tutto ma **collega la LiPo per ultima**. Prima prova con batteria
-scollegata e interruttore su OFF: il circuito è alimentato dall'USB del Nano e
-puoi controllare display, encoder e Bluetooth senza rischi. Poi tara l'MT3608 a
-5,0 V da solo, collegalo, e solo alla fine collega la batteria. I contatti di una
-breadboard non sono affidabili: con la LiPo collegata non lasciare il prototipo
-in carica incustodito.
+Sui binari della breadboard il **+** è segnato in rosso e il **−** in blu.
+
+!!! warning "Collega la LiPo per ultima"
+    Prima prova con batteria scollegata e interruttore su OFF: il circuito è
+    alimentato dall'USB del Nano e puoi controllare display, encoder e Bluetooth
+    senza rischi. Poi tara l'MT3608 a 5,0 V da solo, collegalo, e solo alla fine
+    collega la batteria. I contatti di una breadboard non sono affidabili: con la
+    LiPo collegata **non lasciare il prototipo in carica incustodito**.
 
 | Componente | Posizione |
 |---|---|
@@ -299,7 +328,7 @@ trasmesso al PC. La correzione è una riserva più grande sul rail 5 V (un solo
 elettrolitico da 1000 µF al posto del 220 µF) e un disaccoppiamento locale sul
 primo display.
 
-![Breadboard con i condensatori di disaccoppiamento evidenziati](images/layout-breadboard-decoupling.svg)
+![Breadboard con i condensatori di disaccoppiamento evidenziati](../images/layout-breadboard-decoupling.svg)
 
 | Componente | Posizione |
 |---|---|
@@ -317,7 +346,7 @@ carica del condensatore fa calare il rail e resetta il Nano.
 
 ### Versione definitiva su millefori
 
-![Disposizione su millefori a piste tipo breadboard, con batteria](images/layout-millefori.svg)
+![Disposizione su millefori a piste tipo breadboard, con batteria](../images/layout-millefori.svg)
 
 Consiglio una **millefori a piste tipo breadboard** da 830 fori (es. ElectroCookie,
 Adafruit Perma-Proto): ha le stesse strisce da 5 fori e gli stessi binari, quindi
@@ -349,12 +378,14 @@ TP4056, MT3608 e i condensatori di disaccoppiamento. Encoder, OLED,
 interruttore e batteria si collegano con connettori. Righe A–V dall'alto,
 colonne 1–28 da sinistra, viste dal lato componenti.
 
-![Millefori 28×22: lato componenti e lato saldature](images/layout-millefori-28x22.svg)
+![Millefori 28×22: lato componenti e lato saldature](../images/layout-millefori-28x22.svg)
 
 Il disegno ha due viste:
-- **lato componenti**: posizione dei componenti e dei 29 fili isolati W1–W29;
-- **lato saldature (specchiato)**: le piste di filo stagnato da stendere fra le
-  piazzole. I cerchi colorati sono gli estremi dei fili W.
+- **TOP**, lato componenti: posizione dei componenti e dei 29 fili isolati
+  W1–W29 (rosso 5V, nero GND, gli altri colori come negli altri schemi); le
+  piste di stagno non sono mostrate;
+- **BOTTOM ↔**, lato saldature visto specchiato: le piste di filo stagnato da
+  stendere fra le piazzole. I cerchi colorati sono gli estremi dei fili W.
 
 I collegamenti sono stati verificati in automatico contro lo schema elettrico
 (40 reti, nessun corto e nessun collegamento mancante).

@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1500" viewBox="0 0 1400 1500">
-<title>Millefori 28x22 a fori singoli</title>
-<rect x="0" y="0" width="1400" height="1500" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="1399" height="1499" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#1f2328" font-weight="bold">Millefori 28×22 a fori singoli (versione Nano, con batteria)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="596" viewBox="2 30 1400 596">
+<rect x="2" y="30" width="1400" height="596" rx="12" fill="#ffffff"/>
+<rect x="2.5" y="30.5" width="1399" height="595" rx="12" fill="none" stroke="#d0d7de"/>
 <rect x="45.5" y="95.5" width="627.0" height="495.0" rx="6" fill="#d9c79a" stroke="#a8925c" stroke-width="2"/>
-<text x="359.0" y="68" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">Lato componenti</text>
+<text x="359.0" y="68" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">TOP</text>
 <text x="62" y="92.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8a7a50" text-anchor="middle">1</text>
 <text x="62" y="599.3" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8a7a50" text-anchor="middle">1</text>
 <text x="84" y="92.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8a7a50" text-anchor="middle">2</text>
@@ -1173,7 +1171,7 @@
 <text x="638.0" y="398" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">OLED 4</text>
 <text x="316" y="445" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" fill="#1f2328" text-anchor="end" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">C</text>
 <text x="316" y="467" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" fill="#1f2328" text-anchor="end" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">ON</text>
-<text x="326.0" y="420" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">INTERR.</text>
+<text x="326.0" y="420" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">SPDT</text>
 <text x="294" y="489" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" fill="#1f2328" text-anchor="end" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">+</text>
 <text x="294" y="511" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="7.5" fill="#1f2328" text-anchor="end" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">-</text>
 <text x="304.0" y="464" font-family="Helvetica, Arial, sans-serif" font-size="9.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="3" stroke-linejoin="round" paint-order="stroke">BATT</text>
@@ -1226,7 +1224,7 @@
 <text x="566.5" y="381.1" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">W28</text>
 <text x="372.7" y="474.5" font-family="Helvetica, Arial, sans-serif" font-size="8.5" fill="#1f2328" text-anchor="middle" font-weight="bold" stroke="#ffffff" stroke-width="2.5" paint-order="stroke">W29</text>
 <rect x="745.5" y="95.5" width="627.0" height="495.0" rx="6" fill="#d9c79a" stroke="#a8925c" stroke-width="2"/>
-<text x="1059.0" y="68" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">Lato saldature (specchiato)</text>
+<text x="1059.0" y="68" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="bold">BOTTOM ↔</text>
 <text x="1356" y="92.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8a7a50" text-anchor="middle">1</text>
 <text x="1356" y="599.3" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8a7a50" text-anchor="middle">1</text>
 <text x="1334" y="92.2" font-family="Helvetica, Arial, sans-serif" font-size="9" fill="#8a7a50" text-anchor="middle">2</text>
@@ -2720,7 +2718,4 @@
 <circle cx="916" cy="398" r="6.6" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
 <circle cx="1004" cy="398" r="6.6" fill="none" stroke="#222222" stroke-width="2.5"/>
 <circle cx="1070" cy="552" r="6.6" fill="none" stroke="#222222" stroke-width="2.5"/>
-<text x="24" y="622" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Lato componenti: piste di stagno non mostrate; fili W1–W29 = filo isolato (rosso 5V, nero GND, colori come negli altri schemi). Lato saldature: piste di filo stagnato, cerchi colorati = estremi dei fili W.</text>
-<text x="24" y="639" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">Nano e TCA9548A su pettini femmina (rialzati ~8,5 mm): resistenze, condensatori e fili sotto di loro vanno montati coricati. HC-05 in verticale con il lato componenti verso il Nano.</text>
-<text x="24" y="656" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#57606a">TP4056 e MT3608: piazzole non a passo 2,54 mm, si saldano con spezzoni di reoforo nei fori indicati. TCA HW-617: file a 7 fori (17,8 mm), verifica sul tuo modulo.</text>
 </svg>

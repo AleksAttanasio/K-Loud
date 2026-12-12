@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {#- Etichette dei componenti interattivi, definite in mkdocs.yml (extra.i18n) -#}
+  <script id="kl-i18n" type="application/json">{{ config.extra.i18n | tojson }}</script>
+{% endblock %}

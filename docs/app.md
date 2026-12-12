@@ -1,36 +1,40 @@
-# App desktop (Windows)
+# Manuale dell'applicazione
 
-App WPF in `desktop/` (.NET 10, Windows 10 versione 2004 o successiva / Windows 11).
-Gira in background con un'icona nell'area di notifica, riceve gli eventi del
-device via Bluetooth e regola i volumi tramite le Core Audio API di Windows.
+L'app **K-Loud** per Windows (Windows 10 versione 2004 o successiva, Windows 11)
+gira in background con un'icona nell'area di notifica, riceve gli eventi del
+dispositivo via Bluetooth e regola i volumi delle applicazioni.
 
-Supporta entrambe le varianti del device, scegliendo il trasporto nelle
+Supporta tutte le varianti del dispositivo, scegliendo il trasporto nelle
 Impostazioni:
 
 | Variante | Trasporto | Collegamento |
 |---|---|---|
-| Arduino Nano + HC-05 | **Seriale / porta COM** (Bluetooth classico SPP), default | Associazione in Windows, poi porta COM |
+| Arduino Nano + HC-05 (cablato o PCB) | **Seriale / porta COM** (Bluetooth classico SPP), default | Associazione in Windows, poi porta COM |
 | ESP32-C3 SuperMini | **Bluetooth LE** (servizio Nordic UART) | Nessuna associazione e nessuna porta COM |
 
-## Compilazione
+## Installazione
 
-Requisito: [.NET SDK 10](https://dotnet.microsoft.com/download).
+L'app è un unico eseguibile per Windows 10 2004 o successivo, che non richiede
+installazione né il runtime .NET. Scaricalo dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+(`K-Loud-X.Y.Z-win-x64.exe`) e rinominalo pure in `K-Loud.exe`.
 
-```bash
-dotnet build desktop/KLoud.sln
-```
-```bash
-dotnet test desktop/KLoud.sln
-```
+Solo l'ultima release contiene l'eseguibile: le versioni precedenti si
+ottengono compilando l'archivio sorgente allegato alla loro release (vedi
+[compilazione](tecnica/app.md#compilazione)).
 
-Eseguibile singolo, senza bisogno di installare il runtime .NET:
+1. Copia `K-Loud.exe` in una cartella stabile, ad esempio `%LOCALAPPDATA%\K-Loud`.
+2. Avvialo con un doppio click: si apre la finestra principale. Chiudendola
+   l'app resta attiva nell'area di notifica.
+3. Se vuoi che parta con Windows attiva **Avvio automatico** nella pagina
+   *Impostazioni* e premi **Salva**. Con *Avvio silenzioso* (default) all'avvio
+   di Windows compare solo l'icona nella tray.
 
-```bash
-dotnet publish desktop/src/KLoud.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
-```
+!!! warning
+    Sposta l'eseguibile nella cartella definitiva **prima** di attivare l'avvio
+    automatico: il registro di Windows punta al percorso del file.
 
-Copia `publish/K-Loud.exe` in una cartella stabile (es. `%LOCALAPPDATA%\K-Loud`)
-**prima** di attivare l'avvio automatico: il registro punta al percorso dell'eseguibile.
+Per disinstallare: disattiva l'avvio automatico, chiudi l'app da *Esci* nel menu
+della tray e cancella l'eseguibile e la cartella `%APPDATA%\K-Loud`.
 
 ## Primo collegamento
 
@@ -68,6 +72,10 @@ La finestra ha una barra laterale (comprimibile con «) con le pagine **Encoder*
 e **Impostazioni** e, in basso, il pulsante **Salva**.
 
 ### Pagina Encoder
+
+![Pagina Encoder: quattro card, una per manopola, e in basso il pool delle app con audio](images/app/encoder.png){ data-gallery="app" }
+
+In alto ci sono le quattro card degli encoder, ognuna con l'anteprima del display.
 In basso c'è il **pool delle app con audio**: le applicazioni che hanno una
 sessione audio attiva, con icona e nome, aggiornato ogni 2 secondi.
 
@@ -98,6 +106,9 @@ una sessione audio. Passando a una finestra senza audio (es. Esplora risorse o l
 finestra di K-Loud stessa) l'encoder continua a controllare l'ultima app valida.
 
 ### Pagina Impostazioni
+
+![Pagina Impostazioni: connessione Bluetooth, avvio, display e risparmio energetico](images/app/impostazioni.png){ data-gallery="app" }
+
 - **Trasporto**: *Seriale / porta COM* (variante Nano, default) oppure *Bluetooth LE* (variante ESP32-C3). Cambiandolo e salvando, l'app chiude il collegamento corrente e cerca il device con il nuovo trasporto.
 - **Porta seriale** (solo trasporto seriale): `auto` o la porta COM dell'HC-05; *Riconnetti* forza una nuova ricerca.
 - **Avvio**: avvio automatico con Windows (chiave `HKCU\Software\Microsoft\Windows\CurrentVersion\Run`, nessun privilegio amministrativo) e avvio silenzioso nella tray.
@@ -119,17 +130,4 @@ torna all'ultima configurazione salvata.
 | `%APPDATA%\K-Loud\config.json` | Configurazione (se corrotta viene salvata come `.bak` e si riparte dai default) |
 | `%APPDATA%\K-Loud\error.log` | Errori non gestiti |
 
-## Architettura
-
-| Componente | Ruolo |
-|---|---|
-| `KLoud.Core/Protocol` | Parser e writer del [protocollo](protocol.md) |
-| `KLoud.Core/Device/IDeviceConnection` | Astrazione comune ai trasporti: eventi messaggi/stato, `Send`, `Reconnect`; l'app dipende solo da questa |
-| `KLoud.Core/Device/SwitchableDeviceConnection` | Usa il trasporto scelto in configurazione e lo sostituisce quando cambia, senza ricreare mixer e UI |
-| `KLoud.Core/Device/DeviceConnection` | Trasporto seriale: thread dedicato, rilevamento porta, heartbeat `PING` ogni 5 s, riconnessione con backoff |
-| `KLoud.Core/Device/BleDeviceConnection` | Trasporto BLE (API WinRT `Windows.Devices.Bluetooth`): scansione, GATT Nordic UART, stesso handshake, heartbeat e backoff |
-| `KLoud.Core/Device/NordicUart` | UUID del servizio, suddivisione delle scritture in blocchi da 20 byte, `LineAssembler` per ricomporre le righe dalle notifiche |
-| `KLoud.Core/Audio/CoreAudioBackend` | Volumi master/microfono e sessioni per applicazione (NAudio) |
-| `KLoud.Core/Mixing/Mixer` | Applica encoder e pulsanti, segue l'app attiva, invia al device solo i cambiamenti |
-| `KLoud.Core/Mixing/MixerHost` | Esegue il mixer su un thread MTA dedicato (oggetti COM sempre sullo stesso thread), tick ogni 250 ms |
-| `KLoud.App` | UI WPF (MVVM), tray icon, istanza singola, avvio automatico |
+Per la struttura interna dell'app vedi la [documentazione tecnica](tecnica/app.md).

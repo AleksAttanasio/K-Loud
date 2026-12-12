@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="800" viewBox="0 0 1100 800">
-<title>Display OLED via multiplexer I2C TCA9548A</title>
-<rect x="0" y="0" width="1100" height="800" rx="12" fill="#ffffff"/>
-<rect x="0.5" y="0.5" width="1099" height="799" rx="12" fill="none" stroke="#d0d7de"/>
-<text x="24" y="38" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="bold" fill="#1f2328">Display OLED via multiplexer I2C TCA9548A</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1101" height="721" viewBox="-11 56 1101 721">
+<rect x="-11" y="56" width="1101" height="721" rx="12" fill="#ffffff"/>
+<rect x="-10.5" y="56.5" width="1100" height="720" rx="12" fill="none" stroke="#d0d7de"/>
 <rect x="286" y="132" width="48" height="46" rx="4" fill="#c9ccd1" stroke="#7d8288" stroke-width="2"/>
 <rect x="320" y="80" width="460" height="150" rx="8" fill="#1d5fa8" stroke="#0f3d70" stroke-width="2"/>
 <rect x="544" y="129" width="52" height="52" fill="#202020" transform="rotate(45 570 155)"/>
@@ -76,7 +74,7 @@
 <circle cx="781" cy="439" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
 <rect x="710" y="368" width="40" height="40" fill="#111"/>
 <text x="585" y="386" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#ffffff" text-anchor="middle" font-weight="bold">TCA9548A</text>
-<text x="585" y="406" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9" text-anchor="middle" font-weight="normal">indirizzo 0x70</text>
+<text x="585" y="406" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#c9d1d9" text-anchor="middle" font-weight="normal">0x70</text>
 <rect x="494" y="334" width="12" height="12" fill="#1a1a1a"/><rect x="497.5" y="337.5" width="5" height="5" fill="#d4af37"/>
 <text x="500" y="360" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">VIN</text>
 <rect x="518" y="334" width="12" height="12" fill="#1a1a1a"/><rect x="521.5" y="337.5" width="5" height="5" fill="#d4af37"/>
@@ -308,10 +306,10 @@
 <circle cx="914.0" cy="640" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="914.0" cy="600" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
 <circle cx="914.0" cy="600" r="6" fill="#222222" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
-<text x="150" y="750" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 1 · canale 0</text>
-<text x="416" y="750" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 2 · canale 1</text>
-<text x="690" y="750" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 3 · canale 2</text>
-<text x="950" y="750" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 4 · canale 3</text>
+<text x="150" y="750" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 1 · CH0</text>
+<text x="416" y="750" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 2 · CH1</text>
+<text x="690" y="750" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 3 · CH2</text>
+<text x="950" y="750" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#1f2328" text-anchor="middle" font-weight="bold">OLED 4 · CH3</text>
 <rect x="503.9" y="268" width="32.2" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#1f77b4" stroke-width="1"/>
 <text x="520" y="281" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">SDA</text>
 <rect x="587.9" y="288" width="32.2" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#f2c200" stroke-width="1"/>
@@ -325,8 +323,6 @@
 <rect x="13.9" y="602" width="32.2" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#222222" stroke-width="1"/>
 <text x="30" y="615" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">GND</text>
 <text x="596" y="324" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#57606a" text-anchor="middle" font-weight="normal">n.c.</text>
-<text x="24" y="70" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Blu = SDA · giallo = SCL · rosso = 5V · nero = GND</text>
-<text x="812" y="360" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">Canali SD4..SC7: liberi</text>
-<text x="812" y="378" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">RST: non collegato</text>
-<text x="812" y="396" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">A0, A1, A2 a GND → 0x70</text>
+<text x="812" y="378" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">RST: n.c.</text>
+<text x="812" y="396" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#57606a" text-anchor="start" font-weight="normal">A0–A2 = GND → 0x70</text>
 </svg>
