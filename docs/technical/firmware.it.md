@@ -1,7 +1,7 @@
 # Documentazione tecnica del firmware
 
 Il firmware esiste in due sketch Arduino con la stessa struttura e gli stessi
-messaggi del [protocollo](protocollo.md):
+messaggi del [protocollo](protocol.md):
 
 | Sketch | Scheda | Bluetooth | Versione |
 |---|---|---|---|
@@ -17,7 +17,8 @@ Entrambi gli sketch sono divisi negli stessi moduli:
 
 | File | Ruolo |
 |---|---|
-| `config.h` | Pin, tempi, soglie batteria, default dell'energy saver |
+| `config.h` | Pin, tempi, soglie batteria, default dell'energy saver, lingua dei display |
+| `strings.h` | Testi mostrati sui display, in inglese o in italiano |
 | `encoders.*` | Decodifica in quadratura con interrupt (tabella di stati anti-rimbalzo), pulsanti con pressione breve/lunga |
 | `displays.*` | 4 OLED SSD1306 128×32 tramite TCA9548A con un solo oggetto U8g2 condiviso |
 | `protocol.*` | Parser delle righe ricevute, invio degli eventi, rilevamento del collegamento |
@@ -31,7 +32,7 @@ Entrambi gli sketch sono divisi negli stessi moduli:
 A ogni giro il loop:
 
 1. legge le righe dal PC (`Protocol::poll`) e aggiorna lo stato del collegamento
-   (nessun messaggio per 12 s = PC scollegato, display su `Attesa BT...`);
+   (nessun messaggio per 12 s = PC scollegato, display su `Waiting for BT` / `Attesa BT...`);
 2. se c'è attività sugli encoder risveglia i display; se erano spenti scarta gli
    scatti e la pressione in corso, così il primo input non cambia il volume;
 3. invia gli eventi dei pulsanti (`B<i>:S` / `B<i>:L`, pressione lunga ≥ 600 ms,
@@ -64,7 +65,7 @@ stateDiagram-v2
 - Con l'USB collegato i timeout sono disattivati, salvo `usbSaver` = 1.
 - `0` disattiva il singolo timeout.
 - Batteria sotto `BAT_CRITICAL_MV` (3400 mV) senza USB: messaggio
-  `Batteria scarica / Collega l'USB` per 3 s, poi deep sleep. Letture sotto
+  `Low battery / Plug in USB` (`Batteria scarica / Collega l'USB` in italiano) per 3 s, poi deep sleep. Letture sotto
   2500 mV sono considerate non valide (batteria assente) e ignorate.
 - I valori arrivano dal PC con il comando `C` e vengono salvati in memoria non
   volatile, quindi valgono anche senza PC.
@@ -80,6 +81,47 @@ canale del multiplexer prima di ogni disegno.
 | Attesa | `K-Loud`, `CHn`, `Attesa BT...`, icona batteria (con `+` se USB) |
 | Canale | Nome (troncato per non coprire il volume), `NN%` / `MUTE` / `--`, barra piena, tratteggiata (mute) o `non attivo` |
 | Messaggio | Due righe centrate, es. `Batteria scarica` |
+
+## Lingua dei display
+
+I testi del firmware sono in **inglese** per default. La lingua si sceglie al
+momento della compilazione con `KLOUD_LANG` in `config.h` (uguale nei due
+sketch); i testi stanno in `strings.h`:
+
+| Testo | `KLOUD_LANG_EN` (default) | `KLOUD_LANG_IT` |
+|---|---|---|
+| In attesa del PC | `Waiting for BT` | `Attesa BT...` |
+| Target non disponibile | `inactive` | `non attivo` |
+| Batteria scarica | `Low battery` / `Plug in USB` | `Batteria scarica` / `Collega l'USB` |
+| Mute | `MUTE` | `MUTE` |
+
+=== "Arduino IDE"
+
+    In `config.h` cambia la riga
+
+    ```cpp
+    #define KLOUD_LANG KLOUD_LANG_EN
+    ```
+
+    in `#define KLOUD_LANG KLOUD_LANG_IT`, poi compila e carica come al solito.
+
+=== "arduino-cli"
+
+    Senza modificare i sorgenti, aggiungi la definizione alla compilazione
+    (`2` = `KLOUD_LANG_IT`):
+
+    ```bash
+    arduino-cli compile --fqbn arduino:avr:nano \
+      --build-property "compiler.cpp.extra_flags=-DKLOUD_LANG=2" firmware/K-Loud
+    arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc \
+      --build-property "compiler.cpp.extra_flags=-DKLOUD_LANG=2" firmware/K-Loud-ESP32C3
+    ```
+
+    Poi carica con `arduino-cli upload` come indicato sotto.
+
+La lingua dell'app si sceglie invece dentro l'app (vedi [Lingua](../app.md#lingua))
+ed è indipendente da quella del firmware: i nomi generici che l'app invia ai
+display (*Microfono*, *Sistema*…) seguono la lingua dell'app.
 
 ## Arduino Nano
 
@@ -149,13 +191,13 @@ pin-change interrupt: se cambi i pin in `config.h` aggiorna anche le ISR in `enc
   `EEPROM.put` scrive solo i byte cambiati.
 - In deep sleep il consumo residuo è dominato dalla scheda Nano (LED di
   alimentazione, chip USB CH340) e dal boost MT3608: vedi i
-  [consumi stimati](../assemblaggio/nano.md#consumi-stimati).
+  [consumi stimati](../assembly/nano.md#consumi-stimati).
 
 ### Configurazione dell'HC-05
 
 L'HC-05 va configurato una volta sola (nome `K-Loud`, PIN, 38400 baud) con i
 comandi AT: la procedura e lo sketch `firmware/tools/hc05_setup` sono descritti
-in [configurazione HC-05](../assemblaggio/nano.md#configurazione-hc-05).
+in [configurazione HC-05](../assembly/nano.md#configurazione-hc-05).
 
 ## ESP32-C3
 
@@ -197,13 +239,13 @@ in [configurazione HC-05](../assemblaggio/nano.md#configurazione-hc-05).
 | I2C SDA / SCL | GPIO21 / GPIO9, 400 kHz |
 | Misura batteria | GPIO4 (ADC1_CH4), partitore 100k/100k, ADC calibrato |
 
-Le ragioni delle scelte dei pin sono spiegate nell'[assemblaggio ESP32-C3](../assemblaggio/esp32c3.md#piedinatura-della-esp32-c3-supermini).
+Le ragioni delle scelte dei pin sono spiegate nell'[assemblaggio ESP32-C3](../assembly/esp32c3.md#piedinatura-della-esp32-c3-supermini).
 
 ### Particolarità
 
 - **BLE**: servizio Nordic UART con nome `K-Loud`; le notifiche sono spezzate in
   blocchi da 20 byte (`BLE_CHUNK`) per funzionare con l'MTU di default. Dettagli
-  nel [protocollo](protocollo.md#trasporto-ble-esp32-c3).
+  nel [protocollo](protocol.md#trasporto-ble-esp32-c3).
 - I pulsanti sono letti dal MCP23017 ogni 5 ms (`BUTTON_POLL_MS`); gli encoder
   usano interrupt GPIO con la stessa tabella di stati del Nano.
 - Le ISR degli encoder sono in IRAM e usano solo dati in RAM (`DRAM_ATTR`),

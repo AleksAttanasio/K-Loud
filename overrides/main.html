@@ -2,6 +2,7 @@
 
 {% block extrahead %}
   {{ super() }}
-  {#- Etichette dei componenti interattivi, definite in mkdocs.yml (extra.i18n) -#}
-  <script id="kl-i18n" type="application/json">{{ config.extra.i18n | tojson }}</script>
+  {#- Etichette dei componenti interattivi nella lingua della pagina (mkdocs.yml, extra.i18n.<lingua>) -#}
+  {%- set kl_labels = config.extra.i18n[config.theme.language] or config.extra.i18n.en -%}
+  <script id="kl-i18n" type="application/json">{{ kl_labels | tojson }}</script>
 {% endblock %}

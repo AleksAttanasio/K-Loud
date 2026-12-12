@@ -55,6 +55,11 @@ PC  → V1:44:0         (il PC applica e conferma il nuovo volume)
 La sensibilità degli encoder (passo % per scatto, accelerazione, inversione)
 è gestita interamente dall'app desktop: il device invia solo gli scatti.
 
+Il protocollo non ha una lingua: i testi che il firmware disegna da solo
+(schermata di attesa, *non attivo*, batteria scarica) dipendono dalla
+[lingua del firmware](firmware.md#lingua-dei-display), mentre i nomi (`N`) li
+sceglie l'app.
+
 ## Trasporto BLE (ESP32-C3)
 
 La variante ESP32-C3 espone come **K-Loud** il servizio *Nordic UART Service*

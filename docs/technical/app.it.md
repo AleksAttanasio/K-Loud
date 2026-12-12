@@ -7,7 +7,7 @@ Apple Silicon) con la stessa UI. Per l'uso vedi il [manuale dell'applicazione](.
 
 | Progetto | Contenuto |
 |---|---|
-| `src/KLoud.Core` | Logica senza UI: protocollo, trasporti, audio, mixer, configurazione, integrazione con Windows |
+| `src/KLoud.Core` | Logica senza UI: protocollo, trasporti, audio, mixer, configurazione, testi dell'interfaccia, integrazione con Windows |
 | `src/KLoud.App` | UI WPF (MVVM), icona nella tray, istanza singola. Produce `K-Loud.exe` |
 | `src/KLoud.Mac` | UI Avalonia per macOS: stessa finestra e stesso tema, barra dei menu, istanza singola. Riusa `ChannelViewModel` e `SettingsViewModel` di `KLoud.App` |
 | `src/KLoud.Platform.Mac` | Implementazioni macOS delle interfacce di `KLoud.Core` (audio, BLE, foreground, tasti multimediali, avvio automatico) via P/Invoke |
@@ -138,7 +138,7 @@ flowchart LR
 
 | Componente | Ruolo |
 |---|---|
-| `Protocol/ProtocolParser`, `ProtocolWriter`, `DeviceMessages` | Parsing delle righe del device e formattazione dei comandi del [protocollo](protocollo.md) |
+| `Protocol/ProtocolParser`, `ProtocolWriter`, `DeviceMessages` | Parsing delle righe del device e formattazione dei comandi del [protocollo](protocol.md) |
 | `Device/IDeviceConnection` | Astrazione comune ai trasporti: eventi messaggi/stato, `Send`, `Reconnect`; l'app dipende solo da questa |
 | `Device/SwitchableDeviceConnection` | Usa il trasporto scelto in configurazione e lo sostituisce quando cambia, senza ricreare mixer e UI |
 | `Device/DeviceConnection` | Trasporto seriale: thread dedicato, rilevamento porta, heartbeat `PING` ogni 5 s, riconnessione con backoff |
@@ -152,6 +152,7 @@ flowchart LR
 | `Platform/MediaKeys` | Invio dei tasti multimediali (Play/Pausa, traccia successiva/precedente) |
 | `Platform/AutoStart` | Avvio automatico nella chiave `HKCU\...\Run`, senza privilegi amministrativi |
 | `Config/AppConfig`, `ConfigStore` | Modello della configurazione e salvataggio JSON |
+| `Localization/Strings`, `Loc` | Testi dell'interfaccia in inglese e italiano e lingua corrente (vedi [Localizzazione](#localizzazione)) |
 | `KLoud.App` | Finestra (pagine Encoder e Impostazioni), drag & drop delle app (`Behaviors/AppDragDrop`), cache delle icone, tray, istanza singola |
 
 ### Flusso di un evento
@@ -211,6 +212,7 @@ finiscono in `%APPDATA%\K-Loud\error.log`.
 | `LastWorkingPort`, `LastBleAddress` | — | Ultimo device trovato, provato per primo |
 | `StartWithWindows` | `false` | Avvio automatico |
 | `StartMinimized` | `true` | Avvio automatico solo nella tray |
+| `Language` | `English` | Lingua dell'app: `English` o `Italian` |
 | `Device.DimSeconds` / `OffSeconds` / `SleepMinutes` | 15 / 60 / 10 | Tempi dell'energy saver (comando `C`) |
 | `Device.Contrast` | 200 | Luminosità dei display 1..255 |
 | `Device.EnergySaverOnUsb` | `false` | Timeout attivi anche con USB |
@@ -221,6 +223,37 @@ finiscono in `%APPDATA%\K-Loud\error.log`.
 | `Channels[].Acceleration` | `true` | Accelerazione |
 | `Channels[].Invert` | `false` | Inversione del verso |
 | `Channels[].LongPress` | `MediaPlayPause` | `None`, `MediaPlayPause`, `MediaNextTrack`, `MediaPreviousTrack` |
+
+## Localizzazione
+
+L'interfaccia è in inglese per default, con l'italiano selezionabile da
+*Settings → Language*. Tutti i testi stanno in
+`KLoud.Core/Localization/Strings.cs`: due dizionari (`English`, `Italian`) con le
+stesse chiavi, condivisi dall'app WPF e da quella Avalonia. Le varianti di
+piattaforma hanno il suffisso `Windows` / `Mac` (es. `SettingsStartWithOsMac`).
+
+- `Loc.Instance` è la lingua corrente: indicizzatore `Loc.Instance["Chiave"]`,
+  `Format(chiave, args)` con la cultura della lingua (orari, decimali) ed
+  evento `LanguageChanged`.
+- Nelle viste i testi sono binding all'indicizzatore, uguali in XAML e AXAML:
+
+    ```xml
+    <TextBlock Text="{Binding [SettingsLanguage], Source={x:Static loc:Loc.Instance}}" />
+    ```
+
+    Al cambio di lingua `Loc` notifica `Item[]` e tutti i binding si aggiornano
+    senza riavviare l'app.
+- I testi costruiti nel codice (titolo della pagina, stato della connessione,
+  messaggi di salvataggio, voci delle ComboBox `Option<T>`, menu della tray e
+  della barra dei menu) si ricalcolano su `LanguageChanged`.
+- `SettingsViewModel.Language` applica subito la lingua come anteprima; viene
+  salvata in `config.json` con **Salva** e ripristinata da *Annulla modifiche*.
+- Il `Mixer` gira su un altro thread e usa la lingua della configurazione
+  salvata (`Strings.Get(config.Language, …)`) per i nomi generici inviati ai
+  display (`DeviceMicrophone`, `DeviceSystem`, `DeviceActiveApp`).
+
+Per aggiungere un testo: nuova chiave in entrambi i dizionari (il test
+`LocalizationTests` fallisce se ne manca una), poi il binding nella vista.
 
 ## Test
 
@@ -237,6 +270,7 @@ dotnet test desktop/KLoud.sln
 | `VolumeMathTests` | Passo, accelerazione, inversione, limiti |
 | `ConfigTests` | Normalizzazione e salvataggio della configurazione |
 | `SerialPortNamesTests` | Filtro e ordinamento delle porte `/dev/cu.*` su macOS |
+| `LocalizationTests` | Stesse chiavi e segnaposto nelle due lingue, nomi per i display ASCII ≤ 16 caratteri, notifica del cambio di lingua |
 
 `Mixer` dipende solo da interfacce (`IAudioBackend`, `IForegroundTracker`,
 `IMediaKeys`, `IDeviceLink`), quindi i test usano implementazioni finte senza
@@ -249,4 +283,7 @@ hardware né audio reale.
 - Commit secondo [Conventional Commits](https://www.conventionalcommits.org/)
   (`feat`, `fix`, `docs`, `chore`, `test`, `refactor`).
 - Il sito di documentazione si aggiorna da solo a ogni push su `develop` che
-  modifica `docs/` o `mkdocs.yml`.
+  modifica `docs/` o `mkdocs.yml`. È bilingue (plugin `mkdocs-static-i18n`):
+  ogni pagina ha la versione inglese `pagina.md` e quella italiana
+  `pagina.it.md`, da aggiornare insieme. Anteprima locale:
+  `pip install -r docs/requirements.txt && mkdocs serve`.
