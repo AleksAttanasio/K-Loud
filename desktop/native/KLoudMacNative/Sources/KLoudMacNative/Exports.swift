@@ -219,3 +219,13 @@ public func kl_ble_write(_ data: UnsafePointer<UInt8>?, _ length: Int32) {
     guard let data, length > 0 else { return }
     BleCentral.shared.write(Data(bytes: data, count: Int(length)))
 }
+
+// MARK: Display
+
+/// Numero di display attivi. Con lo schermo spento (es. avvio al login a coperchio chiuso)
+/// è 0 e il render timer di Avalonia non può partire: l'app attende prima di avviare la UI.
+@_cdecl("kl_active_display_count")
+public func kl_active_display_count() -> Int32 {
+    var count: UInt32 = 0
+    return CGGetActiveDisplayList(0, nil, &count) == .success ? Int32(count) : 0
+}

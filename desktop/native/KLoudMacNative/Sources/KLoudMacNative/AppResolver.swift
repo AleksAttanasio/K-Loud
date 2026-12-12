@@ -53,7 +53,8 @@ enum AppResolver {
     }
 
     static func owner(bundlePath: String, localizedName: String?) -> AppOwner? {
-        if bundlePath == ownBundlePath { return nil }
+        // Servizi di sistema con audio (Centro di Controllo, PowerChime...): non sono app da controllare.
+        if bundlePath == ownBundlePath || bundlePath.hasPrefix("/System/Library/") { return nil }
         let bundle = Bundle(path: bundlePath)
         let executable = bundle?.object(forInfoDictionaryKey: "CFBundleExecutable") as? String
             ?? (bundlePath as NSString).lastPathComponent.replacingOccurrences(of: ".app", with: "")

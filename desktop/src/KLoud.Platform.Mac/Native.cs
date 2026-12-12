@@ -61,6 +61,9 @@ internal static unsafe partial class Native
     [LibraryImport(Lib, EntryPoint = "kl_set_dock_visible")]
     public static partial void SetDockVisible(int visible);
 
+    [LibraryImport(Lib, EntryPoint = "kl_active_display_count")]
+    public static partial int ActiveDisplayCount();
+
     [LibraryImport(Lib, EntryPoint = "kl_ble_start")]
     public static partial void BleStart(delegate* unmanaged<int, byte*, byte*, int, void> callback);
 

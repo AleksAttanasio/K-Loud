@@ -118,4 +118,10 @@ public static class MacUi
     public static void SetDockVisible(bool visible) => Native.SetDockVisible(visible ? 1 : 0);
 
     public static byte[]? IconPng(string path, int size) => Native.IconPng(path, size);
+
+    /// <summary>Attende che ci sia almeno un display attivo (schermo acceso).</summary>
+    public static void WaitForActiveDisplay()
+    {
+        while (Native.ActiveDisplayCount() == 0) Thread.Sleep(TimeSpan.FromSeconds(2));
+    }
 }
