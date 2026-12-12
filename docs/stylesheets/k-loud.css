@@ -179,6 +179,31 @@
   outline: none;
 }
 
+/* Schermate OLED (tools/oled_screens.py): piccole nelle tabelle */
+.md-typeset img.kl-oled {
+  width: 13rem;
+  max-width: 100%;
+  border-radius: 4px;
+}
+.md-typeset table:not([class]) img.kl-oled {
+  width: 10rem;
+  display: block;
+}
+
+/* Screenshot stretto (es. una card dell'app) affiancato al testo che lo segue */
+.md-typeset img.kl-side {
+  float: right;
+  width: 15rem;
+  margin: 0 0 1rem 1.5rem;
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset img.kl-side {
+    float: none;
+    display: block;
+    margin: 0 auto 1rem;
+  }
+}
+
 /* Visualizzatore a schermo intero (javascripts/zoom.js) */
 html.kl-zoom-open {
   overflow: hidden;
