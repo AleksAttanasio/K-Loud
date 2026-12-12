@@ -91,8 +91,31 @@ public sealed class DeviceConnection : IDeviceConnection
         }
     }
 
-    public static string[] GetPortNames() =>
-        SerialPort.GetPortNames().Distinct().OrderBy(PortSortKey).ThenBy(n => n).ToArray();
+    public static string[] GetPortNames() => FilterPortNames(SerialPort.GetPortNames(), OperatingSystem.IsMacOS());
+
+    /// <summary>
+    /// Su macOS ogni porta compare due volte (/dev/tty.* e /dev/cu.*): si usano solo le
+    /// /dev/cu.*, che non attendono il carrier detect, escludendo le porte di sistema;
+    /// prima quelle che sembrano l'HC-05 del K-Loud.
+    /// </summary>
+    internal static string[] FilterPortNames(IEnumerable<string> names, bool macOS)
+    {
+        var ports = names.Distinct();
+        if (!macOS) return ports.OrderBy(PortSortKey).ThenBy(n => n).ToArray();
+
+        return ports
+            .Where(n => n.StartsWith("/dev/cu.", StringComparison.Ordinal))
+            .Where(n => !n.Contains("Bluetooth-Incoming-Port", StringComparison.OrdinalIgnoreCase)
+                        && !n.Contains("debug-console", StringComparison.OrdinalIgnoreCase))
+            .OrderBy(n => LooksLikeKLoud(n) ? 0 : 1)
+            .ThenBy(n => n, StringComparer.Ordinal)
+            .ToArray();
+    }
+
+    private static bool LooksLikeKLoud(string name) =>
+        name.Contains("K-Loud", StringComparison.OrdinalIgnoreCase)
+        || name.Contains("KLoud", StringComparison.OrdinalIgnoreCase)
+        || name.Contains("HC-05", StringComparison.OrdinalIgnoreCase);
 
     public void Dispose()
     {

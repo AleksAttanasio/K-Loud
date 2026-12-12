@@ -25,7 +25,7 @@ public sealed class MixerHost : IDisposable
     {
         if (_thread != null) return;
         _thread = new Thread(Run) { IsBackground = true, Name = "K-Loud mixer" };
-        _thread.SetApartmentState(ApartmentState.MTA);
+        if (OperatingSystem.IsWindows()) _thread.SetApartmentState(ApartmentState.MTA);
         _thread.Start();
     }
 

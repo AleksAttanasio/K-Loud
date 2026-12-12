@@ -1,0 +1,9 @@
+<Project>
+  <PropertyGroup>
+    <!--
+      Permette il restore (e la compilazione di verifica) dei target Windows anche su macOS e Linux:
+      KLoud.Core e i test sono multi-target, e la build macOS li ripristina tutti.
+    -->
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>
