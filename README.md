@@ -1,140 +1,152 @@
 # K-Loud
 
-[![Documentazione](https://img.shields.io/badge/docs-documentazione-ff6b00?style=for-the-badge&logo=materialformkdocs&logoColor=white)](https://aleksattanasio.github.io/K-Loud/)
-[![Scarica l'app](https://img.shields.io/github/v/release/AleksAttanasio/K-Loud?filter=app-v*&style=for-the-badge&label=app%20windows%20%7C%20macos&color=1f1f1f&logoColor=white)](https://github.com/AleksAttanasio/K-Loud/releases/latest)
-[![Build e release dell'app](https://img.shields.io/github/actions/workflow/status/AleksAttanasio/K-Loud/release-app.yml?style=for-the-badge&label=build%20app&logo=githubactions&logoColor=white)](https://github.com/AleksAttanasio/K-Loud/actions/workflows/release-app.yml)
+🇬🇧 **English** · 🇮🇹 [Italiano](README.it.md)
 
-Un mixer di volume Bluetooth a 4 canali per Windows e macOS. Ogni canale ha una manopola e un display OLED che mostra
-l'applicazione controllata e il suo volume; un'app nella tray (o nella barra dei menu) decide cosa controlla ogni manopola: volume
-generale, applicazione in primo piano, una o più app specifiche, microfono o suoni di sistema.
-Funziona a batteria, si ricarica via USB-C e si costruisce con un circuito stampato e una scocca stampata in 3D.
+[![Documentation](https://img.shields.io/badge/docs-documentation-ff6b00?style=for-the-badge&logo=materialformkdocs&logoColor=white)](https://aleksattanasio.github.io/K-Loud/)
+[![Download the app](https://img.shields.io/github/v/release/AleksAttanasio/K-Loud?filter=app-v*&style=for-the-badge&label=app%20windows%20%7C%20macos&color=1f1f1f&logoColor=white)](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+[![App build and release](https://img.shields.io/github/actions/workflow/status/AleksAttanasio/K-Loud/release-app.yml?style=for-the-badge&label=build%20app&logo=githubactions&logoColor=white)](https://github.com/AleksAttanasio/K-Loud/actions/workflows/release-app.yml)
 
-![K-Loud — il dispositivo nella sua scocca](docs/images/scocca/01_assemblato.png)
+A 4-channel Bluetooth volume mixer for Windows and macOS. Each channel has a knob and an OLED display showing the
+controlled application and its volume; a tray (or menu bar) app decides what each knob controls: master volume,
+the foreground application, one or more specific apps, the microphone or system sounds.
+It runs on battery, charges over USB-C and is built from a printed circuit board and a 3D-printed enclosure.
 
-**📖 Documentazione completa: <https://aleksattanasio.github.io/K-Loud/>**
+![K-Loud — the device in its enclosure](docs/images/scocca/01_assemblato.png)
 
-## Caratteristiche
+**📖 Full documentation: <https://aleksattanasio.github.io/K-Loud/>** (also [in Italian](https://aleksattanasio.github.io/K-Loud/it/))
 
-- **4 canali** — encoder rotativo e display OLED 0,91" per canale, sensibilità e accelerazione regolabili.
-- **Comandi** — pressione breve per il mute, pressione lunga per play/pausa o cambio traccia.
-- **Batteria** — LiPo 1S con ricarica USB-C, attenuazione e spegnimento dei display, deep sleep con risveglio
-  dalle manopole.
-- **Bluetooth** — classico con HC-05 (porta COM) oppure Bluetooth LE con ESP32-C3, senza associazione.
-- **App per Windows e macOS** — nella tray o nella barra dei menu, avvio automatico, assegnazione delle app alle manopole con drag & drop e
-  anteprima dei display in tempo reale.
-- **Hardware aperto** — PCB in KiCad, scocca parametrica in FreeCAD con STL pronti da stampare, firmware Arduino.
+## Features
 
-## Anteprime
+- **4 channels** — rotary encoder and 0.91" OLED display per channel, adjustable sensitivity and acceleration.
+- **Controls** — short press to mute, long press for play/pause or next/previous track.
+- **Battery** — 1S LiPo with USB-C charging, display dimming and power-off, deep sleep with wake-up from the knobs.
+- **Bluetooth** — classic with an HC-05 (COM port) or Bluetooth LE with an ESP32-C3, no pairing needed.
+- **Windows and macOS app** — in the tray or menu bar, autostart, drag & drop assignment of apps to the knobs and a
+  live preview of the displays. English and Italian, selectable inside the app.
+- **Open hardware** — KiCad PCB, parametric FreeCAD enclosure with ready-to-print STLs, Arduino firmware in English
+  or Italian.
+
+## Previews
 
 | | |
 |---|---|
-| ![Vista dall'alto](docs/images/scocca/02_dall_alto.png) | ![Vista esplosa](docs/images/scocca/03_esploso.png) |
-| **Dispositivo** — vista dall'alto | **Dispositivo** — vista esplosa |
-| ![App, pagina Encoder](docs/images/app/encoder.png) | ![App, pagina Impostazioni](docs/images/app/impostazioni.png) |
-| **App** — encoder e pool delle app con audio | **App** — impostazioni |
-| ![Render 3D della PCB](docs/images/pcb/render-3d.jpg) | ![PCB vista dall'alto](docs/images/pcb/render-top.jpg) |
-| **PCB v0.3.0** — render 3D | **PCB v0.3.0** — vista dall'alto |
-| ![Base con PCB e batteria](docs/images/scocca/05_base.png) | ![Interno del guscio](docs/images/scocca/04_guscio_interno.png) |
-| **Scocca** — base con PCB e batteria | **Scocca** — interno del guscio |
-| ![Schema elettrico](docs/images/pcb/schema.svg) | ![Connettori della PCB](docs/images/pcb/connettori.svg) |
-| **Schema elettrico** — variante Nano + HC-05 | **PCB** — connettori verso encoder, display e batteria |
-| ![Ordine di saldatura](docs/images/pcb/panoramica.svg) | ![Cablaggio su breadboard](docs/images/layout-breadboard.svg) |
-| **Assemblaggio** — ordine di saldatura della PCB | **Assemblaggio** — variante Nano su breadboard |
+| ![Top view](docs/images/scocca/02_dall_alto.png) | ![Exploded view](docs/images/scocca/03_esploso.png) |
+| **Device** — top view | **Device** — exploded view |
+| ![App, Encoders page](docs/images/app/en/encoders.png) | ![App, Settings page](docs/images/app/en/settings.png) |
+| **App** — encoders and the pool of apps playing audio | **App** — settings |
+| ![3D render of the PCB](docs/images/pcb/render-3d.jpg) | ![PCB top view](docs/images/pcb/render-top.jpg) |
+| **PCB v0.3.0** — 3D render | **PCB v0.3.0** — top view |
+| ![Base with PCB and battery](docs/images/scocca/05_base.png) | ![Inside the shell](docs/images/scocca/04_guscio_interno.png) |
+| **Enclosure** — base with PCB and battery | **Enclosure** — inside the shell |
+| ![Schematic](docs/images/pcb/schema.svg) | ![PCB connectors](docs/images/pcb/connettori.svg) |
+| **Schematic** — Nano + HC-05 variant | **PCB** — connectors to encoders, displays and battery |
+| ![Soldering order](docs/images/pcb/panoramica.svg) | ![Breadboard wiring](docs/images/layout-breadboard.svg) |
+| **Assembly** — PCB soldering order | **Assembly** — Nano variant on a breadboard |
 
-## Varianti
+## Variants
 
-| Variante | Microcontrollore | Bluetooth | Montaggio |
+| Variant | Microcontroller | Bluetooth | Build |
 |---|---|---|---|
-| **PCB** | Arduino Nano | HC-05 (classico, porta COM) | [Circuito stampato](https://aleksattanasio.github.io/K-Loud/assemblaggio/pcb/) con connettori JST |
-| **Nano cablato** | Arduino Nano | HC-05 (classico, porta COM) | [Breadboard o millefori](https://aleksattanasio.github.io/K-Loud/assemblaggio/nano/) |
-| **ESP32-C3** | ESP32-C3 SuperMini | Bluetooth LE integrato | [Millefori](https://aleksattanasio.github.io/K-Loud/assemblaggio/esp32c3/), con expander MCP23017 |
+| **PCB** | Arduino Nano | HC-05 (classic, COM port) | [Printed circuit board](https://aleksattanasio.github.io/K-Loud/assembly/pcb/) with JST connectors |
+| **Hand-wired Nano** | Arduino Nano | HC-05 (classic, COM port) | [Breadboard or perfboard](https://aleksattanasio.github.io/K-Loud/assembly/nano/) |
+| **ESP32-C3** | ESP32-C3 SuperMini | Built-in Bluetooth LE | [Perfboard](https://aleksattanasio.github.io/K-Loud/assembly/esp32c3/), with an MCP23017 expander |
 
-Tutte le varianti usano lo stesso [protocollo](https://aleksattanasio.github.io/K-Loud/tecnica/protocollo/) e la
-stessa app; cambia solo il trasporto Bluetooth, scelto nelle impostazioni.
+All variants use the same [protocol](https://aleksattanasio.github.io/K-Loud/technical/protocol/) and the same
+app; only the Bluetooth transport changes, chosen in the settings.
 
-## Avvio rapido
+## Quick start
 
-1. Monta il dispositivo seguendo il [manuale di assemblaggio](https://aleksattanasio.github.io/K-Loud/assemblaggio/)
-   e stampa la [scocca](https://aleksattanasio.github.io/K-Loud/assemblaggio/scocca/) (`hardware/enclosure/stl/`).
-2. Carica il firmware: `firmware/K-Loud` per il Nano, `firmware/K-Loud-ESP32C3` per l'ESP32-C3.
-3. Variante Nano: associa **K-Loud** dalle impostazioni Bluetooth di Windows o macOS (PIN `1234`).
-   Variante ESP32-C3: nessuna associazione, scegli **Bluetooth LE** nell'app.
-4. Scarica l'app dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest): `K-Loud-…-win-x64.exe`
-   per Windows 10 2004 o successivo (nessuna installazione), oppure il `.dmg` per macOS 14.2+ (`osx-arm64` per Apple
-   Silicon, `osx-x64` per Intel; vedi il [manuale](https://aleksattanasio.github.io/K-Loud/app/) per il primo avvio).
-5. Nella pagina **Encoder** trascina le app sulle manopole e premi **Salva**.
+1. Build the device following the [assembly manual](https://aleksattanasio.github.io/K-Loud/assembly/)
+   and print the [enclosure](https://aleksattanasio.github.io/K-Loud/assembly/enclosure/) (`hardware/enclosure/stl/`).
+2. Upload the firmware: `firmware/K-Loud` for the Nano, `firmware/K-Loud-ESP32C3` for the ESP32-C3. The display
+   texts are in English; see [Development](#development) for the Italian build.
+3. Nano variant: pair **K-Loud** from the Bluetooth settings of Windows or macOS (PIN `1234`).
+   ESP32-C3 variant: no pairing, choose **Bluetooth LE** in the app.
+4. Download the app from the [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest):
+   `K-Loud-…-win-x64.exe` for Windows 10 2004 or later (no installation), or the `.dmg` for macOS 14.2+ (`osx-arm64`
+   for Apple Silicon, `osx-x64` for Intel; see the [manual](https://aleksattanasio.github.io/K-Loud/app/) for the
+   first launch).
+5. On the **Encoders** page drag the apps onto the knobs and press **Save**.
 
-## Documentazione
+The app starts in English: to switch to Italian open **Settings → Language**, choose **Italiano** and press **Save**.
+
+## Documentation
 
 | | |
 |---|---|
-| [Assemblaggio](https://aleksattanasio.github.io/K-Loud/assemblaggio/) | componenti, saldatura della PCB, cablaggio delle varianti, scocca stampata in 3D, collaudo |
-| [Dispositivo](https://aleksattanasio.github.io/K-Loud/dispositivo/) | manopole, display, batteria, risparmio energetico |
-| [Come funziona](https://aleksattanasio.github.io/K-Loud/circuito/) | il circuito spiegato blocco per blocco, con schemi interattivi |
-| [Applicazione](https://aleksattanasio.github.io/K-Loud/app/) | installazione, collegamento Bluetooth, encoder, impostazioni, tray |
-| [Tecnica](https://aleksattanasio.github.io/K-Loud/tecnica/firmware/) | firmware, [protocollo](https://aleksattanasio.github.io/K-Loud/tecnica/protocollo/), [architettura dell'app](https://aleksattanasio.github.io/K-Loud/tecnica/app/) |
+| [Assembly](https://aleksattanasio.github.io/K-Loud/assembly/) | components, PCB soldering, wiring of the variants, 3D-printed enclosure, testing |
+| [Device](https://aleksattanasio.github.io/K-Loud/device/) | knobs, displays, battery, energy saving |
+| [How it works](https://aleksattanasio.github.io/K-Loud/how-it-works/) | the circuit explained block by block, with interactive diagrams |
+| [App](https://aleksattanasio.github.io/K-Loud/app/) | installation, Bluetooth connection, encoders, settings, language, tray |
+| [Technical](https://aleksattanasio.github.io/K-Loud/technical/firmware/) | firmware, [protocol](https://aleksattanasio.github.io/K-Loud/technical/protocol/), [app architecture](https://aleksattanasio.github.io/K-Loud/technical/app/) |
 
-I sorgenti del sito sono in [`docs/`](docs/) (MkDocs Material). Per vederlo in locale (http://127.0.0.1:8000):
+The site sources are in [`docs/`](docs/) (MkDocs Material with
+[mkdocs-static-i18n](https://github.com/ultrabug/mkdocs-static-i18n)): `page.md` is the English page,
+`page.it.md` the Italian one, published under `/it/`. To view it locally (http://127.0.0.1:8000):
 
 ```bash
 pip install -r docs/requirements.txt
 mkdocs serve
 ```
 
-## Sviluppo
+## Development
 
-| Cartella | Contenuto |
+| Folder | Content |
 |---|---|
-| [`desktop/`](desktop) | App Windows (C# / WPF) e macOS (C# / Avalonia + Swift), .NET 10, e test |
-| [`firmware/K-Loud/`](firmware/K-Loud) | Firmware Arduino Nano + HC-05 |
-| [`firmware/K-Loud-ESP32C3/`](firmware/K-Loud-ESP32C3) | Firmware ESP32-C3 SuperMini (BLE) |
-| [`firmware/tools/hc05_setup/`](firmware/tools/hc05_setup) | Configurazione dell'HC-05 con i comandi AT |
-| [`hardware/pcb/`](hardware/pcb) | Progetto KiCad 10 (schema e PCB) |
-| [`hardware/enclosure/`](hardware/enclosure) | Scocca: script FreeCAD parametrico, STEP e STL |
+| [`desktop/`](desktop) | Windows (C# / WPF) and macOS (C# / Avalonia + Swift) app, .NET 10, and tests |
+| [`firmware/K-Loud/`](firmware/K-Loud) | Arduino Nano + HC-05 firmware |
+| [`firmware/K-Loud-ESP32C3/`](firmware/K-Loud-ESP32C3) | ESP32-C3 SuperMini (BLE) firmware |
+| [`firmware/tools/hc05_setup/`](firmware/tools/hc05_setup) | HC-05 configuration with AT commands |
+| [`hardware/pcb/`](hardware/pcb) | KiCad 10 project (schematic and PCB) |
+| [`hardware/enclosure/`](hardware/enclosure) | Enclosure: parametric FreeCAD script, STEP and STL |
 
-Firmware con [arduino-cli](https://arduino.github.io/arduino-cli/):
+Firmware with [arduino-cli](https://arduino.github.io/arduino-cli/):
 
 ```bash
-# Arduino Nano + HC-05 (librerie U8g2 e AltSoftSerial)
+# Arduino Nano + HC-05 (U8g2 and AltSoftSerial libraries)
 arduino-cli compile --fqbn arduino:avr:nano firmware/K-Loud
-# ESP32-C3 SuperMini (core esp32 3.x, libreria U8g2)
+# ESP32-C3 SuperMini (esp32 core 3.x, U8g2 library)
 arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc firmware/K-Loud-ESP32C3
 ```
 
-Dettagli su flash e test del firmware nella
-[documentazione tecnica](https://aleksattanasio.github.io/K-Loud/tecnica/firmware/).
+The display texts are in English by default. For the Italian firmware add
+`--build-property "compiler.cpp.extra_flags=-DKLOUD_LANG=2"` to `arduino-cli compile`, or, in the Arduino IDE,
+change `KLOUD_LANG` in `config.h` from `KLOUD_LANG_EN` to `KLOUD_LANG_IT`.
 
-## Compilare l'app
+Details on flashing and testing the firmware in the
+[technical documentation](https://aleksattanasio.github.io/K-Loud/technical/firmware/).
 
-Le build ufficiali le produce la pipeline [`release-app.yml`](.github/workflows/release-app.yml): parte al push
-di un tag `app-vX.Y.Z` (o a mano da *Actions → Release app → Run workflow*), esegue i test e pubblica nella
-[release](https://github.com/AleksAttanasio/K-Loud/releases/latest) tre file:
+## Building the app
 
-| Sistema | Runner | File |
+Official builds are produced by the [`release-app.yml`](.github/workflows/release-app.yml) pipeline: it runs when an
+`app-vX.Y.Z` tag is pushed (or manually from *Actions → Release app → Run workflow*), runs the tests and publishes
+three files in the [release](https://github.com/AleksAttanasio/K-Loud/releases/latest):
+
+| System | Runner | File |
 |---|---|---|
-| Windows 10 2004+ / 11 | `windows-latest` | `K-Loud-X.Y.Z-win-x64.exe` (eseguibile singolo, nessuna installazione) |
+| Windows 10 2004+ / 11 | `windows-latest` | `K-Loud-X.Y.Z-win-x64.exe` (single executable, no installation) |
 | macOS 14.2+, Apple Silicon | `macos-15` | `K-Loud-X.Y.Z-osx-arm64.dmg` |
-| macOS 14.2+, Intel | `macos-15` (cross-compilato) | `K-Loud-X.Y.Z-osx-x64.dmg` |
+| macOS 14.2+, Intel | `macos-15` (cross-compiled) | `K-Loud-X.Y.Z-osx-x64.dmg` |
 
 ```bash
 git tag app-v1.1.0
 git push origin app-v1.1.0
 ```
 
-Solo l'ultima release conserva i binari; per una versione precedente si compila il sorgente come sotto.
-I `.dmg` sono firmati ad-hoc e non notarizzati: al primo avvio vedi il
-[manuale](https://aleksattanasio.github.io/K-Loud/app/#macos).
+Only the latest release keeps its binaries; for an earlier version build from source as below.
+The `.dmg` files are ad-hoc signed and not notarized: for the first launch see the
+[manual](https://aleksattanasio.github.io/K-Loud/app/#macos).
 
 ### Windows
 
-Requisiti: Windows 10 2004 o successivo e il [.NET SDK 10](https://dotnet.microsoft.com/download).
+Requirements: Windows 10 2004 or later and the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```bash
 dotnet test desktop/KLoud.sln
 dotnet run --project desktop/src/KLoud.App
 ```
 
-Eseguibile singolo, come quello delle release (risultato in `publish/K-Loud.exe`):
+Single executable, like the release one (output in `publish/K-Loud.exe`):
 
 ```bash
 dotnet publish desktop/src/KLoud.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
@@ -142,22 +154,22 @@ dotnet publish desktop/src/KLoud.App -c Release -r win-x64 --self-contained -p:P
 
 ### macOS
 
-Requisiti: macOS 14.2 o successivo, [.NET SDK 10](https://dotnet.microsoft.com/download) e Xcode 16 (o i
-Command Line Tools, `xcode-select --install`) per la libreria Swift.
+Requirements: macOS 14.2 or later, the [.NET 10 SDK](https://dotnet.microsoft.com/download) and Xcode 16 (or the
+Command Line Tools, `xcode-select --install`) for the Swift library.
 
 ```bash
 dotnet test desktop/tests/KLoud.Core.Tests -f net10.0
 desktop/packaging/macos/build-macos.sh osx-arm64 1.1.0
 ```
 
-Lo script compila la libreria nativa Swift, pubblica l'app Avalonia, assembla `K-Loud.app`, la firma ad-hoc e crea
-`dist/K-Loud-1.1.0-osx-arm64.dmg` (il bundle resta in `desktop/artifacts/macos-osx-arm64/K-Loud.app`). Per i Mac
-Intel usa `osx-x64`: funziona anche da un Mac Apple Silicon. Su macOS `dotnet build desktop/KLoud.sln` compila
-anche il progetto WPF, che però si esegue solo su Windows.
+The script builds the native Swift library, publishes the Avalonia app, assembles `K-Loud.app`, signs it ad-hoc and
+creates `dist/K-Loud-1.1.0-osx-arm64.dmg` (the bundle stays in `desktop/artifacts/macos-osx-arm64/K-Loud.app`). For
+Intel Macs use `osx-x64`: it works from an Apple Silicon Mac too. On macOS `dotnet build desktop/KLoud.sln` also
+builds the WPF project, which only runs on Windows.
 
-Struttura del codice, libreria Swift e pipeline nella
-[documentazione tecnica dell'app](https://aleksattanasio.github.io/K-Loud/tecnica/app/).
+Code structure, Swift library and pipeline in the
+[app technical documentation](https://aleksattanasio.github.io/K-Loud/technical/app/).
 
-## Autori
+## Authors
 
 - **Aleks Attanasio** — [@AleksAttanasio](https://github.com/AleksAttanasio)
