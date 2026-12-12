@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace KLoud.Core.Protocol;
 
-/// <summary>Parser delle righe inviate dal device (vedi docs/tecnica/protocollo.md).</summary>
+/// <summary>Parser delle righe inviate dal device (vedi docs/technical/protocol.it.md).</summary>
 public static class ProtocolParser
 {
     public const int ChannelCount = 4;

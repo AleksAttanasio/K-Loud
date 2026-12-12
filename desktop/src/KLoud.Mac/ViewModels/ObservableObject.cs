@@ -1,6 +1,7 @@
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Input;
+using KLoud.Core.Localization;
 
 namespace KLoud.App.ViewModels;
 
@@ -46,5 +47,21 @@ public sealed class RelayCommand(Action<object?> execute, Func<object?, bool>? c
     public void Execute(object? parameter) => execute(parameter);
 }
 
-/// <summary>Voce di una ComboBox: valore + etichetta mostrata.</summary>
-public sealed record Option<T>(T Value, string Label);
+/// <summary>Voce di una ComboBox: valore + chiave del testo mostrato, aggiornato al cambio di lingua.</summary>
+public sealed class Option<T> : INotifyPropertyChanged
+{
+    public Option(T value, string key)
+    {
+        Value = value;
+        Key = key;
+        Loc.Instance.LanguageChanged += () => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(Label)));
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
+
+    public T Value { get; }
+
+    public string Key { get; }
+
+    public string Label => Loc.Instance[Key];
+}

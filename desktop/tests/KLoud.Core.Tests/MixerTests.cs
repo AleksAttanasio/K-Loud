@@ -23,6 +23,24 @@ public class MixerTests
     }
 
     [Fact]
+    public void Generic_names_follow_the_configured_language()
+    {
+        _config.Channels[0].Target = TargetKind.Microphone;
+        _config.Language = KLoud.Core.Localization.AppLanguage.Italian;
+        var mixer = CreateMixer();
+
+        mixer.Handle(new HelloMessage("1.0.0"), DateTime.UtcNow);
+        Assert.Contains("N1:Microfono", _link.Sent);
+
+        _link.Sent.Clear();
+        var english = _config.Clone();
+        english.Language = KLoud.Core.Localization.AppLanguage.English;
+        mixer.ApplyConfig(english);
+        mixer.Handle(new HelloMessage("1.0.0"), DateTime.UtcNow);
+        Assert.Contains("N1:Microphone", _link.Sent);
+    }
+
+    [Fact]
     public void Hello_resends_config_names_and_volumes()
     {
         _audio.Master = new VolumeState(0.4f, false);

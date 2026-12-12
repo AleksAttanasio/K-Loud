@@ -7,7 +7,7 @@ La versione con Arduino Nano resta documentata in [Arduino Nano + HC-05](nano.md
 > **App desktop:** la C3 ha solo Bluetooth LE, senza il profilo seriale SPP, e
 > Windows non crea una porta COM. Nell'app scegli il trasporto **Bluetooth LE**
 > in *Impostazioni*: si collega da sola al servizio descritto in
-> [protocollo](../tecnica/protocollo.md#trasporto-ble-esp32-c3), senza associazione
+> [protocollo](../technical/protocol.md#trasporto-ble-esp32-c3), senza associazione
 > (vedi [manuale dell'applicazione](../app.md#variante-esp32-c3-bluetooth-le)).
 
 ## Panoramica
@@ -211,14 +211,14 @@ all'indietro, e D2 impedisce che il boost alimenti la porta USB del PC.
 1. **Tara l'MT3608** prima di collegarlo: alimentalo dalla batteria (o 3,7 V da
    alimentatore), misura l'uscita col multimetro e gira il trimmer fino a **5,0 V**.
    Di fabbrica può uscire anche a 20 V e più.
-2. **Carica il firmware** sulla C3 via USB-C, prima di cablarla (vedi [firmware](../tecnica/firmware.md#esp32-c3)).
+2. **Carica il firmware** sulla C3 via USB-C, prima di cablarla (vedi [firmware](../technical/firmware.md#esp32-c3)).
 3. Monta la sezione di alimentazione su millefori e verifica, senza la C3:
    - senza USB e interruttore ON: 5,0 V all'uscita del boost, ~4,7 V dopo D2;
    - con USB: stessi valori, LED di carica del TP4056 acceso;
    - tensione sul punto GPIO4 ≈ metà della tensione di batteria; sul punto GPA4 ≈ 3,0 V con USB e 0 V senza.
 4. Collega la C3 e misura **3,3 V** sul pin 3V3.
 5. Collega TCA9548A, MCP23017 e un OLED alla volta: all'accensione ogni display
-   mostra `K-Loud CHn / Attesa BT...` con l'icona della batteria.
+   mostra `K-Loud CHn / Attesa BT...` (`Waiting for BT` con il firmware in inglese) con l'icona della batteria.
 6. Collega gli encoder, controllando che il "+" vada a **3V3**.
 7. Nell'app desktop scegli il trasporto **Bluetooth LE** e salva: i display passano dalla schermata di attesa ai nomi dei canali.
 

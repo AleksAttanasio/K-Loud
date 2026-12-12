@@ -4,6 +4,7 @@
 #include <Wire.h>
 
 #include "config.h"
+#include "strings.h"
 
 namespace {
 
@@ -73,7 +74,7 @@ void drawChannel(uint8_t ch) {
     snprintf(buf, sizeof(buf), "CH%u", ch + 1);
     sOled.setFont(u8g2_font_6x10_tr);
     sOled.drawStr(128 - sOled.getStrWidth(buf), 10, buf);
-    sOled.drawStr(0, 29, "Attesa BT...");
+    sOled.drawStr(0, 29, STR_WAITING_BT);
     drawBattery(112, 21);
     return;
   }
@@ -81,7 +82,7 @@ void drawChannel(uint8_t ch) {
   // Riga superiore: nome applicazione + percentuale a destra.
   char pct[6];
   if (c.volume == Displays::VOLUME_UNAVAILABLE) strcpy(pct, "--");
-  else if (c.muted) strcpy(pct, "MUTE");
+  else if (c.muted) strcpy(pct, STR_MUTE);
   else snprintf(pct, sizeof(pct), "%d%%", c.volume);
 
   sOled.setFont(u8g2_font_6x10_tr);
@@ -102,7 +103,7 @@ void drawChannel(uint8_t ch) {
   sOled.drawFrame(0, BAR_Y, 128, BAR_H);
   if (c.volume == Displays::VOLUME_UNAVAILABLE) {
     sOled.setFont(u8g2_font_6x10_tr);
-    drawCentered("non attivo", BAR_Y + 11);
+    drawCentered(STR_INACTIVE, BAR_Y + 11);
     return;
   }
   uint8_t w = (uint16_t)c.volume * 124 / 100;

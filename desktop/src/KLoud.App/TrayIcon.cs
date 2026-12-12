@@ -3,6 +3,7 @@ using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Interop;
 using System.Windows.Media.Imaging;
+using KLoud.Core.Localization;
 using ImageSource = System.Windows.Media.ImageSource;
 using Forms = System.Windows.Forms;
 
@@ -18,10 +19,18 @@ public sealed class TrayIcon : IDisposable
         AppIcon = CreateIcon();
 
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("Apri K-Loud", null, (_, _) => OpenRequested?.Invoke());
-        menu.Items.Add("Riconnetti dispositivo", null, (_, _) => ReconnectRequested?.Invoke());
+        var open = menu.Items.Add(string.Empty, null, (_, _) => OpenRequested?.Invoke());
+        var reconnect = menu.Items.Add(string.Empty, null, (_, _) => ReconnectRequested?.Invoke());
         menu.Items.Add(new Forms.ToolStripSeparator());
-        menu.Items.Add("Esci", null, (_, _) => ExitRequested?.Invoke());
+        var exit = menu.Items.Add(string.Empty, null, (_, _) => ExitRequested?.Invoke());
+        void Localize()
+        {
+            open.Text = Loc.Instance["MenuOpen"];
+            reconnect.Text = Loc.Instance["MenuReconnect"];
+            exit.Text = Loc.Instance["MenuExit"];
+        }
+        Localize();
+        Loc.Instance.LanguageChanged += Localize;
 
         _icon = new Forms.NotifyIcon
         {

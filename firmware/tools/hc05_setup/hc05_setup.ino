@@ -45,7 +45,7 @@ void setup() {
 
   Serial.println(F("K-Loud HC-05 setup"));
   for (const char *cmd : kCommands) sendCommand(cmd);
-  Serial.println(F("Fatto. Ora puoi digitare altri comandi AT."));
+  Serial.println(F("Done. You can now type more AT commands."));
 }
 
 void loop() {

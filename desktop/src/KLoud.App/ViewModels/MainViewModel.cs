@@ -5,6 +5,7 @@ using KLoud.App.Behaviors;
 using KLoud.Core.Audio;
 using KLoud.Core.Config;
 using KLoud.Core.Device;
+using KLoud.Core.Localization;
 using KLoud.Core.Mixing;
 using KLoud.Core.Platform;
 using KLoud.Core.Protocol;
@@ -22,7 +23,7 @@ public sealed class MainViewModel : ObservableObject
     private ConnectionState _connectionState = ConnectionState.Disconnected;
     private string? _connectedPort;
     private PowerMessage? _power;
-    private string _statusMessage = string.Empty;
+    private Func<string>? _status;
     private readonly Dictionary<string, AudioAppViewModel> _apps = new(StringComparer.OrdinalIgnoreCase);
     private readonly DispatcherTimer _appsTimer;
     private bool _refreshingApps;
@@ -64,6 +65,7 @@ public sealed class MainViewModel : ObservableObject
 
         LoadFrom(saved);
         RefreshPorts();
+        Loc.Instance.LanguageChanged += OnLanguageChanged;
     }
 
     /// <summary>Testo del tooltip dell'icona nella tray.</summary>
@@ -80,25 +82,31 @@ public sealed class MainViewModel : ObservableObject
 
     public IReadOnlyList<Option<DeviceTransport>> TransportOptions { get; } =
     [
-        new(DeviceTransport.Serial, "Seriale / porta COM (Arduino Nano + HC-05)"),
-        new(DeviceTransport.Ble, "Bluetooth LE (ESP32-C3)"),
+        new(DeviceTransport.Serial, "TransportSerialWindows"),
+        new(DeviceTransport.Ble, "TransportBle"),
+    ];
+
+    public IReadOnlyList<Option<AppLanguage>> LanguageOptions { get; } =
+    [
+        new(AppLanguage.English, "LanguageEnglish"),
+        new(AppLanguage.Italian, "LanguageItalian"),
     ];
 
     public IReadOnlyList<Option<TargetKind>> TargetOptions { get; } =
     [
-        new(TargetKind.Master, "Volume generale"),
-        new(TargetKind.ActiveApplication, "Applicazione attiva"),
-        new(TargetKind.Applications, "App specifiche"),
-        new(TargetKind.Microphone, "Microfono"),
-        new(TargetKind.SystemSounds, "Suoni di sistema"),
+        new(TargetKind.Master, "TargetMaster"),
+        new(TargetKind.ActiveApplication, "TargetActiveApp"),
+        new(TargetKind.Applications, "TargetApps"),
+        new(TargetKind.Microphone, "TargetMicrophone"),
+        new(TargetKind.SystemSounds, "TargetSystemSounds"),
     ];
 
     public IReadOnlyList<Option<LongPressAction>> LongPressOptions { get; } =
     [
-        new(LongPressAction.None, "Nessuna"),
-        new(LongPressAction.MediaPlayPause, "Play / Pausa"),
-        new(LongPressAction.MediaNextTrack, "Traccia successiva"),
-        new(LongPressAction.MediaPreviousTrack, "Traccia precedente"),
+        new(LongPressAction.None, "LongPressNone"),
+        new(LongPressAction.MediaPlayPause, "LongPressPlayPause"),
+        new(LongPressAction.MediaNextTrack, "LongPressNext"),
+        new(LongPressAction.MediaPreviousTrack, "LongPressPrevious"),
     ];
 
     public RelayCommand SaveCommand { get; }
@@ -133,11 +141,9 @@ public sealed class MainViewModel : ObservableObject
         }
     }
 
-    public string PageTitle => SelectedPage == 0 ? "Encoder" : "Impostazioni";
+    public string PageTitle => Loc.Instance[SelectedPage == 0 ? "NavEncoders" : "NavSettings"];
 
-    public string PageSubtitle => SelectedPage == 0
-        ? "Scegli cosa controlla ogni manopola o trascina un'app dal pool"
-        : "Connessione, avvio e risparmio energetico del dispositivo";
+    public string PageSubtitle => Loc.Instance[SelectedPage == 0 ? "PageEncodersSubtitle" : "PageSettingsSubtitle"];
 
     public string ConfigPath => ConfigStore.DefaultPath;
 
@@ -147,24 +153,27 @@ public sealed class MainViewModel : ObservableObject
         private set => SetProperty(ref _isDirty, value);
     }
 
-    public string StatusMessage
+    /// <summary>Ultimo messaggio di stato, ricalcolato nella lingua corrente.</summary>
+    public string StatusMessage => _status?.Invoke() ?? string.Empty;
+
+    private void SetStatus(Func<string>? status)
     {
-        get => _statusMessage;
-        private set => SetProperty(ref _statusMessage, value);
+        _status = status;
+        OnPropertyChanged(nameof(StatusMessage));
     }
 
     public bool IsConnected => _connectionState == ConnectionState.Connected;
 
     public string ConnectionText => _connectionState switch
     {
-        ConnectionState.Connected => $"Connesso ({_connectedPort})",
-        ConnectionState.Connecting => "Ricerca del dispositivo...",
-        _ => "Non connesso",
+        ConnectionState.Connected => Loc.Instance.Format("StatusConnected", _connectedPort),
+        ConnectionState.Connecting => Loc.Instance["StatusConnecting"],
+        _ => Loc.Instance["StatusDisconnected"],
     };
 
     public string BatteryText => _power is not { } p || !IsConnected
         ? string.Empty
-        : p.Usb ? $"Batteria {p.Percent}% · in carica" : $"Batteria {p.Percent}%";
+        : Loc.Instance.Format(p.Usb ? "StatusBatteryCharging" : "StatusBattery", p.Percent);
 
     public string TrayText
     {
@@ -290,7 +299,7 @@ public sealed class MainViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or IOException)
         {
-            StatusMessage = "Impossibile aggiornare l'avvio automatico: " + ex.Message;
+            SetStatus(() => Loc.Instance.Format("StatusAutoStartError", ex.Message));
             return;
         }
 
@@ -300,13 +309,14 @@ public sealed class MainViewModel : ObservableObject
         _connection.Configure(config);
 
         LoadFrom(config);
-        StatusMessage = $"Configurazione salvata alle {DateTime.Now:HH:mm:ss}";
+        var savedAt = DateTime.Now;
+        SetStatus(() => Loc.Instance.Format("StatusSaved", savedAt));
     }
 
     private void Revert()
     {
         LoadFrom(_saved);
-        StatusMessage = "Modifiche annullate";
+        SetStatus(() => Loc.Instance["StatusReverted"]);
     }
 
     private void RefreshPorts()
@@ -327,7 +337,7 @@ public sealed class MainViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            StatusMessage = "Errore nel salvataggio: " + ex.Message;
+            SetStatus(() => Loc.Instance.Format("StatusSaveError", ex.Message));
             return false;
         }
     }
@@ -351,7 +361,7 @@ public sealed class MainViewModel : ObservableObject
     {
         if (_loading) return;
         IsDirty = true;
-        StatusMessage = "Modifiche non salvate";
+        SetStatus(() => Loc.Instance["StatusUnsaved"]);
     }
 
     private void NotifyStatus()
@@ -360,5 +370,13 @@ public sealed class MainViewModel : ObservableObject
         OnPropertyChanged(nameof(ConnectionText));
         OnPropertyChanged(nameof(BatteryText));
         TrayTextChanged?.Invoke(TrayText);
+    }
+
+    private void OnLanguageChanged()
+    {
+        OnPropertyChanged(nameof(PageTitle));
+        OnPropertyChanged(nameof(PageSubtitle));
+        OnPropertyChanged(nameof(StatusMessage));
+        NotifyStatus();
     }
 }
