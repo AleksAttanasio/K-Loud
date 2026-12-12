@@ -2,6 +2,7 @@
 
 [![Documentazione](https://img.shields.io/badge/docs-documentazione-ff6b00?style=for-the-badge&logo=materialformkdocs&logoColor=white)](https://aleksattanasio.github.io/K-Loud/)
 [![Scarica l'app](https://img.shields.io/github/v/release/AleksAttanasio/K-Loud?filter=app-v*&style=for-the-badge&label=app%20windows%20%7C%20macos&color=1f1f1f&logoColor=white)](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+[![Build e release dell'app](https://img.shields.io/github/actions/workflow/status/AleksAttanasio/K-Loud/release-app.yml?style=for-the-badge&label=build%20app&logo=githubactions&logoColor=white)](https://github.com/AleksAttanasio/K-Loud/actions/workflows/release-app.yml)
 
 Un mixer di volume Bluetooth a 4 canali per Windows e macOS. Ogni canale ha una manopola e un display OLED che mostra
 l'applicazione controllata e il suo volume; un'app nella tray (o nella barra dei menu) decide cosa controlla ogni manopola: volume
@@ -91,14 +92,6 @@ mkdocs serve
 | [`hardware/pcb/`](hardware/pcb) | Progetto KiCad 10 (schema e PCB) |
 | [`hardware/enclosure/`](hardware/enclosure) | Scocca: script FreeCAD parametrico, STEP e STL |
 
-App desktop ([.NET SDK 10](https://dotnet.microsoft.com/download)):
-
-```bash
-dotnet build desktop/KLoud.sln
-dotnet test desktop/KLoud.sln
-dotnet publish desktop/src/KLoud.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
-```
-
 Firmware con [arduino-cli](https://arduino.github.io/arduino-cli/):
 
 ```bash
@@ -108,8 +101,62 @@ arduino-cli compile --fqbn arduino:avr:nano firmware/K-Loud
 arduino-cli compile --fqbn esp32:esp32:esp32c3:CDCOnBoot=cdc firmware/K-Loud-ESP32C3
 ```
 
-Un tag `app-vX.Y.Z` pubblica l'eseguibile in una release GitHub. Dettagli su build, flash e test nella
+Dettagli su flash e test del firmware nella
 [documentazione tecnica](https://aleksattanasio.github.io/K-Loud/tecnica/firmware/).
+
+## Compilare l'app
+
+Le build ufficiali le produce la pipeline [`release-app.yml`](.github/workflows/release-app.yml): parte al push
+di un tag `app-vX.Y.Z` (o a mano da *Actions → Release app → Run workflow*), esegue i test e pubblica nella
+[release](https://github.com/AleksAttanasio/K-Loud/releases/latest) tre file:
+
+| Sistema | Runner | File |
+|---|---|---|
+| Windows 10 2004+ / 11 | `windows-latest` | `K-Loud-X.Y.Z-win-x64.exe` (eseguibile singolo, nessuna installazione) |
+| macOS 14.2+, Apple Silicon | `macos-15` | `K-Loud-X.Y.Z-osx-arm64.dmg` |
+| macOS 14.2+, Intel | `macos-15` (cross-compilato) | `K-Loud-X.Y.Z-osx-x64.dmg` |
+
+```bash
+git tag app-v1.1.0
+git push origin app-v1.1.0
+```
+
+Solo l'ultima release conserva i binari; per una versione precedente si compila il sorgente come sotto.
+I `.dmg` sono firmati ad-hoc e non notarizzati: al primo avvio vedi il
+[manuale](https://aleksattanasio.github.io/K-Loud/app/#macos).
+
+### Windows
+
+Requisiti: Windows 10 2004 o successivo e il [.NET SDK 10](https://dotnet.microsoft.com/download).
+
+```bash
+dotnet test desktop/KLoud.sln
+dotnet run --project desktop/src/KLoud.App
+```
+
+Eseguibile singolo, come quello delle release (risultato in `publish/K-Loud.exe`):
+
+```bash
+dotnet publish desktop/src/KLoud.App -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish
+```
+
+### macOS
+
+Requisiti: macOS 14.2 o successivo, [.NET SDK 10](https://dotnet.microsoft.com/download) e Xcode 16 (o i
+Command Line Tools, `xcode-select --install`) per la libreria Swift.
+
+```bash
+dotnet test desktop/tests/KLoud.Core.Tests -f net10.0
+desktop/packaging/macos/build-macos.sh osx-arm64 1.1.0
+```
+
+Lo script compila la libreria nativa Swift, pubblica l'app Avalonia, assembla `K-Loud.app`, la firma ad-hoc e crea
+`dist/K-Loud-1.1.0-osx-arm64.dmg` (il bundle resta in `desktop/artifacts/macos-osx-arm64/K-Loud.app`). Per i Mac
+Intel usa `osx-x64`: funziona anche da un Mac Apple Silicon. Su macOS `dotnet build desktop/KLoud.sln` compila
+anche il progetto WPF, che però si esegue solo su Windows.
+
+Struttura del codice, libreria Swift e pipeline nella
+[documentazione tecnica dell'app](https://aleksattanasio.github.io/K-Loud/tecnica/app/).
 
 ## Autori
 
