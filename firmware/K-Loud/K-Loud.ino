@@ -7,6 +7,7 @@
 // Librerie richieste: U8g2, AltSoftSerial.
 
 #include "config.h"
+#include "strings.h"
 #include "displays.h"
 #include "encoders.h"
 #include "power.h"
@@ -76,7 +77,7 @@ void enterDeepSleep() {
 
 void handleCriticalBattery() {
   wake();
-  Displays::showMessage("Batteria scarica", "Collega l'USB");
+  Displays::showMessage(STR_LOW_BATTERY, STR_PLUG_USB);
   Displays::flush();
   delay(LOW_BATTERY_MSG_MS);
   Displays::clearMessage();

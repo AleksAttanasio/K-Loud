@@ -5,6 +5,18 @@
 
 #define FW_VERSION "1.0.0-c3"
 
+// ---------------------------------------------------------------------------
+// Display language / Lingua dei display
+//   KLOUD_LANG_EN = English (default), KLOUD_LANG_IT = Italiano.
+// Arduino IDE: change the #define below. arduino-cli: add
+//   --build-property "build.extra_flags=-DKLOUD_LANG=2"   (2 = Italiano)
+// ---------------------------------------------------------------------------
+#define KLOUD_LANG_EN 1
+#define KLOUD_LANG_IT 2
+#ifndef KLOUD_LANG
+#define KLOUD_LANG KLOUD_LANG_EN
+#endif
+
 constexpr uint8_t NUM_CHANNELS = 4;
 
 // ---------------------------------------------------------------------------

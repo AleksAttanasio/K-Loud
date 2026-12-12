@@ -10,6 +10,7 @@
 #include <esp_sleep.h>
 
 #include "config.h"
+#include "strings.h"
 #include "displays.h"
 #include "encoders.h"
 #include "expander.h"
@@ -63,7 +64,7 @@ void reportPower() {
 
 void handleCriticalBattery() {
   wake();
-  Displays::showMessage("Batteria scarica", "Collega l'USB");
+  Displays::showMessage(STR_LOW_BATTERY, STR_PLUG_USB);
   Displays::flush();
   delay(LOW_BATTERY_MSG_MS);
   Displays::clearMessage();
