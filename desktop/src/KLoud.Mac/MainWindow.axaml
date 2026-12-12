@@ -6,6 +6,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:KLoud.App.ViewModels"
         xmlns:b="using:KLoud.App.Behaviors"
+        xmlns:chrome="using:Avalonia.Controls.Chrome"
         x:Class="KLoud.App.MainWindow"
         Title="K-Loud" Width="1240" Height="820" MinWidth="980" MinHeight="640"
         WindowStartupLocation="CenterScreen"
@@ -60,7 +61,7 @@
         <!-- Tile di un'app nel pool. -->
         <DataTemplate x:Key="PoolAppTile">
             <Border Classes="tile" Width="92" Padding="6,12,6,10" Margin="0,0,6,0" CornerRadius="12"
-                    Background="Transparent" Cursor="Hand" ToolTip.Tip="{Binding ToolTipText}"
+                    Cursor="Hand" ToolTip.Tip="{Binding ToolTipText}"
                     b:AppDragDrop.App="{Binding}">
                 <StackPanel>
                     <ContentControl Content="{Binding}" ContentTemplate="{StaticResource AppGlyph}" HorizontalAlignment="Center" />
@@ -105,8 +106,8 @@
 
                     <TextBlock Text="Applicazioni" Classes="fieldLabel" />
                     <Grid MinHeight="104">
-                        <Rectangle Classes="zone" RadiusX="12" RadiusY="12" Stroke="{StaticResource ControlBorder}"
-                                   StrokeThickness="1.5" StrokeDashArray="4,3" Fill="Transparent" />
+                        <Rectangle Classes="zone" RadiusX="12" RadiusY="12"
+                                   StrokeThickness="1.5" StrokeDashArray="4,3" />
                         <ItemsControl ItemsSource="{Binding AssignedApps}" ItemTemplate="{StaticResource AssignedAppChip}"
                                       Margin="6,4" IsVisible="{Binding HasAssignedApps}">
                             <ItemsControl.ItemsPanel>
@@ -117,9 +118,8 @@
                         </ItemsControl>
                         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="12"
                                     IsVisible="{Binding !HasAssignedApps}">
-                            <Path Classes="icon hintIcon" Data="{StaticResource IconDrop}"
-                                  Stroke="{StaticResource TextMuted}" HorizontalAlignment="Center" />
-                            <TextBlock Classes="hintText" Foreground="{StaticResource TextMuted}"
+                            <Path Classes="icon hintIcon" Data="{StaticResource IconDrop}" HorizontalAlignment="Center" />
+                            <TextBlock Classes="hintText"
                                        FontSize="12" Margin="0,8,0,0" HorizontalAlignment="Center" TextAlignment="Center"
                                        TextWrapping="Wrap" />
                         </StackPanel>
@@ -165,6 +165,11 @@
         <Style Selector="Grid.chip.notrunning">
             <Setter Property="Opacity" Value="0.5" />
         </Style>
+        <!-- In Avalonia un valore scritto sull'elemento vince sugli stili (in WPF i trigger del
+             template lo sovrascrivono): i valori che cambiano con hover/drag stanno quindi qui. -->
+        <Style Selector="Border.tile">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
         <Style Selector="Border.tile:pointerover">
             <Setter Property="Background" Value="{StaticResource SurfaceBg}" />
         </Style>
@@ -175,6 +180,16 @@
         </Style>
 
         <!-- Zona di rilascio delle app di un encoder. -->
+        <Style Selector="Rectangle.zone">
+            <Setter Property="Stroke" Value="{StaticResource ControlBorder}" />
+            <Setter Property="Fill" Value="Transparent" />
+        </Style>
+        <Style Selector="Path.hintIcon">
+            <Setter Property="Stroke" Value="{StaticResource TextMuted}" />
+        </Style>
+        <Style Selector="TextBlock.hintText">
+            <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
+        </Style>
         <Style Selector="Border.encoder TextBlock.hintText">
             <Setter Property="Text" Value="Trascina qui un'app per controllarla" />
         </Style>
@@ -472,5 +487,11 @@
                 </ScrollViewer>
             </Grid>
         </DockPanel>
+
+        <!-- Fascia della barra del titolo: sopra a tutto, trasparente. Con il ruolo TitleBar
+             macOS la tratta come la sua barra del titolo (trascinamento, doppio click).
+             Sidebar e intestazione partono a 36 px, quindi non copre nessun controllo. -->
+        <Border Grid.ColumnSpan="2" Height="28" VerticalAlignment="Top" Background="Transparent"
+                chrome:WindowDecorationProperties.ElementRole="TitleBar" />
     </Grid>
 </Window>

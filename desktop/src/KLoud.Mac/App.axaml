@@ -3,6 +3,19 @@
              x:Class="KLoud.App.App"
              Name="K-Loud"
              RequestedThemeVariant="Dark">
+    <!-- Menu dell'app nella barra dei menu di macOS. Va dichiarato qui: impostato da codice
+         dopo l'avvio, Avalonia mostrerebbe il suo menu predefinito ("About Avalonia"). -->
+    <NativeMenu.Menu>
+        <NativeMenu>
+            <NativeMenuItem Header="Apri K-Loud" Click="OnOpenClick" />
+            <NativeMenuItem Header="Riconnetti dispositivo" Click="OnReconnectClick" />
+            <NativeMenuItemSeparator />
+            <NativeMenuItem Header="Nascondi K-Loud" Gesture="Cmd+H" Click="OnHideClick" />
+            <NativeMenuItem Header="Chiudi finestra" Gesture="Cmd+W" Click="OnHideClick" />
+            <NativeMenuItemSeparator />
+            <NativeMenuItem Header="Esci da K-Loud" Gesture="Cmd+Q" Click="OnQuitClick" />
+        </NativeMenu>
+    </NativeMenu.Menu>
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>

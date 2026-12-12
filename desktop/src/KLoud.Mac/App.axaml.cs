@@ -87,7 +87,6 @@ public partial class App : Application
         {
             if (_tray != null) _tray.ToolTipText = text;
         };
-        CreateAppMenu();
 
         _window = new MainWindow { DataContext = vm };
         _window.Closing += (_, args) =>
@@ -140,21 +139,14 @@ public partial class App : Application
         TrayIcon.SetIcons(this, [_tray]);
     }
 
-    /// <summary>Menu dell'applicazione nella barra dei menu di macOS.</summary>
-    private void CreateAppMenu()
-    {
-        var menu = new NativeMenu();
-        menu.Add(MenuItem("Apri K-Loud", ShowMainWindow));
-        menu.Add(MenuItem("Riconnetti dispositivo", () => _connection?.Reconnect()));
-        menu.Add(new NativeMenuItemSeparator());
-        var close = MenuItem("Chiudi finestra", HideMainWindow);
-        close.Gesture = new KeyGesture(Key.W, KeyModifiers.Meta);
-        menu.Add(close);
-        var quit = MenuItem("Esci da K-Loud", ExitApplication);
-        quit.Gesture = new KeyGesture(Key.Q, KeyModifiers.Meta);
-        menu.Add(quit);
-        NativeMenu.SetMenu(this, menu);
-    }
+    // Voci del menu dell'app (App.axaml).
+    private void OnOpenClick(object? sender, EventArgs e) => ShowMainWindow();
+
+    private void OnReconnectClick(object? sender, EventArgs e) => _connection?.Reconnect();
+
+    private void OnHideClick(object? sender, EventArgs e) => HideMainWindow();
+
+    private void OnQuitClick(object? sender, EventArgs e) => ExitApplication();
 
     private static NativeMenuItem MenuItem(string header, Action action)
     {
