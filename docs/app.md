@@ -14,8 +14,12 @@ Impostazioni:
 
 ## Installazione
 
-L'app è un unico eseguibile, `K-Loud.exe`, che non richiede installazione né il
-runtime .NET. Si ottiene compilando i sorgenti (vedi
+L'app è un unico eseguibile per Windows 10 2004 o successivo, che non richiede
+installazione né il runtime .NET. Scaricalo dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+(`K-Loud-X.Y.Z-win-x64.exe`) e rinominalo pure in `K-Loud.exe`.
+
+Solo l'ultima release contiene l'eseguibile: le versioni precedenti si
+ottengono compilando l'archivio sorgente allegato alla loro release (vedi
 [compilazione](tecnica/app.md#compilazione)).
 
 1. Copia `K-Loud.exe` in una cartella stabile, ad esempio `%LOCALAPPDATA%\K-Loud`.

@@ -36,6 +36,39 @@ dotnet publish desktop/src/KLoud.App -c Release -r win-x64 --self-contained -p:P
 
 Il risultato è `publish/K-Loud.exe` (vedi [installazione](../app.md#installazione)).
 
+## Release
+
+Le release dell'app sono automatiche, con il workflow
+[`release-app.yml`](https://github.com/AleksAttanasio/K-Loud/blob/develop/.github/workflows/release-app.yml).
+Si avvia con un tag `app-vX.Y.Z` (i tag `vX.Y.Z` senza prefisso sono le
+versioni della PCB):
+
+```bash
+git tag app-v1.0.0
+```
+```bash
+git push origin app-v1.0.0
+```
+
+Il workflow:
+
+1. esegue i test e il `dotnet publish` single-file qui sopra, con la versione
+   presa dal tag (`-p:Version=X.Y.Z`, `<Version>` nel csproj vale solo per le
+   build locali);
+2. crea la release `K-Loud X.Y.Z` con `K-Loud-X.Y.Z-win-x64.exe` e la segna come
+   *Latest*;
+3. toglie gli eseguibili dalle release `app-v*` precedenti, aggiungendo una nota:
+   lì restano solo gli archivi del sorgente.
+
+Si rifiuta di pubblicare un tag più basso dell'ultimo `app-v*` esistente, per
+non lasciare l'ultima versione senza binari. Per ripubblicare un tag esistente
+c'è l'avvio manuale (*Actions → Release app → Run workflow*).
+
+Per ora la release è solo per Windows: l'app usa WPF e API di Windows (Core
+Audio, Bluetooth LE WinRT), quindi una versione macOS richiede prima un porting.
+La matrice del job `build` è già predisposta per aggiungere `osx-x64` e
+`osx-arm64` con i relativi `.dmg`.
+
 ## Architettura
 
 ```mermaid
