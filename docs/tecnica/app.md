@@ -1,18 +1,35 @@
 # Documentazione tecnica dell'applicazione
 
 Sorgenti in [`desktop/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/desktop):
-app WPF in C# per **.NET 10** (`net10.0-windows10.0.19041.0`, quindi Windows 10
-2004 o successivo). Per l'uso vedi il [manuale dell'applicazione](../app.md).
+C# per **.NET 10**: app WPF per Windows (`net10.0-windows10.0.19041.0`, quindi
+Windows 10 2004 o successivo) e app Avalonia per macOS 14.2+ (`net10.0`, Intel e
+Apple Silicon) con la stessa UI. Per l'uso vedi il [manuale dell'applicazione](../app.md).
 
 | Progetto | Contenuto |
 |---|---|
 | `src/KLoud.Core` | Logica senza UI: protocollo, trasporti, audio, mixer, configurazione, integrazione con Windows |
 | `src/KLoud.App` | UI WPF (MVVM), icona nella tray, istanza singola. Produce `K-Loud.exe` |
+| `src/KLoud.Mac` | UI Avalonia per macOS: stessa finestra e stesso tema, barra dei menu, istanza singola. Riusa `ChannelViewModel` e `SettingsViewModel` di `KLoud.App` |
+| `src/KLoud.Platform.Mac` | Implementazioni macOS delle interfacce di `KLoud.Core` (audio, BLE, foreground, tasti multimediali, avvio automatico) via P/Invoke |
+| `native/KLoudMacNative` | Libreria Swift (`libKLoudMacNative.dylib`) con API C: Core Audio, process tap, CoreBluetooth, AppKit |
+| `packaging/macos` | `Info.plist`, entitlements, icona e `build-macos.sh` per `.app` e `.dmg` |
 | `tests/KLoud.Core.Tests` | Test xUnit di `KLoud.Core` |
 
-Dipendenze NuGet: **NAudio.Wasapi** (Core Audio API), **System.IO.Ports**
-(seriale); il trasporto BLE usa le API WinRT `Windows.Devices.Bluetooth`
-incluse nel target framework.
+`KLoud.Core` e i test sono multi-target (`net10.0-windows10.0.19041.0;net10.0`):
+sul target `net10.0` mancano solo le implementazioni Windows (Core Audio
+NAudio, BLE WinRT, Win32), escluse dal csproj.
+
+Dipendenze NuGet: **NAudio.Wasapi** (Core Audio API, solo Windows),
+**System.IO.Ports** (seriale), **Avalonia** (solo macOS); il trasporto BLE su
+Windows usa le API WinRT `Windows.Devices.Bluetooth` incluse nel target
+framework.
+
+Su macOS la libreria Swift regola il volume delle singole app con un *process
+tap* di Core Audio (macOS 14.2+): per ogni app con volume diverso da 100% o muta
+crea un tap che silenzia l'audio originale e un aggregate device privato che lo
+riproduce sull'uscita con il guadagno richiesto. Le app sono raggruppate per
+bundle `.app` (il nome è il `CFBundleExecutable` in minuscolo, come il nome del
+processo su Windows), quindi la configurazione ha lo stesso formato.
 
 ## Compilazione
 
@@ -36,6 +53,23 @@ dotnet publish desktop/src/KLoud.App -c Release -r win-x64 --self-contained -p:P
 
 Il risultato è `publish/K-Loud.exe` (vedi [installazione](../app.md#installazione)).
 
+### macOS
+
+Requisiti: .NET SDK 10 e Xcode 16 (o i Command Line Tools con Swift 5.9+), su un
+Mac con macOS 14.2 o successivo. Su macOS `dotnet build desktop/KLoud.sln`
+compila anche l'app WPF (`EnableWindowsTargeting` in `Directory.Build.props`),
+ma la esegue solo Windows.
+
+```bash
+desktop/packaging/macos/build-macos.sh osx-arm64 1.0.0
+```
+
+Lo script compila la libreria Swift per l'architettura richiesta (`osx-arm64` o
+`osx-x64`, anche in cross-compilazione), pubblica `KLoud.Mac` single-file
+self-contained, assembla `K-Loud.app`, la firma ad-hoc con hardened runtime ed
+entitlements e crea `dist/K-Loud-1.0.0-osx-arm64.dmg`. I file intermedi vanno
+in `desktop/artifacts/`.
+
 ## Release
 
 Le release dell'app sono automatiche, con il workflow
@@ -52,11 +86,12 @@ git push origin app-v1.0.0
 
 Il workflow:
 
-1. esegue i test e il `dotnet publish` single-file qui sopra, con la versione
-   presa dal tag (`-p:Version=X.Y.Z`, `<Version>` nel csproj vale solo per le
-   build locali);
-2. crea la release `K-Loud X.Y.Z` con `K-Loud-X.Y.Z-win-x64.exe` e la segna come
-   *Latest*;
+1. compila in parallelo tre artefatti, con la versione presa dal tag
+   (`-p:Version=X.Y.Z`, `<Version>` nel csproj vale solo per le build locali):
+    - `windows-latest`: test e `dotnet publish` single-file → `K-Loud-X.Y.Z-win-x64.exe`;
+    - `macos-15`: test (`net10.0`) e `build-macos.sh osx-arm64` → `K-Loud-X.Y.Z-osx-arm64.dmg`;
+    - `macos-15`: test e `build-macos.sh osx-x64` (cross-compilato) → `K-Loud-X.Y.Z-osx-x64.dmg`;
+2. crea la release `K-Loud X.Y.Z` con i tre file e la segna come *Latest*;
 3. toglie gli eseguibili dalle release `app-v*` precedenti, aggiungendo una nota:
    lì restano solo gli archivi del sorgente.
 
@@ -64,10 +99,8 @@ Si rifiuta di pubblicare un tag più basso dell'ultimo `app-v*` esistente, per
 non lasciare l'ultima versione senza binari. Per ripubblicare un tag esistente
 c'è l'avvio manuale (*Actions → Release app → Run workflow*).
 
-Per ora la release è solo per Windows: l'app usa WPF e API di Windows (Core
-Audio, Bluetooth LE WinRT), quindi una versione macOS richiede prima un porting.
-La matrice del job `build` è già predisposta per aggiungere `osx-x64` e
-`osx-arm64` con i relativi `.dmg`.
+I `.dmg` sono firmati ad-hoc e non notarizzati: al primo avvio macOS chiede
+conferma (vedi [installazione su macOS](../app.md#macos)).
 
 ## Architettura
 
@@ -203,6 +236,7 @@ dotnet test desktop/KLoud.sln
 | `MixerTests` | Applicazione di encoder e pulsanti, sincronizzazione col device |
 | `VolumeMathTests` | Passo, accelerazione, inversione, limiti |
 | `ConfigTests` | Normalizzazione e salvataggio della configurazione |
+| `SerialPortNamesTests` | Filtro e ordinamento delle porte `/dev/cu.*` su macOS |
 
 `Mixer` dipende solo da interfacce (`IAudioBackend`, `IForegroundTracker`,
 `IMediaKeys`, `IDeviceLink`), quindi i test usano implementazioni finte senza
