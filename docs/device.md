@@ -4,6 +4,8 @@ This page describes how to use K-Loud once it is built and programmed. The
 behaviour is the same for every variant; the few differences of the ESP32-C3
 version are pointed out.
 
+![K-Loud seen from above: the four displays and, below them, knobs 1 to 4 from left to right](images/scocca/02_dall_alto.png){ data-gallery="device" }
+
 ## Controls
 
 | Element | Function |
@@ -17,6 +19,8 @@ version are pointed out.
 The volume step for each detent, acceleration on fast turns and the direction
 are set for each knob in the app (see [Encoders page](app.md#encoders-page)).
 
+![K-Loud enclosure: the switch and the USB-C of the charger are on the right side](images/scocca/01_assemblato.png){ data-gallery="device" }
+
 ## Displays
 
 Each channel has its own OLED display. The texts below are those of the
@@ -25,10 +29,13 @@ they read *Attesa BT...*, *non attivo*, *Batteria scarica / Collega l'USB*.
 
 **Waiting for the computer** — at power-on and when the Bluetooth link drops:
 
-```
-K-Loud              CH1
-Waiting for BT      [▮▮▯]
-```
+<div class="grid" markdown>
+
+![Waiting screen: K-Loud, CH1, Waiting for BT and the battery icon](images/display/en/waiting.svg){ data-gallery="display" }
+
+![Waiting screen with USB connected: the battery icon shows a +](images/display/en/waiting-usb.svg){ data-gallery="display" }
+
+</div>
 
 At the bottom right is the battery icon, filled in proportion to the charge;
 with USB connected it shows a **+** (charging).
@@ -36,15 +43,17 @@ with USB connected it shows a **+** (charging).
 **Connected** — at the top the application name (or the custom name chosen in
 the app, max 16 characters), the volume on the right; below it a bar:
 
-| Indication | Meaning |
-|---|---|
-| `65%` and bar filled up to the level | Current volume |
-| `MUTE` and dashed bar | Channel muted: the bar shows the level that comes back on unmute |
-| `--` and the word *inactive* | The target isn't available (e.g. assigned application not running) |
-| `---` instead of the name | The computer hasn't sent the channel name yet |
+| Display | Indication | Meaning |
+|---|---|---|
+| ![Spotify 65%](images/display/en/volume.svg){ .kl-oled } | `65%` and bar filled up to the level | Current volume |
+| ![Discord MUTE](images/display/en/mute.svg){ .kl-oled } | `MUTE` and dashed bar | Channel muted: the bar shows the level that comes back on unmute |
+| ![Spotify inactive](images/display/en/inactive.svg){ .kl-oled } | `--` and the word *inactive* | The target isn't available (e.g. assigned application not running) |
+| ![Name not received yet](images/display/en/no-name.svg){ .kl-oled } | `---` instead of the name | The computer hasn't sent the channel name yet |
 
 **Low battery** — below 3.4 V without USB, `Low battery / Plug in USB` appears
 for 3 seconds, then the device goes into deep sleep.
+
+![Low battery / Plug in USB](images/display/en/low-battery.svg){ .kl-oled data-gallery="display" }
 
 ## Connecting to the computer
 
