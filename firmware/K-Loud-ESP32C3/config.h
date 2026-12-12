@@ -9,7 +9,7 @@
 // Display language / Lingua dei display
 //   KLOUD_LANG_EN = English (default), KLOUD_LANG_IT = Italiano.
 // Arduino IDE: change the #define below. arduino-cli: add
-//   --build-property "build.extra_flags=-DKLOUD_LANG=2"   (2 = Italiano)
+//   --build-property "compiler.cpp.extra_flags=-DKLOUD_LANG=2"   (2 = Italiano)
 // ---------------------------------------------------------------------------
 #define KLOUD_LANG_EN 1
 #define KLOUD_LANG_IT 2
@@ -56,7 +56,7 @@ constexpr uint16_t BAT_MISSING_MV  = 2500; // sotto: lettura non valida, ignorat
 
 // ---------------------------------------------------------------------------
 // Bluetooth Low Energy: servizio "Nordic UART" (NUS), righe di testo come
-// nella versione con HC-05 (vedi docs/tecnica/protocollo.md).
+// nella versione con HC-05 (vedi docs/technical/protocol.it.md).
 // ---------------------------------------------------------------------------
 #define BLE_DEVICE_NAME "K-Loud"
 #define NUS_SERVICE_UUID "6E400001-B5A3-F393-E0A9-E50E24DCCA9E"

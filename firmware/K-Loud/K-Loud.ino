@@ -2,7 +2,7 @@
 //
 // Hardware: Arduino Nano, 4 encoder KY-040, 4 OLED SSD1306 128x32 dietro un
 // TCA9548A, HC-05 su AltSoftSerial, LiPo 1S + TP4056 + boost a 5 V.
-// Vedi docs/assemblaggio/nano.md per il cablaggio e docs/tecnica/protocollo.md per il protocollo.
+// Vedi docs/assembly/nano.it.md per il cablaggio e docs/technical/protocol.it.md per il protocollo.
 //
 // Librerie richieste: U8g2, AltSoftSerial.
 

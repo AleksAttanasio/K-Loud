@@ -9,7 +9,7 @@
 // Display language / Lingua dei display
 //   KLOUD_LANG_EN = English (default), KLOUD_LANG_IT = Italiano.
 // Arduino IDE: change the #define below. arduino-cli: add
-//   --build-property "build.extra_flags=-DKLOUD_LANG=2"   (2 = Italiano)
+//   --build-property "compiler.cpp.extra_flags=-DKLOUD_LANG=2"   (2 = Italiano)
 // ---------------------------------------------------------------------------
 #define KLOUD_LANG_EN 1
 #define KLOUD_LANG_IT 2
