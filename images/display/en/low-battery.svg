@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 44" width="560" height="176" role="img" aria-label="Low battery / Plug in USB">
+<rect width="140" height="44" rx="4" fill="#05070a"/>
+<g transform="translate(6 6)" fill="#dff1ff" shape-rendering="crispEdges">
+<text x="64.0" y="13" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-weight="700" font-size="12" text-anchor="middle">Low battery</text>
+<text x="64.0" y="29" font-family="DejaVu Sans Mono, Menlo, Consolas, monospace" font-size="10" text-anchor="middle">Plug in USB</text>
+</g>
+</svg>

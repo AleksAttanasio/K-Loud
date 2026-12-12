@@ -1,0 +1,1411 @@
+
+<!doctype html>
+<html lang="it" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Mixer di volume Bluetooth a 4 canali con app per Windows e macOS">
+      
+      
+        <meta name="author" content="Aleks Attanasio">
+      
+      
+        <link rel="canonical" href="https://aleksattanasio.github.io/K-Loud/it/device/">
+      
+      
+        <link rel="prev" href="../assembly/enclosure/">
+      
+      
+        <link rel="next" href="../how-it-works/">
+      
+      
+        
+          <link rel="alternate" href="../../device/" hreflang="en">
+        
+          <link rel="alternate" href="./" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Dispositivo - K-Loud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/k-loud.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script id="kl-i18n" type="application/json">{"pcb3d": {"components": "Componenti", "error": "Impossibile caricare il modello 3D", "front": "Di fronte", "fullscreen": "Schermo intero", "iso": "Prospettiva", "load": "Carica il modello 3D (circa 6 MB)", "loading": "Caricamento del modello\u2026", "modules": "Moduli", "top": "Dall\u0027alto"}, "zoom": {"actual": "Dimensione reale", "close": "Chiudi", "fit": "Adatta alla finestra", "in": "Ingrandisci", "next": "Immagine successiva", "out": "Riduci", "prev": "Immagine precedente"}}</script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#manuale-del-dispositivo" class="md-skip">
+          Vai al contenuto
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Intestazione">
+    <a href="../" title="K-Loud" class="md-header__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            K-Loud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Dispositivo
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Seleziona la lingua">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="../../device/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Cerca" placeholder="Cerca" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Cerca">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Cancella" aria-label="Cancella" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inizializza la ricerca
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AleksAttanasio/K-Loud" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../assembly/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Assemblaggio
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Dispositivo
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../how-it-works/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Come funziona
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../app/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Applicazione
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../technical/firmware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Documentazione tecnica
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigazione" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../" title="K-Loud" class="md-nav__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    K-Loud
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AleksAttanasio/K-Loud" title="Apri repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../assembly/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assemblaggio
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assemblaggio
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Circuito stampato (PCB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Arduino Nano cablato
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/esp32c3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESP32-C3 SuperMini
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/enclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scocca stampata in 3D
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivo
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dispositivo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#comandi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collegamento-al-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collegamento al PC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risparmio-energetico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risparmio energetico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batteria-e-ricarica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batteria e ricarica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problemi-comuni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problemi comuni
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Come funziona
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applicazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Documentazione tecnica
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Documentazione tecnica
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical/firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocollo
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical/app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Applicazione
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Indice">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Indice
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#comandi" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Comandi
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#display" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#collegamento-al-pc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Collegamento al PC
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#risparmio-energetico" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Risparmio energetico
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#batteria-e-ricarica" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Batteria e ricarica
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problemi-comuni" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problemi comuni
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="manuale-del-dispositivo">Manuale del dispositivo<a class="headerlink" href="#manuale-del-dispositivo" title="Permanent link">&para;</a></h1>
+<p>Questa pagina descrive come si usa K-Loud una volta montato e programmato. Il
+comportamento è lo stesso per tutte le varianti; le poche differenze della
+versione ESP32-C3 sono segnalate.</p>
+<p><img alt="K-Loud visto dall'alto: i quattro display e, sotto, le manopole da 1 a 4 da sinistra a destra" data-gallery="device" src="../../images/scocca/02_dall_alto.png" /></p>
+<h2 id="comandi">Comandi<a class="headerlink" href="#comandi" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Funzione</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Manopole 1–4</strong> (da sinistra a destra)</td>
+<td>Ruotando regolano il volume di ciò che è assegnato al canale nell'app</td>
+</tr>
+<tr>
+<td><strong>Pressione breve</strong> di una manopola</td>
+<td>Mute / unmute del canale</td>
+</tr>
+<tr>
+<td><strong>Pressione lunga</strong> (≥ 0,6 s)</td>
+<td>Azione scelta nell'app: Play/Pausa (default), traccia successiva, traccia precedente o nessuna</td>
+</tr>
+<tr>
+<td><strong>Interruttore</strong></td>
+<td>Accende e spegne il dispositivo. Da spento la batteria si ricarica comunque se l'USB è collegato</td>
+</tr>
+<tr>
+<td><strong>USB-C del caricatore</strong></td>
+<td>Ricarica la batteria e alimenta il dispositivo</td>
+</tr>
+</tbody>
+</table>
+<p>Il passo del volume per ogni scatto, l'accelerazione con la rotazione veloce e
+l'inversione del verso si impostano per ciascuna manopola nell'app (vedi
+<a href="../app/#pagina-encoder">pagina Encoder</a>).</p>
+<p><img alt="La scocca di K-Loud: interruttore e USB-C del caricatore sono sul lato destro" data-gallery="device" src="../../images/scocca/01_assemblato.png" /></p>
+<h2 id="display">Display<a class="headerlink" href="#display" title="Permanent link">&para;</a></h2>
+<p>Ogni canale ha il suo display OLED. I testi qui sotto sono quelli del firmware
+in italiano; con il firmware in inglese (default, vedi <a href="../technical/firmware/#lingua-dei-display">lingua dei display</a>)
+si leggono <em>Waiting for BT</em>, <em>inactive</em>, <em>Low battery / Plug in USB</em>.</p>
+<p><strong>In attesa del PC</strong> — all'accensione e quando il collegamento Bluetooth cade:</p>
+<div class="grid">
+<p><img alt="Schermata di attesa: K-Loud, CH1, Attesa BT... e l'icona della batteria" data-gallery="display" src="../../images/display/it/waiting.svg" /></p>
+<p><img alt="Schermata di attesa con l'USB collegato: l'icona della batteria mostra un +" data-gallery="display" src="../../images/display/it/waiting-usb.svg" /></p>
+</div>
+<p>A destra in basso c'è l'icona della batteria, riempita in proporzione alla
+carica; con l'USB collegato mostra un <strong>+</strong> (in carica).</p>
+<p><strong>Collegato</strong> — in alto il nome dell'applicazione (o il nome personalizzato
+scelto nell'app, al massimo 16 caratteri), a destra il volume; sotto una barra:</p>
+<table>
+<thead>
+<tr>
+<th>Display</th>
+<th>Indicazione</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="Spotify 65%" class="kl-oled" src="../../images/display/it/volume.svg" /></td>
+<td><code>65%</code> e barra piena fino al livello</td>
+<td>Volume attuale</td>
+</tr>
+<tr>
+<td><img alt="Discord MUTE" class="kl-oled" src="../../images/display/it/mute.svg" /></td>
+<td><code>MUTE</code> e barra tratteggiata</td>
+<td>Canale silenziato: la barra mostra il livello che tornerà con l'unmute</td>
+</tr>
+<tr>
+<td><img alt="Spotify non attivo" class="kl-oled" src="../../images/display/it/inactive.svg" /></td>
+<td><code>--</code> e scritta <em>non attivo</em></td>
+<td>Il target non è disponibile (es. applicazione assegnata ma non in esecuzione)</td>
+</tr>
+<tr>
+<td><img alt="Nome non ancora ricevuto" class="kl-oled" src="../../images/display/it/no-name.svg" /></td>
+<td><code>---</code> al posto del nome</td>
+<td>Il PC non ha ancora inviato il nome del canale</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Batteria scarica</strong> — sotto 3,4 V senza USB compare per 3 secondi
+<code>Batteria scarica / Collega l'USB</code>, poi il dispositivo va in deep sleep.</p>
+<p><img alt="Batteria scarica / Collega l'USB" class="kl-oled" data-gallery="display" src="../../images/display/it/low-battery.svg" /></p>
+<h2 id="collegamento-al-pc">Collegamento al PC<a class="headerlink" href="#collegamento-al-pc" title="Permanent link">&para;</a></h2>
+<p>Il dispositivo non ha impostazioni proprie da toccare: è l'app per Windows a
+decidere cosa controlla ogni manopola, e i tempi del risparmio energetico e la
+luminosità vengono inviati dall'app e memorizzati nel dispositivo (EEPROM o NVS),
+quindi restano anche senza PC.</p>
+<ul>
+<li><strong>Nano / PCB (HC-05)</strong>: il dispositivo va associato una volta in Windows con il
+  PIN (default <code>1234</code>), poi l'app lo trova da sola sulla porta COM.</li>
+<li><strong>ESP32-C3 (Bluetooth LE)</strong>: nessuna associazione, l'app lo trova da sola.</li>
+</ul>
+<p>I dettagli sono nel <a href="../app/#primo-collegamento">manuale dell'applicazione</a>.
+Quando il collegamento si stabilisce i display passano dalla schermata di attesa
+a nomi e volumi dei canali.</p>
+<h2 id="risparmio-energetico">Risparmio energetico<a class="headerlink" href="#risparmio-energetico" title="Permanent link">&para;</a></h2>
+<p>Senza input dalle manopole il dispositivo riduce i consumi in quattro stadi. I
+tempi sono configurabili nell'app (<em>Impostazioni → Display e risparmio
+energetico</em>); <code>0</code> disattiva il singolo stadio.</p>
+<table>
+<thead>
+<tr>
+<th>Stato</th>
+<th>Quando (default)</th>
+<th>Cosa succede</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Attivo</strong></td>
+<td>Ultimo input meno di 15 s fa</td>
+<td>Display alla luminosità impostata</td>
+</tr>
+<tr>
+<td><strong>Attenuato</strong></td>
+<td>Nessun input per 15 s</td>
+<td>Display al minimo della luminosità</td>
+</tr>
+<tr>
+<td><strong>Display spenti</strong></td>
+<td>Nessun input per 60 s</td>
+<td>Display spenti, Bluetooth ancora collegato</td>
+</tr>
+<tr>
+<td><strong>Deep sleep</strong></td>
+<td>Nessun input per 10 min <strong>e</strong> nessun PC collegato</td>
+<td>Bluetooth spento, consumo minimo</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Con i display spenti, il <strong>primo</strong> scatto o la prima pressione li riaccende
+  soltanto, <strong>senza</strong> cambiare il volume.</li>
+<li>Se il volume cambia dal PC (es. dal mixer di Windows) i display si riaccendono
+  per mostrarlo.</li>
+<li>Con l'USB collegato i timeout sono disattivati, salvo l'opzione <em>risparmio
+  anche con USB</em> nell'app.</li>
+<li><strong>Risveglio dal deep sleep</strong>:<ul>
+<li>Nano / PCB: ruota o premi una manopola;</li>
+<li>ESP32-C3: <strong>ruota</strong> una manopola (la pressione non lo risveglia).</li>
+</ul>
+</li>
+</ul>
+<p>Il dispositivo riparte, l'app si ricollega da sola entro qualche secondo e
+  rinvia nomi e volumi. Lo scatto che risveglia non cambia il volume.</p>
+<h2 id="batteria-e-ricarica">Batteria e ricarica<a class="headerlink" href="#batteria-e-ricarica" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Ricarica dall'USB-C del modulo caricatore (TP4056), anche a dispositivo spento.
+  Il LED del caricatore è rosso in carica e diventa blu/verde a carica completa.</li>
+<li>Con l'USB collegato il dispositivo è alimentato dall'USB e la batteria si
+  carica in parallelo: lo puoi usare normalmente.</li>
+<li>L'app mostra tensione e percentuale nel tooltip dell'icona nella tray; il
+  dispositivo le invia ogni 30 secondi.</li>
+<li>Per lunghi periodi di inutilizzo spegni con l'interruttore: anche in deep
+  sleep il boost e i moduli assorbono qualche mA.</li>
+</ul>
+<p>Autonomia indicativa con una batteria da 2000 mAh:</p>
+<table>
+<thead>
+<tr>
+<th>Stato</th>
+<th>Nano / PCB</th>
+<th>ESP32-C3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>In uso, display accesi</td>
+<td>~20–28 h</td>
+<td>~17–28 h</td>
+</tr>
+<tr>
+<td>Display spenti, collegato</td>
+<td>~36–55 h</td>
+<td>~40–65 h</td>
+</tr>
+<tr>
+<td>Deep sleep</td>
+<td>~10–25 giorni (fino a 3–8 settimane senza i LED del Nano)</td>
+<td>~2–10 settimane</td>
+</tr>
+</tbody>
+</table>
+<p>I valori dettagliati sono nelle pagine di assemblaggio:
+<a href="../assembly/nano/#consumi-stimati">Nano</a>, <a href="../assembly/esp32c3/#consumi-stimati">ESP32-C3</a>.</p>
+<h2 id="problemi-comuni">Problemi comuni<a class="headerlink" href="#problemi-comuni" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sintomo</th>
+<th>Cosa fare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>I display restano su <code>Attesa BT...</code></td>
+<td>Avvia l'app sul PC e verifica il trasporto scelto in <em>Impostazioni</em> (porta COM per Nano/PCB, Bluetooth LE per ESP32-C3)</td>
+</tr>
+<tr>
+<td>Il dispositivo non risponde alle manopole</td>
+<td>Potrebbe essere in deep sleep: ruota una manopola. Se resta spento controlla interruttore e batteria</td>
+</tr>
+<tr>
+<td>Una manopola regola il volume al contrario</td>
+<td>Attiva <em>Inverti direzione</em> per quel canale nell'app</td>
+</tr>
+<tr>
+<td>Il volume cambia troppo o troppo poco a ogni scatto</td>
+<td>Regola <em>Sensibilità</em> e <em>Accelerazione</em> nell'app</td>
+</tr>
+<tr>
+<td><code>non attivo</code> su un canale</td>
+<td>L'app assegnata non è in esecuzione o non ha ancora prodotto audio</td>
+</tr>
+<tr>
+<td><code>Batteria scarica</code> appena acceso</td>
+<td>Ricarica con l'USB-C. Se succede con batteria carica, vedi la risoluzione problemi della variante</td>
+</tr>
+<tr>
+<td>Display che si spengono e riaccendono girando le manopole (solo a batteria)</td>
+<td>Problema di alimentazione: vedi <a href="../assembly/nano/#risoluzione-problemi">risoluzione problemi</a></td>
+</tr>
+</tbody>
+</table>
+<p>Per i problemi hardware vedi anche la risoluzione problemi della
+<a href="../assembly/nano/#risoluzione-problemi">variante Nano</a> e della
+<a href="../assembly/esp32c3/#risoluzione-problemi">variante ESP32-C3</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Torna su
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Piede" >
+        
+          
+          <a href="../assembly/enclosure/" class="md-footer__link md-footer__link--prev" aria-label="Precedente: Scocca stampata in 3D">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Precedente
+              </span>
+              <div class="md-ellipsis">
+                Scocca stampata in 3D
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../how-it-works/" class="md-footer__link md-footer__link--next" aria-label="Successivo: Come funziona">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Successivo
+              </span>
+              <div class="md-ellipsis">
+                Come funziona
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Aleks Attanasio
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiato", "clipboard.copy": "Copia", "search.result.more.one": "1 altro in questa pagina", "search.result.more.other": "# altri in questa pagina", "search.result.none": "Nessun documento trovato", "search.result.one": "1 documento trovato", "search.result.other": "# documenti trovati", "search.result.placeholder": "Scrivi per iniziare a cercare", "search.result.term.missing": "Non presente", "select.version": "Seleziona la versione"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+        <script src="../../javascripts/pcb3d.js"></script>
+      
+        <script src="../../javascripts/circuito.js"></script>
+      
+    
+  </body>
+</html>

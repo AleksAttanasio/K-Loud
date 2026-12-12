@@ -1,0 +1,1566 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="4-channel Bluetooth volume mixer with a companion app for Windows and macOS">
+      
+      
+        <meta name="author" content="Aleks Attanasio">
+      
+      
+        <link rel="canonical" href="https://aleksattanasio.github.io/K-Loud/how-it-works/">
+      
+      
+        <link rel="prev" href="../device/">
+      
+      
+        <link rel="next" href="../app/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../it/how-it-works/" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>How it works - K-Loud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/k-loud.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script id="kl-i18n" type="application/json">{"pcb3d": {"components": "Components", "error": "Couldn\u0027t load the 3D model", "front": "Front", "fullscreen": "Full screen", "iso": "Perspective", "load": "Load the 3D model (about 6 MB)", "loading": "Loading the model\u2026", "modules": "Modules", "top": "Top"}, "zoom": {"actual": "Actual size", "close": "Close", "fit": "Fit to window", "in": "Zoom in", "next": "Next image", "out": "Zoom out", "prev": "Previous image"}}</script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#how-the-circuit-works" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="K-Loud" class="md-header__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            K-Loud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              How it works
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../it/how-it-works/" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../assembly/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Assembly
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../device/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Device
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../app/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  App
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../technical/firmware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="K-Loud" class="md-nav__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    K-Loud
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../assembly/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assembly
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assembly
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Printed circuit board (PCB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hand-wired Arduino Nano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/esp32c3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESP32-C3 SuperMini
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/enclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D-printed enclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../device/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-big-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The big picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-power-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The power supply
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-knobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The knobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-screens-and-the-multiplexer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The screens and the multiplexer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bluetooth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bluetooth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#power-saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power saving
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-about-the-esp32-c3-variant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What about the ESP32-C3 variant?
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Technical documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical/firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical/app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-big-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The big picture
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-power-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The power supply
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-knobs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The knobs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-screens-and-the-multiplexer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The screens and the multiplexer
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bluetooth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bluetooth
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#power-saving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power saving
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-about-the-esp32-c3-variant" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What about the ESP32-C3 variant?
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="how-the-circuit-works">How the circuit works<a class="headerlink" href="#how-the-circuit-works" title="Permanent link">&para;</a></h1>
+<p>This page explains what each part of K-Loud does, on two levels: a simple
+story, meant for people who have never seen a schematic, and <strong>Technical
+details</strong> boxes (open them with a click) for those who want the numbers. The
+interactive diagrams work with the mouse or a finger.</p>
+<p>The description follows the <strong>Arduino Nano + HC-05</strong> variant, the same as the
+<a href="../assembly/pcb/">PCB</a>; the differences of the ESP32-C3 variant are
+<a href="#what-about-the-esp32-c3-variant">at the end</a>.</p>
+<h2 id="the-big-picture">The big picture<a class="headerlink" href="#the-big-picture" title="Permanent link">&para;</a></h2>
+<p>In simple words, K-Loud is made of five groups:</p>
+<ul>
+<li>the <strong>knobs</strong> (encoders), which you turn and press;</li>
+<li>a <strong>small computer</strong> (Arduino Nano) that listens to them and decides what to do;</li>
+<li>a <strong>Bluetooth radio</strong> (HC-05) that talks to the computer;</li>
+<li>four <strong>small screens</strong> (OLED) with the name and volume of each channel;</li>
+<li>the <strong>power supply</strong>: battery, charger and a circuit that brings everything to 5 V.</li>
+</ul>
+<p>The device doesn't change the volume by itself: it tells the computer "knob 2
+moved three detents", the app on the computer changes the volume and sends back
+the value to show on the screen.</p>
+<p><strong>Click a block</strong> to find out what it does.</p>
+<div class="kl-sim kl-blocks" data-sim="blocks">
+<p><svg class="kl-blocks__svg" viewBox="0 0 800 360" role="img">
+<defs><marker id="kl-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+<g class="kl-wire"><path d="M170,70 H238" marker-end="url(#kl-arr)"/><text x="204" y="62">D2…A2</text></g>
+<g class="kl-wire"><path d="M410,55 H478" marker-end="url(#kl-arr)"/><text x="444" y="47">I2C</text></g>
+<g class="kl-wire"><path d="M550,80 V108" marker-end="url(#kl-arr)"/></g>
+<g class="kl-wire"><path d="M410,130 H445 V215 H478" marker-end="url(#kl-arr)" marker-start="url(#kl-arr)"/><text x="452" y="175">UART</text></g>
+<g class="kl-wire kl-wire--radio"><path d="M620,215 H648" marker-end="url(#kl-arr)" marker-start="url(#kl-arr)"/></g>
+<g class="kl-wire kl-wire--power"><path d="M130,315 H158" marker-end="url(#kl-arr)"/><path d="M215,290 V252" marker-end="url(#kl-arr)" marker-start="url(#kl-arr)"/><path d="M270,315 H298" marker-end="url(#kl-arr)"/><path d="M400,315 H428" marker-end="url(#kl-arr)"/><path d="M510,315 H538" marker-end="url(#kl-arr)"/><path d="M595,290 V268 H380 V162" marker-end="url(#kl-arr)"/><text x="600" y="282">5 V</text></g>
+<g class="kl-blk" data-k="enc" tabindex="0"><rect x="20" y="40" width="150" height="60" rx="10"/><text x="95" y="68">KY-040 ×4</text><text class="kl-sub" x="95" y="87">encoder</text></g>
+<g class="kl-blk" data-k="nano" tabindex="0"><rect x="240" y="30" width="170" height="130" rx="10"/><text x="325" y="88">Arduino Nano</text><text class="kl-sub" x="325" y="107">ATmega328P</text></g>
+<g class="kl-blk" data-k="tca" tabindex="0"><rect x="480" y="30" width="140" height="50" rx="10"/><text x="550" y="53">TCA9548A</text><text class="kl-sub" x="550" y="70">I2C mux</text></g>
+<g class="kl-blk" data-k="oled" tabindex="0"><rect x="480" y="110" width="140" height="50" rx="10"/><text x="550" y="133">OLED ×4</text><text class="kl-sub" x="550" y="150">SSD1306</text></g>
+<g class="kl-blk" data-k="bt" tabindex="0"><rect x="480" y="190" width="140" height="50" rx="10"/><text x="550" y="213">HC-05</text><text class="kl-sub" x="550" y="230">Bluetooth SPP</text></g>
+<g class="kl-blk" data-k="pc" tabindex="0"><rect x="650" y="190" width="130" height="50" rx="10"/><text x="715" y="213">PC</text><text class="kl-sub" x="715" y="230">K-Loud app</text></g>
+<g class="kl-blk" data-k="bat" tabindex="0"><rect x="160" y="200" width="110" height="50" rx="10"/><text x="215" y="223">LiPo 1S</text><text class="kl-sub" x="215" y="240">3.0–4.2 V</text></g>
+<g class="kl-blk" data-k="usb" tabindex="0"><rect x="20" y="290" width="110" height="50" rx="10"/><text x="75" y="320">USB-C</text></g>
+<g class="kl-blk" data-k="chg" tabindex="0"><rect x="160" y="290" width="110" height="50" rx="10"/><text x="215" y="313">TP4056</text><text class="kl-sub" x="215" y="330">charger</text></g>
+<g class="kl-blk" data-k="ls" tabindex="0"><rect x="300" y="290" width="100" height="50" rx="10"/><text x="350" y="313">Q1 · D1</text><text class="kl-sub" x="350" y="330">load sharing</text></g>
+<g class="kl-blk" data-k="sw" tabindex="0"><rect x="430" y="290" width="80" height="50" rx="10"/><text x="470" y="320">SW0</text></g>
+<g class="kl-blk" data-k="boost" tabindex="0"><rect x="540" y="290" width="110" height="50" rx="10"/><text x="595" y="313">MT3608</text><text class="kl-sub" x="595" y="330">boost</text></g>
+</svg></p>
+<div class="kl-blocks__info" data-k="">
+<p>Select a block in the diagram.</p>
+</div>
+<div class="kl-blocks__info" data-k="enc" hidden="hidden">
+<p><strong>Knobs (KY-040 encoders).</strong> Turning them produces a series of pulses: one for
+each detent you feel with your fingers. They also have a button, which works by
+pressing the knob. → <a href="#the-knobs">The knobs</a></p>
+</div>
+<div class="kl-blocks__info" data-k="nano" hidden="hidden">
+<p><strong>Arduino Nano.</strong> The brain of the device: it counts the knob detents, draws the
+screens, measures the battery and exchanges text messages with the computer.
+When nobody uses it, it turns the screens off and then falls asleep to save
+battery. → <a href="#power-saving">Power saving</a></p>
+</div>
+<div class="kl-blocks__info" data-k="tca" hidden="hidden">
+<p><strong>I2C multiplexer (TCA9548A).</strong> The four screens are identical and answer to the
+same "name" (address): the multiplexer is a switch that connects the Nano to one
+screen at a time. → <a href="#the-screens-and-the-multiplexer">The screens</a></p>
+</div>
+<div class="kl-blocks__info" data-k="oled" hidden="hidden">
+<p><strong>128×32 OLED screens.</strong> They show the application name, volume and battery of
+each channel. Each pixel lights up by itself: the black background draws no power.</p>
+</div>
+<div class="kl-blocks__info" data-k="bt" hidden="hidden">
+<p><strong>Bluetooth (HC-05).</strong> A "wireless serial port": what the Nano writes on a wire
+reaches the computer as if it were a cable. The Nano can turn it off completely
+when it goes to sleep. → <a href="#bluetooth">Bluetooth</a></p>
+</div>
+<div class="kl-blocks__info" data-k="pc" hidden="hidden">
+<p><strong>Computer with the K-Loud app.</strong> It receives the detents, changes the volume of
+the source assigned to each knob and sends back the name and volume to show.
+See the <a href="../app/">app manual</a> and the <a href="../technical/protocol/">protocol</a>.</p>
+</div>
+<div class="kl-blocks__info" data-k="bat" hidden="hidden">
+<p><strong>1S LiPo battery.</strong> A lithium cell: 4.2 V when charged, about 3.7 V halfway,
+not to be discharged below 3.0 V. It must have a protection circuit.</p>
+</div>
+<div class="kl-blocks__info" data-k="usb" hidden="hidden">
+<p><strong>USB-C.</strong> Only for charging and power: the data travels over Bluetooth.</p>
+</div>
+<div class="kl-blocks__info" data-k="chg" hidden="hidden">
+<p><strong>Charger (TP4056).</strong> Charges the battery when USB is present and protects it
+from over-discharge and short circuits.</p>
+</div>
+<div class="kl-blocks__info" data-k="ls" hidden="hidden">
+<p><strong>Load sharing (Q1, D1).</strong> An automatic "switch-over": with USB the device takes
+its power from USB and the battery charges in peace; without USB it switches to
+the battery. → <a href="#the-power-supply">The power supply</a></p>
+</div>
+<div class="kl-blocks__info" data-k="sw" hidden="hidden">
+<p><strong>Switch.</strong> Turns the device off, but not the charging: the battery charges even
+with the switch off.</p>
+</div>
+<div class="kl-blocks__info" data-k="boost" hidden="hidden">
+<p><strong>Boost (MT3608).</strong> The battery gives 3.0 to 4.2 V, but the Nano and the screens
+want 5 V: the boost raises the voltage and holds it steady at 5.0 V.</p>
+</div>
+</div>
+<h2 id="the-power-supply">The power supply<a class="headerlink" href="#the-power-supply" title="Permanent link">&para;</a></h2>
+<p>The device must work both on battery and connected to USB, and the battery must
+charge in both cases, even with the switch off. Three parts take care of it: the
+TP4056 <strong>charger</strong>, the <strong>automatic switch-over</strong> between USB and battery (load
+sharing) and the MT3608 <strong>boost</strong> that brings everything to 5 V.</p>
+<p><strong>Try it</strong>: plug and unplug USB, turn the switch on and off, move the battery
+voltage. The energy path is shown in orange.</p>
+<div class="kl-sim kl-power" data-sim="power">
+<div class="kl-sim__controls">
+<label><input type="checkbox" data-in="usb"> USB connected</label>
+<label><input type="checkbox" data-in="sw" checked> Switch on</label>
+<label class="kl-sim__range">Battery <input type="range" data-in="vbat" min="3.0" max="4.2" step="0.01" value="3.85"> <output data-out="vbat"></output></label>
+</div>
+<p><svg class="kl-power__svg" viewBox="0 0 760 240" role="img">
+<g class="kl-path" data-path="usb"><path d="M110,50 H300"/><path d="M370,50 H420 V120"/></g>
+<g class="kl-path" data-path="chg"><path d="M130,50 V120 H150"/><path d="M205,140 V180"/></g>
+<g class="kl-path" data-path="bat"><path d="M260,200 H300"/><path d="M370,200 H420 V130"/></g>
+<g class="kl-path" data-path="sys"><path d="M420,125 H460"/></g>
+<g class="kl-path" data-path="boost"><path d="M530,125 H570"/><path d="M660,125 H690"/></g>
+<circle cx="420" cy="125" r="5" class="kl-node"/>
+<text x="398" y="118" class="kl-lbl">SYS</text>
+<g class="kl-part" data-part="usb"><rect x="20" y="30" width="90" height="40" rx="8"/><text x="65" y="55">USB-C</text></g>
+<g class="kl-part" data-part="chg"><rect x="150" y="100" width="110" height="40" rx="8"/><text x="205" y="125">TP4056</text></g>
+<g class="kl-part" data-part="bat"><rect x="150" y="180" width="110" height="40" rx="8"/><text x="205" y="205">LiPo</text></g>
+<g class="kl-part" data-part="d1"><rect x="300" y="30" width="70" height="40" rx="8"/><text x="335" y="55">D1</text></g>
+<g class="kl-part" data-part="q1"><rect x="300" y="180" width="70" height="40" rx="8"/><text x="335" y="205">Q1</text></g>
+<g class="kl-part" data-part="sw"><rect x="460" y="105" width="70" height="40" rx="8"/><text x="495" y="130">SW0</text></g>
+<g class="kl-part" data-part="boost"><rect x="570" y="105" width="90" height="40" rx="8"/><text x="615" y="130">MT3608</text></g>
+<g class="kl-part" data-part="load"><rect x="690" y="105" width="60" height="40" rx="8"/><text x="720" y="130">5 V</text></g>
+</svg></p>
+<div class="kl-sim__readout">
+<div><span>The system is powered by</span><b data-out="source" data-v-usb="USB (through D1)" data-v-bat="battery (through Q1)" data-v-none="nothing: off"></b></div>
+<div><span>Battery</span><b data-out="charge" data-v-charging="charging" data-v-full="fully charged" data-v-discharging="discharging" data-v-idle="idle"></b></div>
+<div><span>Q1 (P-MOSFET)</span><b data-out="q1" data-v-on="conducting" data-v-off="open"></b></div>
+<div><span>D1 (Schottky)</span><b data-out="d1" data-v-on="conducting" data-v-off="blocking"></b></div>
+<div><span>Boost output</span><b data-out="rail"></b></div>
+<div><span>Pin A6 (battery ÷ 2)</span><b data-out="a6"></b></div>
+<div><span>Pin A7 (USB ÷ 2)</span><b data-out="a7"></b></div>
+<div><span>Estimated charge</span><b data-out="pct"></b></div>
+<div><span>Message to the computer</span><code data-out="msg"></code></div>
+<div><span>The device</span><b data-out="state" data-v-off="is off" data-v-ok="works normally" data-v-low="shows “Low battery” and goes into deep sleep"></b></div>
+</div>
+</div>
+<p>What happens, in short:</p>
+<ul>
+<li><strong>With USB</strong>: the USB current flows through diode D1 and powers the device;
+  Q1 opens and disconnects the battery, which the TP4056 charges on its own.
+  This way the charger "sees" only the battery and correctly understands when
+  it is full.</li>
+<li><strong>Without USB</strong>: Q1 closes and connects the battery to the device; D1 stops
+  the current from flowing back towards USB.</li>
+<li><strong>Switch off</strong>: the boost gets nothing and everything turns off, but the
+  charger stays connected to USB and battery.</li>
+<li><strong>Battery almost empty</strong> (below 3.4 V): the Nano shows <em>Low battery</em> and
+  falls asleep so as not to damage it.</li>
+</ul>
+<p><img alt="Power chain: TP4056, load sharing, switch, MT3608" data-gallery="circuito" src="../images/wiring-power.svg" /></p>
+<details class="info">
+<summary>Technical details: load sharing</summary>
+<ul>
+<li><strong>Q1</strong> (AO3401A, P-MOSFET) has its drain on the TP4056's OUT+ (protected
+  battery) and its source on the SYS node. The gate is connected to IN+
+  (5 V USB) and pulled to GND by <strong>R1</strong> (100 kΩ). Without USB:
+  V<sub>GS</sub> ≈ −V<sub>bat</sub>, Q1 conducts with an R<sub>DS(on)</sub>
+  of a few tens of mΩ. With USB: V<sub>GS</sub> ≈ +0.3 V (gate at 5 V,
+  source at SYS ≈ 4.7 V), Q1 is off. Q1's body diode is oriented so that it
+  doesn't bring the USB voltage back onto the battery.</li>
+<li><strong>D1</strong> (1N5817, Schottky) brings USB onto SYS with about 0.3 V of drop:
+  with USB, SYS ≈ 4.7 V.</li>
+<li><strong>MT3608</strong>: boost set to 5.0 V with its trimmer; the 5 V goes to the Nano's
+  <strong>5V</strong> pin (not to VIN, which would go through the internal regulator).
+  EC0 (1000 µF) absorbs the HC-05's current peaks while transmitting.</li>
+<li><strong>Charging</strong>: TP4056 in CC/CV up to 4.2 V; the current is set by the
+  module's R<sub>PROG</sub> resistor (typically 1 A).</li>
+</ul>
+</details>
+<details class="info">
+<summary>Technical details: battery and USB measurement</summary>
+<p><img alt="Measurement dividers on A6 (battery) and A7 (USB)" data-gallery="circuito" src="../images/wiring-sense.svg" /></p>
+<ul>
+<li><strong>A6</strong>: R3/R4 100 kΩ/100 kΩ divider from OUT+ → V<sub>A6</sub> = V<sub>bat</sub> / 2.
+  The high impedance limits the wasted current to ≈ 20 µA; CC4 (100 nF)
+  provides the charge for the ADC sampling.</li>
+<li><strong>A7</strong>: R2/R5 10 kΩ/10 kΩ divider from IN+ → 2.5 V with USB; the firmware
+  considers USB present above 4.0 V (measured before the divider).</li>
+<li>The firmware first measures V<sub>CC</sub> against the internal 1.1 V
+  reference, so readings stay correct even if the boost doesn't give
+  exactly 5.00 V. It averages 4 readings every 2 s.</li>
+<li>The percentage comes from a typical LiPo discharge curve
+  (3.3 V = 0 %, 3.7 V = 30 %, 3.8 V = 48 %, 4.0 V = 78 %, 4.2 V = 100 %),
+  with linear interpolation. The <code>P:&lt;mV&gt;:&lt;usb&gt;:&lt;pct&gt;</code> message is sent every
+  30 s and on every change of the USB state.</li>
+</ul>
+</details>
+<h2 id="the-knobs">The knobs<a class="headerlink" href="#the-knobs" title="Permanent link">&para;</a></h2>
+<p>An encoder doesn't know "where it is": it only knows it was turned by one
+detent, and in which direction. Inside it has two contacts, <strong>CLK</strong> and <strong>DT</strong>,
+which close one after the other as the knob turns. The order gives the
+direction: one way DT changes first, the other way CLK. If a knob counts
+backwards, the app has the <em>Invert direction</em> option.</p>
+<p><strong>Try it</strong>: drag the knob in a circle (or use the buttons), press it briefly or
+hold it down. Below you can see the signals and the messages exchanged between
+device and computer.</p>
+<div class="kl-sim kl-enc" data-sim="encoder" data-step="2">
+<div class="kl-sim__controls">
+<span class="kl-enc__ch" role="group"><button type="button" data-ch="1" aria-pressed="true">CH1</button><button type="button" data-ch="2">CH2</button><button type="button" data-ch="3">CH3</button><button type="button" data-ch="4">CH4</button></span>
+<button type="button" data-turn="-1" aria-label="One detent counter-clockwise">⟲ −1</button>
+<button type="button" data-turn="1" aria-label="One detent clockwise">⟳ +1</button>
+</div>
+<div class="kl-enc__body">
+<svg class="kl-enc__knob" viewBox="0 0 200 200" role="img">
+<circle cx="100" cy="100" r="92" class="kl-enc__ring"/>
+<g class="kl-enc__rot"><circle cx="100" cy="100" r="74" class="kl-enc__cap"/><rect x="96" y="32" width="8" height="26" rx="4" class="kl-enc__mark"/></g>
+<circle cx="100" cy="100" r="26" class="kl-enc__btn"/>
+</svg>
+<div class="kl-enc__side">
+<svg class="kl-enc__wave" viewBox="0 0 480 130" preserveAspectRatio="none" role="img">
+<text x="4" y="35">CLK</text><text x="4" y="95">DT</text>
+<path class="kl-enc__a" d=""/><path class="kl-enc__b" d=""/>
+</svg>
+<div class="kl-enc__vols"></div>
+</div>
+</div>
+<pre class="kl-sim__log" data-out="log"></pre>
+</div>
+<ul>
+<li>The device sends the computer only <strong>how many detents</strong> each knob moved
+  (<code>E1:2</code> = knob 1, two detents clockwise; <code>E1:-1</code> = one counter-clockwise). If
+  you turn fast, the detents of 20 ms are collected into a single message.</li>
+<li>The computer decides how much to change the volume (in the simulation: 2 %
+  per detent, the app's default, without acceleration) and sends back the new
+  value (<code>V1:44:0</code>), which appears on the screen.</li>
+<li>Pressing generates <code>B1:S</code> (short) or <code>B1:L</code> (long, at least 0.6 s); what
+  happens depends on how you configured it in the app.</li>
+</ul>
+<p><img alt="Encoder wiring" data-gallery="circuito" src="../images/wiring-encoders.svg" /></p>
+<details class="info">
+<summary>Technical details: reading the encoders</summary>
+<ul>
+<li>CLK, DT and SW of each encoder are on the same port of the ATmega328P
+  (encoders 1–2 on PORTD, 3 on PORTB, 4 on PORTC), read with <strong>pin change</strong>
+  interrupts (PCINT0/1/2): no detent is lost, not even while the Nano updates
+  the displays.</li>
+<li>The ISR decodes the quadrature with a <em>full-step</em> state machine
+  (B. Buxton): a detent counts only when CLK and DT complete a valid cycle,
+  so contact bounces are discarded.</li>
+<li>The buttons have a 25 ms software debounce; the long press fires at 600 ms.</li>
+<li>The 10 kΩ pull-ups are already on the KY-040 module; the encoder runs at 5 V.</li>
+<li>The pin change interrupts also wake the Nano up from deep sleep.</li>
+</ul>
+</details>
+<h2 id="the-screens-and-the-multiplexer">The screens and the multiplexer<a class="headerlink" href="#the-screens-and-the-multiplexer" title="Permanent link">&para;</a></h2>
+<p>The four screens talk to the Nano over just two wires, <strong>SDA</strong> (data) and
+<strong>SCL</strong> (clock), the I2C bus. On this bus each device has an address, like a
+house number; but the four OLEDs are identical and all have the same address,
+<strong>0x3C</strong>. The TCA9548A solves the problem: it is an eight-way switch, and the
+Nano tells it which screen to connect before talking.</p>
+<p><strong>Try it</strong>: click a screen to see the sequence of commands.</p>
+<div class="kl-sim kl-mux" data-sim="mux">
+<p><svg class="kl-mux__svg" viewBox="0 0 640 220" role="img">
+<g class="kl-part is-on"><rect x="20" y="80" width="110" height="60" rx="8"/><text x="75" y="115">Nano</text></g>
+<g class="kl-part kl-mux__tca is-on"><rect x="220" y="60" width="120" height="100" rx="8"/><text x="280" y="105">TCA9548A</text><text class="kl-sub" x="280" y="125">0x70</text></g>
+<path class="kl-path is-on" d="M130,110 H220"/>
+<text x="175" y="102" class="kl-lbl">SDA · SCL</text>
+<g class="kl-mux__ch" data-ch="0"><path class="kl-path" d="M340,80 H400 V30 H460"/><g class="kl-mux__oled" tabindex="0"><rect x="460" y="12" width="160" height="38" rx="6"/><text x="540" y="36">OLED 0x3C · CH0</text></g></g>
+<g class="kl-mux__ch" data-ch="1"><path class="kl-path" d="M340,100 H410 V82 H460"/><g class="kl-mux__oled" tabindex="0"><rect x="460" y="64" width="160" height="38" rx="6"/><text x="540" y="88">OLED 0x3C · CH1</text></g></g>
+<g class="kl-mux__ch" data-ch="2"><path class="kl-path" d="M340,120 H410 V134 H460"/><g class="kl-mux__oled" tabindex="0"><rect x="460" y="116" width="160" height="38" rx="6"/><text x="540" y="140">OLED 0x3C · CH2</text></g></g>
+<g class="kl-mux__ch" data-ch="3"><path class="kl-path" d="M340,140 H400 V186 H460"/><g class="kl-mux__oled" tabindex="0"><rect x="460" y="168" width="160" height="38" rx="6"/><text x="540" y="192">OLED 0x3C · CH3</text></g></g>
+</svg></p>
+<pre class="kl-sim__log" data-out="log"></pre>
+</div>
+<p>For each screen the Nano takes two steps: it writes to the TCA9548A (address
+<code>0x70</code>) a byte with a single bit set, the one of the channel to open, then it
+sends the drawing to address <code>0x3C</code>, which at that point reaches only the chosen
+screen. ENC0 and DIS0 correspond to <strong>CH1</strong> in the app.</p>
+<p><img alt="I2C wiring: TCA9548A and displays" data-gallery="circuito" src="../images/wiring-i2c.svg" /></p>
+<details class="info">
+<summary>Technical details: I2C bus</summary>
+<ul>
+<li>SDA = A4, SCL = A5, clock at <strong>100 kHz</strong>: at 400 kHz the HC-05's noise on
+  the display cables turned the OLEDs off for an instant during
+  transmissions.</li>
+<li>A0–A2 of the TCA9548A are at GND (address 0x70); channels 0–3 go to the
+  DIS0–DIS3 connectors, channels 4–7 stay free.</li>
+<li>The SSD1306 128×32 OLEDs are driven with the U8g2 library in page mode
+  (small buffer, compatible with the Nano's 2 KB of RAM); the firmware
+  redraws at most at ~30 fps.</li>
+<li>CC0–CC3 (100 nF) and EC1 (47 µF) stabilize the 5 V near the connectors.</li>
+</ul>
+</details>
+<h2 id="bluetooth">Bluetooth<a class="headerlink" href="#bluetooth" title="Permanent link">&para;</a></h2>
+<p>The HC-05 behaves like an invisible serial cable: the text messages the Nano
+writes reach the computer, which sees them as a COM port, and vice versa. Two
+details make the circuit a bit richer than a plain connection:</p>
+<ul>
+<li>the HC-05 works at <strong>3.3 V</strong> on its signals, while the Nano works at 5 V: on
+  the wire from the Nano to the HC-05 there is a <strong>divider</strong> of two resistors
+  that lowers the voltage;</li>
+<li>the Nano can <strong>turn the HC-05 off completely</strong> during deep sleep, with two
+  transistors used as a switch.</li>
+</ul>
+<p><img alt="HC-05 connection" data-gallery="circuito" src="../images/wiring-hc05.svg" /></p>
+<details class="info">
+<summary>Technical details: HC-05</summary>
+<ul>
+<li>Serial at 38400 baud on <strong>AltSoftSerial</strong> (RX = D8, TX = D9), leaving the
+  hardware serial free for the Nano's USB: you can program it with the
+  HC-05 mounted.</li>
+<li>Divider on RXD: <strong>R6</strong> 1 kΩ and <strong>R7</strong> 2.2 kΩ → 5 V × 2.2 / 3.2 ≈ 3.4 V.
+  The HC-05's TXD (3.3 V) is read directly by the Nano: 3.3 V is already a
+  valid high level.</li>
+<li>Power switch: <strong>D13</strong> → R8 10 kΩ → base of <strong>Q2</strong> (BC547). Q2 pulls the
+  gate of <strong>Q3</strong> (AO3401A, P-MOSFET) to GND, which conducts and brings 5 V
+  to the HC-05. With D13 low, <strong>R9</strong> (10 kΩ) holds the gate at 5 V and Q3
+  stays off: in deep sleep the HC-05 draws nothing.</li>
+<li>The HC-05's <strong>STATE</strong> pin, read on A3, is high when a computer is connected.</li>
+<li>CC6 (100 nF) on the HC-05's VCC and EC0 on the rail cover the radio's
+  current peaks.</li>
+</ul>
+</details>
+<h2 id="power-saving">Power saving<a class="headerlink" href="#power-saving" title="Permanent link">&para;</a></h2>
+<p>On battery the device "falls asleep" in stages when you don't touch it
+(default times, adjustable from the app):</p>
+<table>
+<thead>
+<tr>
+<th>After</th>
+<th>What happens</th>
+<th>Consumption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 s</td>
+<td>The screens dim</td>
+<td>Almost unchanged</td>
+</tr>
+<tr>
+<td>60 s</td>
+<td>The screens turn off</td>
+<td>Reduced</td>
+</tr>
+<tr>
+<td>10 min, with no computer connected</td>
+<td><strong>Deep sleep</strong>: Nano asleep, HC-05 off, ADC off</td>
+<td>Minimum</td>
+</tr>
+</tbody>
+</table>
+<p>Just turn or press a knob to wake it up: the first gesture only wakes it and
+doesn't change the volume. With USB connected the timeouts don't apply, unless
+you turn on the option in the app. The measured consumption is in the
+<a href="../assembly/nano/#estimated-consumption">estimated consumption</a> table.</p>
+<h2 id="what-about-the-esp32-c3-variant">What about the ESP32-C3 variant?<a class="headerlink" href="#what-about-the-esp32-c3-variant" title="Permanent link">&para;</a></h2>
+<p>The idea is the same, with a few differences (see <a href="../assembly/esp32c3/">ESP32-C3</a>):</p>
+<ul>
+<li><strong>Bluetooth Low Energy is built into</strong> the microcontroller: no HC-05, divider
+  or power-off transistors;</li>
+<li>everything works at <strong>3.3 V</strong>: encoders, displays and multiplexer are powered
+  from the board's 3V3 pin;</li>
+<li>the board has few pins, so the knob <strong>buttons</strong> and USB detection go through
+  an I2C <strong>MCP23017</strong> expander, on the same bus as the screens;</li>
+<li>the battery is measured on <strong>GPIO4</strong>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../device/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Device">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Device
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../app/" class="md-footer__link md-footer__link--next" aria-label="Next: App">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                App
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Aleks Attanasio
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/zoom.js"></script>
+      
+        <script src="../javascripts/pcb3d.js"></script>
+      
+        <script src="../javascripts/circuito.js"></script>
+      
+    
+  </body>
+</html>

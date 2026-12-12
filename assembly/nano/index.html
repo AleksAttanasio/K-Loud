@@ -1,0 +1,2795 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="4-channel Bluetooth volume mixer with a companion app for Windows and macOS">
+      
+      
+        <meta name="author" content="Aleks Attanasio">
+      
+      
+        <link rel="canonical" href="https://aleksattanasio.github.io/K-Loud/assembly/nano/">
+      
+      
+        <link rel="prev" href="../pcb/">
+      
+      
+        <link rel="next" href="../esp32c3/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../it/assembly/nano/" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Hand-wired Arduino Nano - K-Loud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/k-loud.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script id="kl-i18n" type="application/json">{"pcb3d": {"components": "Components", "error": "Couldn\u0027t load the 3D model", "front": "Front", "fullscreen": "Full screen", "iso": "Perspective", "load": "Load the 3D model (about 6 MB)", "loading": "Loading the model\u2026", "modules": "Modules", "top": "Top"}, "zoom": {"actual": "Actual size", "close": "Close", "fit": "Fit to window", "in": "Zoom in", "next": "Next image", "out": "Zoom out", "prev": "Previous image"}}</script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#arduino-nano-hc-05-hand-wired" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="K-Loud" class="md-header__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            K-Loud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Hand-wired Arduino Nano
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../it/assembly/nano/" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Assembly
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../device/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Device
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../app/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  App
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../technical/firmware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="K-Loud" class="md-nav__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    K-Loud
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assembly
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assembly
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Printed circuit board (PCB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hand-wired Arduino Nano
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hand-wired Arduino Nano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bill-of-materials-bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bill of materials (BOM)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wiring-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiring table
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wiring table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encoders-ky-040" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encoders (KY-040)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2c-tca9548a-and-oleds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I2C: TCA9548A and OLEDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hc-05-bluetooth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HC-05 Bluetooth
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HC-05 Bluetooth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decoupling-capacitors-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decoupling capacitors (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#power-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power supply
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-by-step-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step assembly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#breadboard-and-perfboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breadboard and perfboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Breadboard and perfboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breadboard-prototype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breadboard prototype
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Breadboard prototype">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variant-with-decoupling-capacitors-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant with decoupling capacitors (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-version-on-perfboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final version on perfboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2822-single-hole-perfboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28×22 single-hole perfboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hc-05-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HC-05 configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estimated-consumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estimated consumption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../esp32c3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESP32-C3 SuperMini
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D-printed enclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../device/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Technical documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../technical/firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../technical/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../technical/app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#overview" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Overview
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bill-of-materials-bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Bill of materials (BOM)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#wiring-table" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Wiring table
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Wiring table">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encoders-ky-040" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encoders (KY-040)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#i2c-tca9548a-and-oleds" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        I2C: TCA9548A and OLEDs
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hc-05-bluetooth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HC-05 Bluetooth
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HC-05 Bluetooth">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#decoupling-capacitors-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Decoupling capacitors (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#power-supply" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Power supply
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#step-by-step-assembly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Step-by-step assembly
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#breadboard-and-perfboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breadboard and perfboard
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Breadboard and perfboard">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#breadboard-prototype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Breadboard prototype
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Breadboard prototype">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#variant-with-decoupling-capacitors-recommended" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Variant with decoupling capacitors (recommended)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#final-version-on-perfboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Final version on perfboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2822-single-hole-perfboard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        28×22 single-hole perfboard
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#hc-05-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HC-05 configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#estimated-consumption" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Estimated consumption
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#troubleshooting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Troubleshooting
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="arduino-nano-hc-05-hand-wired">Arduino Nano + HC-05 (hand-wired)<a class="headerlink" href="#arduino-nano-hc-05-hand-wired" title="Permanent link">&para;</a></h1>
+<p>This guide describes the <strong>Arduino Nano + HC-05</strong> variant built on a breadboard
+or perfboard. For the same variant on a printed circuit board see <a href="../pcb/">PCB</a>;
+for the variant with the <strong>ESP32-C3 SuperMini</strong> and built-in Bluetooth LE see
+<a href="../esp32c3/">ESP32-C3</a>.</p>
+<h2 id="overview">Overview<a class="headerlink" href="#overview" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    USB[USB-C 5V] --&gt; TP[TP4056 + DW01&lt;br/&gt;charger]
+    TP &lt;--&gt; BAT[(LiPo 1S&lt;br/&gt;3.7 V)]
+    TP -- OUT+ --&gt; LS[Load sharing&lt;br/&gt;P-MOSFET + Schottky]
+    USB -- 5V --&gt; LS
+    LS --&gt; SW[Switch] --&gt; BOOST[MT3608&lt;br/&gt;5.0 V boost]
+    BOOST -- 5V --&gt; NANO[Arduino Nano]
+    BOOST -- 5V --&gt; MUX[TCA9548A]
+    BOOST -- 5V --&gt; ENC[4x KY-040]
+    BOOST -- 5V via MOSFET D13 --&gt; BT[HC-05]
+    NANO -- I2C A4/A5 --&gt; MUX
+    MUX -- channels 0..3 --&gt; OLED[4x OLED 0.91''&lt;br/&gt;SSD1306 128x32]
+    NANO -- D8/D9 --&gt; BT
+    BT -. Bluetooth SPP .-&gt; PC[Windows PC&lt;br/&gt;K-Loud app]</code></pre>
+<p><strong>Why these choices</strong>
+- <strong>TCA9548A</strong>: the 4 OLEDs all have the same I2C address (0x3C); the multiplexer puts them on 4 separate buses.
+- <strong>HC-05</strong>: classic Bluetooth SPP; on Windows it becomes a COM port, no drivers needed.
+- <strong>Load sharing</strong>: with USB connected the circuit runs from USB while the battery charges; unplugging USB switches to the battery without interruption.
+- <strong>5 V boost</strong>: the 16 MHz Nano, the HC-05 and the OLEDs work reliably at 5 V for the whole LiPo discharge (4.2 → 3.3 V).</p>
+<h2 id="bill-of-materials-bom">Bill of materials (BOM)<a class="headerlink" href="#bill-of-materials-bom" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Qty</th>
+<th>Component</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Arduino Nano (ATmega328P, 5 V)</td>
+<td>CH340 clones are fine too</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>KY-040</strong> rotary encoder (or EC11 + knobs)</td>
+<td>With built-in button</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>0.91" 128x32 SSD1306 I2C</strong> OLED</td>
+<td>3.3–5 V supply</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>TCA9548A</strong> I2C multiplexer (breakout)</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>HC-05</strong> module with 6-pin breakout (EN, VCC, GND, TXD, RXD, STATE)</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>1S 3.7 V LiPo</strong> battery 1500–2500 mAh with protection, JST-PH connector</td>
+<td>Or an 18650 + holder</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>TP4056 USB-C charger module with protection</strong> (6 pads: IN+, IN−, B+, B−, OUT+, OUT−)</td>
+<td>Default charge current 1 A: with batteries &lt; 1000 mAh replace R_PROG</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>MT3608</strong> boost module</td>
+<td>To be set to 5.0 V</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>AO3401</strong> logic-level P-MOSFET (SOT-23, on an adapter)</td>
+<td>One for load sharing, one to turn off the HC-05</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>BC547</strong> / 2N2222 NPN</td>
+<td>Drives the HC-05 MOSFET. Watch the pinout: BC547 is C-B-E, the 2N2222/PN2222 in TO-92 is E-B-C (flat side facing you)</td>
+</tr>
+<tr>
+<td>1</td>
+<td><strong>1N5817</strong> Schottky diode (or SS34)</td>
+<td>Load sharing</td>
+</tr>
+<tr>
+<td>1</td>
+<td>SPDT slide switch</td>
+<td></td>
+</tr>
+<tr>
+<td>4</td>
+<td>100 kΩ resistors</td>
+<td>Battery divider (2), load sharing gate pull-down (1), spare</td>
+</tr>
+<tr>
+<td>4</td>
+<td>10 kΩ resistors</td>
+<td>USB divider (2), HC-05 gate pull-up (1), NPN base (1)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1 kΩ resistor + 1 2.2 kΩ resistor (or 2× 1 kΩ in series)</td>
+<td>5 V → 3.3 V divider on the HC-05's RX</td>
+</tr>
+<tr>
+<td>3</td>
+<td>100 nF ceramic capacitors</td>
+<td>Filter on A6 and A7, decoupling on the HC-05 pins</td>
+</tr>
+<tr>
+<td>1</td>
+<td>220 µF 10 V electrolytic</td>
+<td>Reserve on the 5 V rail: absorbs the HC-05's peaks (while transmitting and at power-on via the MOSFET) and avoids Nano resets. Polarized: stripe (−) to GND</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1000 µF 10 V electrolytic</td>
+<td>Replaces the 220 µF as the only reserve on the 5 V rail (see <a href="#variant-with-decoupling-capacitors-recommended">variant with decoupling capacitors</a>)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>47 µF 10 V electrolytic + 100 nF ceramic</td>
+<td>In parallel on the VCC of OLED 1 (display 0) (see <a href="#variant-with-decoupling-capacitors-recommended">variant with decoupling capacitors</a>)</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Perfboard, Dupont wires, JST connectors, screws, 4 knobs, case (e.g. 3D printed)</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Simpler alternative for the power supply</strong>: a module like the <em>Adafruit
+PowerBoost 1000C</em> integrates charger, load sharing and 5 V boost. In that case
+skip the "Power supply" section and connect its 5 V output to the switch and
+to the Nano's 5V pin; the USB divider (A7) is taken from its USB pin.</p>
+</blockquote>
+<h2 id="wiring-table">Wiring table<a class="headerlink" href="#wiring-table" title="Permanent link">&para;</a></h2>
+<p>The following diagrams show the connections module by module.</p>
+<div class="admonition info">
+<p class="admonition-title">Diagram legend</p>
+<table>
+<thead>
+<tr>
+<th>Colour / symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Red</strong> wire</td>
+<td>5V</td>
+</tr>
+<tr>
+<td><strong>Black</strong> wire</td>
+<td>GND</td>
+</tr>
+<tr>
+<td><strong>Yellow</strong> wire</td>
+<td>Encoder CLK (A) · I2C bus SCL</td>
+</tr>
+<tr>
+<td><strong>Blue</strong> wire</td>
+<td>Encoder DT (B) · I2C bus SDA</td>
+</tr>
+<tr>
+<td><strong>Green</strong> wire</td>
+<td>Encoder SW (button)</td>
+</tr>
+<tr>
+<td><strong>Dot</strong></td>
+<td>Connection between two wires</td>
+</tr>
+<tr>
+<td><strong>Jumper</strong> (small arc)</td>
+<td>Two wires crossing without touching</td>
+</tr>
+<tr>
+<td><strong>Yellow</strong> label on a pin</td>
+<td>Pin used in the diagram</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="encoders-ky-040">Encoders (KY-040)<a class="headerlink" href="#encoders-ky-040" title="Permanent link">&para;</a></h3>
+<p><img alt="Connecting the 4 KY-040 encoders to the Nano" src="../../images/wiring-encoders.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Encoder</th>
+<th>CLK (A)</th>
+<th>DT (B)</th>
+<th>SW</th>
+<th>+</th>
+<th>GND</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>D2</td>
+<td>D3</td>
+<td>D4</td>
+<td>5V</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>2</td>
+<td>D5</td>
+<td>D6</td>
+<td>D7</td>
+<td>5V</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>3</td>
+<td>D10</td>
+<td>D11</td>
+<td>D12</td>
+<td>5V</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A0</td>
+<td>A1</td>
+<td>A2</td>
+<td>5V</td>
+<td>GND</td>
+</tr>
+</tbody>
+</table>
+<p>The firmware enables the internal pull-ups anyway, so "bare" encoders (EC11)
+work too: common to GND, A/B/SW to the listed pins. If an encoder counts
+backwards swap CLK and DT, or use <em>Invert direction</em> in the app.</p>
+<h3 id="i2c-tca9548a-and-oleds">I2C: TCA9548A and OLEDs<a class="headerlink" href="#i2c-tca9548a-and-oleds" title="Permanent link">&para;</a></h3>
+<p><img alt="Connecting the TCA9548A and the 4 OLEDs" src="../../images/wiring-i2c.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>TCA9548A</th>
+<th>Connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIN</td>
+<td>5V</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>SDA</td>
+<td>A4</td>
+</tr>
+<tr>
+<td>SCL</td>
+<td>A5</td>
+</tr>
+<tr>
+<td>A0, A1, A2</td>
+<td>GND (address 0x70)</td>
+</tr>
+<tr>
+<td>RST</td>
+<td>leave unconnected (pull-up on the module)</td>
+</tr>
+<tr>
+<td>SD0 / SC0</td>
+<td>OLED 1: SDA / SCL</td>
+</tr>
+<tr>
+<td>SD1 / SC1</td>
+<td>OLED 2: SDA / SCL</td>
+</tr>
+<tr>
+<td>SD2 / SC2</td>
+<td>OLED 3: SDA / SCL</td>
+</tr>
+<tr>
+<td>SD3 / SC3</td>
+<td>OLED 4: SDA / SCL</td>
+</tr>
+<tr>
+<td>SD4 / SC4 … SD7 / SC7</td>
+<td>Free</td>
+</tr>
+</tbody>
+</table>
+<p>Each OLED: VCC → 5V, GND → GND. The pull-ups of the downstream channels are the
+ones already on the OLED modules.</p>
+<h3 id="hc-05-bluetooth">HC-05 Bluetooth<a class="headerlink" href="#hc-05-bluetooth" title="Permanent link">&para;</a></h3>
+<p><img alt="HC-05 connection with divider on RXD and D13 switch" src="../../images/wiring-hc05.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>HC-05</th>
+<th>Connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCC</td>
+<td><strong>Switched</strong> 5V (AO3401 drain, see below)</td>
+</tr>
+<tr>
+<td>GND</td>
+<td>GND</td>
+</tr>
+<tr>
+<td>TXD</td>
+<td>D8 (direct)</td>
+</tr>
+<tr>
+<td>RXD</td>
+<td>D9 through a divider: D9 → 1 kΩ → RXD → 2.2 kΩ → GND</td>
+</tr>
+<tr>
+<td>STATE</td>
+<td>A3</td>
+</tr>
+<tr>
+<td>EN/KEY</td>
+<td>not connected (only needed for the AT configuration)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>HC-05 power switch</strong> (enables deep sleep):</p>
+<div class="highlight"><pre><span></span><code> 5V ────────┬──────────── S  AO3401 (P-MOSFET)
+            │                 D ───────────── VCC HC-05
+          10 kΩ               G
+            │                 │
+            └─────────────────┤
+                              │
+                         C  BC547 (NPN)
+ D13 ── 10 kΩ ────────── B
+                         E ── GND
+</code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">How the switch works</p>
+<ul>
+<li><strong>D13 HIGH</strong> → the NPN conducts → gate to GND → HC-05 <strong>on</strong>.</li>
+<li><strong>D13 LOW</strong> → the 10 kΩ pull-up brings the gate to 5 V → HC-05 <strong>off</strong> (deep sleep).</li>
+</ul>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Transistor pinout</p>
+<p>BC547 with the flat side facing you: <strong>C – B – E</strong>. If you use a 2N2222/PN2222
+in TO-92 the order is reversed: <strong>E – B – C</strong>.</p>
+</div>
+<p>If you'd rather skip this stage connect the HC-05's VCC directly to 5 V: the
+firmware works the same, but in deep sleep the HC-05 stays on (higher
+consumption).</p>
+<blockquote>
+<p>The Nano's "L" LED is connected to D13 and stays on while the HC-05 is
+powered (~2 mA). To save power you can remove it or cut its trace.</p>
+</blockquote>
+<h4 id="decoupling-capacitors-recommended">Decoupling capacitors (recommended)<a class="headerlink" href="#decoupling-capacitors-recommended" title="Permanent link">&para;</a></h4>
+<p>While transmitting the HC-05 draws short but intense current peaks. On battery
+the boost can't keep up and the 5 V drops for an instant: the Nano restarts and
+the displays turn off and on again, typically while you turn the knobs (every
+detent is transmitted to the computer). With USB connected the problem doesn't
+occur.</p>
+<p><img alt="HC-05 with the decoupling capacitors highlighted" src="../../images/wiring-hc05-decoupling.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Component</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>100 nF</strong> ceramic (104)</td>
+<td>Between VCC and GND of the HC-05, soldered directly on the pins, leads as short as possible</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>1000 µF 10 V</strong> electrolytic (instead of the 220 µF)</td>
+<td>Between 5 V and GND next to the AO3401's source, stripe (−) to GND</td>
+</tr>
+</tbody>
+</table>
+<p>The electrolytic goes <strong>before</strong> the MOSFET: if you put it on the switched 5 V,
+every time the HC-05 turns on (startup and wake-up from deep sleep) the
+capacitor's charging current pulls the rail down and resets the Nano.</p>
+<h3 id="power-supply">Power supply<a class="headerlink" href="#power-supply" title="Permanent link">&para;</a></h3>
+<p><img alt="Power chain: TP4056, load sharing, switch, MT3608" src="../../images/wiring-power.svg" /></p>
+<div class="admonition danger">
+<p class="admonition-title">Set the MT3608 before connecting the Nano</p>
+<p>Adjust the boost to <strong>5.0 V</strong> with the multimeter before connecting it to
+the rest of the circuit. The 5 V goes to the Nano's <strong>5V pin</strong>, not to VIN.</p>
+</div>
+<p><img alt="Measurement dividers on A6 (battery) and A7 (USB)" src="../../images/wiring-sense.svg" /></p>
+<div class="admonition info">
+<p class="admonition-title">Expected values on the dividers</p>
+<ul>
+<li><strong>A6</strong> ≈ half the battery voltage (4.2 V → 2.1 V).</li>
+<li><strong>A7</strong> ≈ 2.5 V with USB connected, 0 V without.</li>
+<li>The 100 nF capacitors stabilize the ADC reading.</li>
+</ul>
+</div>
+<table>
+<thead>
+<tr>
+<th>From</th>
+<th>To</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Battery + / −</td>
+<td>TP4056 B+ / B−</td>
+<td></td>
+</tr>
+<tr>
+<td>TP4056 USB-C</td>
+<td>—</td>
+<td>Charging and power input</td>
+</tr>
+<tr>
+<td>TP4056 IN+</td>
+<td>1N5817 Schottky anode</td>
+<td>5 V USB</td>
+</tr>
+<tr>
+<td>Schottky cathode</td>
+<td><strong>SYS</strong> node</td>
+<td></td>
+</tr>
+<tr>
+<td>TP4056 OUT+</td>
+<td>Load sharing P-MOSFET <strong>drain</strong> (AO3401)</td>
+<td>Protected battery</td>
+</tr>
+<tr>
+<td>P-MOSFET <strong>source</strong></td>
+<td><strong>SYS</strong> node</td>
+<td></td>
+</tr>
+<tr>
+<td>P-MOSFET <strong>gate</strong></td>
+<td>TP4056 IN+ and 100 kΩ to GND</td>
+<td>USB present → MOSFET off. The 100 kΩ goes to the common GND (OUT−), not to IN−</td>
+</tr>
+<tr>
+<td>SYS node</td>
+<td>Switch → MT3608 VIN+</td>
+<td></td>
+</tr>
+<tr>
+<td>MT3608 VOUT+</td>
+<td><strong>Nano 5V pin</strong> (not VIN!) and 5 V rail</td>
+<td>Set to 5.0 V</td>
+</tr>
+<tr>
+<td>TP4056 OUT− / MT3608 GND</td>
+<td>Common GND</td>
+<td></td>
+</tr>
+<tr>
+<td>220 µF electrolytic</td>
+<td>+ to the 5 V rail, − (stripe) to GND</td>
+<td>As close as possible to HC-05 and OLEDs</td>
+</tr>
+<tr>
+<td>TP4056 OUT+ → 100 kΩ → <strong>A6</strong> → 100 kΩ → GND</td>
+<td>Battery measurement</td>
+<td>+ 100 nF between A6 and GND</td>
+</tr>
+<tr>
+<td>TP4056 IN+ → 10 kΩ → <strong>A7</strong> → 10 kΩ → GND</td>
+<td>USB/charging detection</td>
+<td>+ 100 nF between A7 and GND</td>
+</tr>
+</tbody>
+</table>
+<p>How load sharing works: without USB the gate is pulled to GND, the P-MOSFET
+conducts and the system runs on battery. With USB the gate rises to 5 V, the
+MOSFET turns off and the system is powered from USB through the Schottky, while
+the TP4056 charges the battery without the load interfering with end-of-charge
+detection.</p>
+<p>The switch turns the device off but the battery keeps charging if USB is
+connected.</p>
+<h2 id="step-by-step-assembly">Step-by-step assembly<a class="headerlink" href="#step-by-step-assembly" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Set the MT3608</strong> before connecting it: power it from the battery (or 3.7 V
+   from a bench supply), measure the output with the multimeter and turn the
+   trimmer until it reads <strong>5.0 V</strong>. Turn counter-clockwise to lower it: out of
+   the box it can output 20 V or more.</li>
+<li><strong>Configure the HC-05</strong> (see below).</li>
+<li><strong>Upload the firmware</strong> to the Nano over USB (see <a href="../../technical/firmware/#arduino-nano">firmware</a>).</li>
+<li>Build the power section on the perfboard and check, without the Nano:</li>
+<li>without USB and switch ON: 5.0 V at the boost output;</li>
+<li>with USB: 5.0 V at the output, TP4056 charge LED on;</li>
+<li>voltage on A6 ≈ half the battery voltage; on A7 ≈ 2.5 V with USB and 0 V without.</li>
+<li>Connect the TCA9548A and one OLED at a time: at power-on each display shows
+   <code>K-Loud CHn / Waiting for BT</code> with the battery icon.</li>
+<li>Connect the encoders and the HC-05.</li>
+<li>Pair the device with the computer and start the app (see the <a href="../../app/">app manual</a>).</li>
+</ol>
+<p>When uploading over USB with the battery fitted, set the switch to OFF: this way
+the 5 V comes only from the Nano's USB.</p>
+<h2 id="breadboard-and-perfboard">Breadboard and perfboard<a class="headerlink" href="#breadboard-and-perfboard" title="Permanent link">&para;</a></h2>
+<p>Two ready-made layouts, with the same positions and the same complete circuit
+(battery and power supply included): the breadboard prototype and the final
+soldered version. The connections of both drawings have been checked
+automatically against the schematic (40 nets). Rows a–j and columns 1–63 as
+printed on an 830-hole breadboard.</p>
+<h3 id="breadboard-prototype">Breadboard prototype<a class="headerlink" href="#breadboard-prototype" title="Permanent link">&para;</a></h3>
+<p><img alt="Layout on an 830-hole breadboard" src="../../images/layout-breadboard.svg" /></p>
+<p>On the breadboard rails <strong>+</strong> is marked in red and <strong>−</strong> in blue.</p>
+<div class="admonition warning">
+<p class="admonition-title">Connect the LiPo last</p>
+<p>First test with the battery disconnected and the switch OFF: the circuit is
+powered by the Nano's USB and you can check displays, encoders and
+Bluetooth safely. Then set the MT3608 to 5.0 V on its own, connect it, and
+only at the end connect the battery. Breadboard contacts are not reliable:
+with the LiPo connected <strong>don't leave the prototype charging unattended</strong>.</p>
+</div>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino Nano</td>
+<td>Columns 3–17, pins in row <strong>d</strong> (D12 … TX1) and row <strong>h</strong> (D13 … VIN), USB on the left</td>
+</tr>
+<tr>
+<td>HC-05</td>
+<td>Row <strong>a</strong>, columns 37–42 (STATE, RXD, TXD, GND, VCC, EN), module facing outwards</td>
+</tr>
+<tr>
+<td>R1 1 kΩ</td>
+<td>e33 – e38</td>
+</tr>
+<tr>
+<td>R2 2.2 kΩ</td>
+<td>d38 – d43</td>
+</tr>
+<tr>
+<td>Q1 BC547</td>
+<td>c47 (C), c48 (B), c49 (E), flat side towards row e</td>
+</tr>
+<tr>
+<td>Q2 AO3401 on adapter</td>
+<td>c51 (S), c52 (D), c53 (G), adapter mounted vertically</td>
+</tr>
+<tr>
+<td>R3 10 kΩ</td>
+<td>a53 – upper + rail</td>
+</tr>
+<tr>
+<td>R4 10 kΩ</td>
+<td>e48 – f48, across the central channel</td>
+</tr>
+<tr>
+<td>C3 220 µF</td>
+<td>Column 45: + on the upper + rail, − (stripe) on the − rail</td>
+</tr>
+<tr>
+<td>R5 100 kΩ</td>
+<td>g54 – g58</td>
+</tr>
+<tr>
+<td>R6 100 kΩ</td>
+<td>j54 – lower − rail</td>
+</tr>
+<tr>
+<td>C1 100 nF</td>
+<td>h54 – h55</td>
+</tr>
+<tr>
+<td>R7 10 kΩ</td>
+<td>h56 – h60</td>
+</tr>
+<tr>
+<td>R8 10 kΩ</td>
+<td>j56 – lower − rail</td>
+</tr>
+<tr>
+<td>C2 100 nF</td>
+<td>i55 – i56</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Jumper</th>
+<th>From → to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Nano 5V</td>
+<td>j14 → lower + rail</td>
+</tr>
+<tr>
+<td>Nano GND</td>
+<td>j16 → lower − rail</td>
+</tr>
+<tr>
+<td>Upper rails</td>
+<td>lower + rail col. 62 → upper + rail; lower − rail col. 63 → upper − rail</td>
+</tr>
+<tr>
+<td>Column 43 = GND</td>
+<td>a43 → upper − rail; HC-05 GND: c40 → c43</td>
+</tr>
+<tr>
+<td>D9 → RXD divider</td>
+<td>c33 → c6</td>
+</tr>
+<tr>
+<td>TXD → D8</td>
+<td>b39 → b7</td>
+</tr>
+<tr>
+<td>STATE → A3</td>
+<td>c37 → i9</td>
+</tr>
+<tr>
+<td>AO3401 gate</td>
+<td>d47 → d53</td>
+</tr>
+<tr>
+<td>AO3401 source to 5V</td>
+<td>a51 → upper + rail</td>
+</tr>
+<tr>
+<td>Switched 5V to the HC-05</td>
+<td>b52 → b41</td>
+</tr>
+<tr>
+<td>Emitter to GND</td>
+<td>a49 → upper − rail</td>
+</tr>
+<tr>
+<td>D13 → base</td>
+<td>j48 → i3</td>
+</tr>
+<tr>
+<td>Column 55 = GND</td>
+<td>j55 → lower − rail</td>
+</tr>
+<tr>
+<td>A6 / A7</td>
+<td>f54 → i12 · f56 → i13</td>
+</tr>
+</tbody>
+</table>
+<p>External modules with male-female Dupont wires:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Connections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encoder 1</td>
+<td>CLK a13 · DT a12 · SW a11 · + upper + rail col. 25 · GND upper − rail col. 26</td>
+</tr>
+<tr>
+<td>Encoder 2</td>
+<td>CLK a10 · DT a9 · SW a8 · + col. 22 · GND col. 23</td>
+</tr>
+<tr>
+<td>Encoder 3</td>
+<td>CLK a5 · DT a4 · SW a3 · + col. 19 · GND col. 20</td>
+</tr>
+<tr>
+<td>Encoder 4</td>
+<td>CLK j6 · DT j7 · SW j8 · + lower + rail col. 2 · GND lower − rail col. 1</td>
+</tr>
+<tr>
+<td>TCA9548A</td>
+<td>SDA j10 · SCL j11 · VIN lower + rail col. 20 · GND, A0, A1, A2 lower − rail col. 22, 24, 26, 28</td>
+</tr>
+<tr>
+<td>OLED 1–4</td>
+<td>SDA/SCL to the TCA9548A's SDn/SCn pins (female-female); VCC lower + rail col. 35, 43, 52, 60; GND lower − rail col. 34, 42, 51, 59</td>
+</tr>
+</tbody>
+</table>
+<p>Power supply and battery:</p>
+<table>
+<thead>
+<tr>
+<th>Component / jumper</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Q3 AO3401 (load sharing)</td>
+<td>c59 (S), c60 (D), c61 (G), adapter mounted vertically</td>
+</tr>
+<tr>
+<td>D1 1N5817</td>
+<td>Lying between a61 (anode) and a59 (cathode, band towards a59)</td>
+</tr>
+<tr>
+<td>R9 100 kΩ (gate pull-down)</td>
+<td>e61 – e57</td>
+</tr>
+<tr>
+<td>Upper column 57 = GND</td>
+<td>a57 → upper − rail</td>
+</tr>
+<tr>
+<td>IN+ to the USB divider</td>
+<td>b61 → f60</td>
+</tr>
+<tr>
+<td>OUT+ to the battery divider</td>
+<td>b60 → f58</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Connections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TP4056</td>
+<td>IN+ → d61 · OUT+ → d60 · OUT− → upper − rail col. 56 · B+/B− → battery · IN− free</td>
+</tr>
+<tr>
+<td>Switch</td>
+<td>C → d59 · ON → MT3608 VIN+ · OFF free</td>
+</tr>
+<tr>
+<td>MT3608</td>
+<td>VIN− → upper − rail col. 59 · VOUT+ → upper + rail col. 61 · VOUT− → upper − rail col. 60</td>
+</tr>
+</tbody>
+</table>
+<p>The circuit's 5V comes from the MT3608 on the rails and powers the Nano from
+its 5V pin (jumper j14). On many breadboards the rails are split in the middle:
+in that case bridge the two halves of each rail. The AO3401 SOT-23 adapters have
+their pins in S-D-G order: if yours has a different order, move the connections
+accordingly.</p>
+<h4 id="variant-with-decoupling-capacitors-recommended">Variant with decoupling capacitors (recommended)<a class="headerlink" href="#variant-with-decoupling-capacitors-recommended" title="Permanent link">&para;</a></h4>
+<p>While transmitting the HC-05 draws short but intense current peaks. On the
+breadboard the 5 V reaching the OLEDs drops for an instant and the displays
+turn off and on again by themselves (the Nano doesn't restart: names and volumes
+come back right away), typically while you turn the knobs, because every detent
+is transmitted to the computer. The fix is a bigger reserve on the 5 V rail (a
+single 1000 µF electrolytic instead of the 220 µF) and local decoupling on the
+first display.</p>
+<p><img alt="Breadboard with the decoupling capacitors highlighted" src="../../images/layout-breadboard-decoupling.svg" /></p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C4 100 nF ceramic (104)</td>
+<td>e40 – e41: column 40 = GND, column 41 = HC-05 VCC</td>
+</tr>
+<tr>
+<td>C3 1000 µF 10 V (instead of the 220 µF)</td>
+<td>Column 45: + on the upper + rail, − (stripe) on the − rail</td>
+</tr>
+<tr>
+<td>C5 100 nF ceramic (104)</td>
+<td>Column 31, between the lower − and + rails (OLED 1 / display 0)</td>
+</tr>
+<tr>
+<td>C6 47 µF 10 V</td>
+<td>Column 33: − (stripe) on the lower − rail, + on the lower + rail, in parallel with C5</td>
+</tr>
+</tbody>
+</table>
+<p>C5 and C6 go only on OLED 1 (display 0, channel SD0): the other displays have
+no capacitors of their own.</p>
+<p>C3 goes on the rails, that is <strong>before</strong> the AO3401: if you put it on the
+switched 5 V, every time the HC-05 turns on (startup and wake-up from deep
+sleep) the capacitor's charging current pulls the rail down and resets the Nano.</p>
+<h3 id="final-version-on-perfboard">Final version on perfboard<a class="headerlink" href="#final-version-on-perfboard" title="Permanent link">&para;</a></h3>
+<p><img alt="Layout on a breadboard-style stripboard, with battery" src="../../images/layout-millefori.svg" /></p>
+<p>I recommend an 830-hole <strong>breadboard-style perfboard</strong> (e.g. ElectroCookie,
+Adafruit Perma-Proto): it has the same 5-hole strips and the same rails, so the
+prototype transfers 1:1 and every position in the tables above stays valid.
+Compared to a single-pad perfboard you save dozens of wires to solder, which are
+the most common source of mistakes. If you use a classic perfboard anyway,
+recreate the strips by joining each group of 5 pads with a tinned wire.</p>
+<p>Differences from the prototype:
+- <strong>Nano and HC-05 on female headers</strong>, so they can be removed; encoders and
+  TCA9548A on male headers soldered in the same holes as the wires.
+- Everything else, power supply included, has the positions of the tables above.</p>
+<p><strong>Before connecting the battery</strong>
+1. Set the MT3608 to 5.0 V on its own, before soldering it to the board.
+2. Check the polarity of the battery's JST connector: it isn't standard across
+   manufacturers, the red wire must reach the TP4056's B+.
+3. First power-on <strong>without Nano and HC-05</strong> in the headers: measure 5.0 V
+   between the rails with the switch ON (on battery) and with the TP4056's USB
+   connected.
+4. Insulate the TP4056 and MT3608 (heat-shrink or Kapton tape) and fix them so
+   they don't touch the board: the back of the modules has exposed pads.
+5. Keep an eye on the first charges: at 1 A the TP4056 gets warm.</p>
+<h3 id="2822-single-hole-perfboard">28×22 single-hole perfboard<a class="headerlink" href="#2822-single-hole-perfboard" title="Permanent link">&para;</a></h3>
+<p>A compact alternative on a classic single-pad perfboard of 28 columns × 22 rows
+(about 71 × 56 mm), with everything on board: Nano, TCA9548A, HC-05, TP4056,
+MT3608 and the decoupling capacitors. Encoders, OLEDs, switch and battery are
+connected with connectors. Rows A–V from the top, columns 1–28 from the left,
+seen from the component side.</p>
+<p><img alt="28×22 perfboard: component side and solder side" src="../../images/layout-millefori-28x22.svg" /></p>
+<p>The drawing has two views:
+- <strong>TOP</strong>, component side: position of the components and of the 29 insulated
+  wires W1–W29 (red 5V, black GND, the other colours as in the other diagrams);
+  solder traces are not shown;
+- <strong>BOTTOM ↔</strong>, solder side seen mirrored: the tinned-wire traces to lay
+  between the pads. The coloured circles are the ends of the W wires.</p>
+<p>The connections have been checked automatically against the schematic
+(40 nets, no shorts and no missing connections).</p>
+<p>Assembly notes:
+- <strong>Nano and TCA9548A on female headers</strong> (raised by about 8.5 mm): traces,
+  wires and lying components (R1, R4, C6) pass under them. Mount these
+  components before the headers.
+- <strong>HC-05 vertical</strong> on its female header (column 19, rows D–I), with the
+  module's component side facing the Nano: on the other side it touches the TCA.
+- <strong>TP4056 and MT3608</strong>: their pads are not on a 2.54 mm pitch. Solder them with
+  lead offcuts in the indicated holes and insulate the back of the modules
+  (Kapton or heat-shrink).
+- <strong>TCA9548A HW-617</strong>: the drawing uses pin rows 7 holes apart (17.8 mm). Check
+  it on your module before soldering the headers.
+- <strong>W1 and W2</strong> start from the same hole (A4): insert and solder the two wires
+  together.
+- <strong>Capacitors</strong>: the 1000 µF C3 replaces both the 220 µF and the 470 µF. C5
+  (104) and C6 (47 µF) serve only OLED 1 (display 0): they sit in N23–N26, the
+  point from which the 5 V goes down to row P and the OLED 1 connector.</p>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Holes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino Nano, female headers</td>
+<td>row C (D12 in C2 … TX1 in C16) and row I (D13 in I2 … VIN in I16), USB to the left</td>
+</tr>
+<tr>
+<td>TCA9548A HW-617, female headers</td>
+<td>column 21 (VIN in B21 … SC1 in M21) and column 28 (SC7 in B28 … SD2 in M28)</td>
+</tr>
+<tr>
+<td>MT3608</td>
+<td>VIN+ Q15 · VIN- U15 · VOUT+ Q28 · VOUT- U28</td>
+</tr>
+<tr>
+<td>TP4056 (USB-C to the left)</td>
+<td>IN+ Q1 · OUT+ Q11 · B+ R11 · B- T11 · OUT- U11</td>
+</tr>
+<tr>
+<td>ENC 1 connector</td>
+<td>SW A10 · DT A11 · CLK A12 · GND A13 · + A14</td>
+</tr>
+<tr>
+<td>ENC 2 connector</td>
+<td>+ A5 · GND A6 · SW A7 · DT A8 · CLK A9</td>
+</tr>
+<tr>
+<td>ENC 3 connector</td>
+<td>GND B1 · SW B2 · DT B3 · CLK B4 · + B5</td>
+</tr>
+<tr>
+<td>ENC 4 connector</td>
+<td>GND K3 · + K4 · CLK K5 · DT K6 · SW K7</td>
+</tr>
+<tr>
+<td>OLED 1 connector</td>
+<td>SDA O13 · SCL O14 · VCC O15 · GND O16</td>
+</tr>
+<tr>
+<td>OLED 2 connector</td>
+<td>GND O17 · VCC O18 · SCL O19 · SDA O20</td>
+</tr>
+<tr>
+<td>OLED 3 connector</td>
+<td>SDA O21 · SCL O22 · VCC O23 · GND O24</td>
+</tr>
+<tr>
+<td>OLED 4 connector</td>
+<td>GND O25 · VCC O26 · SCL O27 · SDA O28</td>
+</tr>
+<tr>
+<td>SWITCH connector</td>
+<td>C P13 · ON Q13</td>
+</tr>
+<tr>
+<td>BATT connector</td>
+<td>+ R12 · - S12</td>
+</tr>
+<tr>
+<td>HC-05 connector</td>
+<td>EN D19 · VCC E19 · GND F19 · TXD G19 · RXD H19 · STATE I19</td>
+</tr>
+<tr>
+<td>C1 100 nF</td>
+<td>M9 – L9</td>
+</tr>
+<tr>
+<td>C2 100 nF</td>
+<td>O4 – N4</td>
+</tr>
+<tr>
+<td>C3 1000 µF 10 V, Ø 8 mm (e.g. 8×20)</td>
+<td>+ M2 · − N2 (standing)</td>
+</tr>
+<tr>
+<td>C4 100 nF</td>
+<td>E18 – F18</td>
+</tr>
+<tr>
+<td>C5 100 nF (104)</td>
+<td>+ N26 · − N25 (OLED 1 / display 0)</td>
+</tr>
+<tr>
+<td>C6 47 µF 10 V</td>
+<td>+ N23 · − N24 (lying, OLED 1 / display 0)</td>
+</tr>
+<tr>
+<td>D1 1N5817</td>
+<td>anode M11 · cathode M12 (standing, band towards SYS)</td>
+</tr>
+<tr>
+<td>Q1 BC547</td>
+<td>C M15 · B M16 · E M17 (flat side down)</td>
+</tr>
+<tr>
+<td>Q2 AO3401</td>
+<td>S K15 · D K16 · G K17 (SOT-23 adapter)</td>
+</tr>
+<tr>
+<td>Q3 AO3401</td>
+<td>G N10 · D N11 · S N12 (SOT-23 adapter)</td>
+</tr>
+<tr>
+<td>R1 1 kΩ</td>
+<td>D5 – H5 (lying)</td>
+</tr>
+<tr>
+<td>R2 2.2 kΩ</td>
+<td>J18 – M18 (lying)</td>
+</tr>
+<tr>
+<td>R3 10 kΩ</td>
+<td>L17 – L16 (standing)</td>
+</tr>
+<tr>
+<td>R4 10 kΩ</td>
+<td>J9 – J13 (lying)</td>
+</tr>
+<tr>
+<td>R5 100 kΩ</td>
+<td>L8 – K8 (standing)</td>
+</tr>
+<tr>
+<td>R6 100 kΩ</td>
+<td>K11 – L11 (standing)</td>
+</tr>
+<tr>
+<td>R7 10 kΩ</td>
+<td>O5 – N5 (standing)</td>
+</tr>
+<tr>
+<td>R8 10 kΩ</td>
+<td>L5 – L6 (standing)</td>
+</tr>
+<tr>
+<td>R9 100 kΩ</td>
+<td>N7 – M7 (standing)</td>
+</tr>
+</tbody>
+</table>
+<p>Insulated wires on the component side (red 5V, black GND):</p>
+<table>
+<thead>
+<tr>
+<th>Wire</th>
+<th>Net</th>
+<th>From</th>
+<th>To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W1</td>
+<td>5V</td>
+<td>A4</td>
+<td>J4</td>
+</tr>
+<tr>
+<td>W2</td>
+<td>5V</td>
+<td>A4</td>
+<td>D12</td>
+</tr>
+<tr>
+<td>W3</td>
+<td>GND</td>
+<td>C1</td>
+<td>B6</td>
+</tr>
+<tr>
+<td>W4</td>
+<td>TXD</td>
+<td>D10</td>
+<td>G18</td>
+</tr>
+<tr>
+<td>W5</td>
+<td>SDA</td>
+<td>G12</td>
+<td>D20</td>
+</tr>
+<tr>
+<td>W6</td>
+<td>RXD</td>
+<td>H18</td>
+<td>E10</td>
+</tr>
+<tr>
+<td>W7</td>
+<td>SCL</td>
+<td>H12</td>
+<td>E20</td>
+</tr>
+<tr>
+<td>W8</td>
+<td>VBT</td>
+<td>E17</td>
+<td>J16</td>
+</tr>
+<tr>
+<td>W9</td>
+<td>STATE</td>
+<td>F11</td>
+<td>J19</td>
+</tr>
+<tr>
+<td>W10</td>
+<td>D13</td>
+<td>H2</td>
+<td>J8</td>
+</tr>
+<tr>
+<td>W11</td>
+<td>GND</td>
+<td>H15</td>
+<td>L12</td>
+</tr>
+<tr>
+<td>W12</td>
+<td>5V</td>
+<td>H14</td>
+<td>J15</td>
+</tr>
+<tr>
+<td>W13</td>
+<td>GND</td>
+<td>H17</td>
+<td>L18</td>
+</tr>
+<tr>
+<td>W14</td>
+<td>VUSB_S</td>
+<td>J12</td>
+<td>N6</td>
+</tr>
+<tr>
+<td>W15</td>
+<td>SDA1</td>
+<td>J20</td>
+<td>N13</td>
+</tr>
+<tr>
+<td>W16</td>
+<td>BASE</td>
+<td>N16</td>
+<td>J14</td>
+</tr>
+<tr>
+<td>W17</td>
+<td>SCL4</td>
+<td>J27</td>
+<td>N27</td>
+</tr>
+<tr>
+<td>W18</td>
+<td>VBAT_S</td>
+<td>K9</td>
+<td>N9</td>
+</tr>
+<tr>
+<td>W19</td>
+<td>SCL1</td>
+<td>K20</td>
+<td>P14</td>
+</tr>
+<tr>
+<td>W20</td>
+<td>GBT</td>
+<td>K18</td>
+<td>M14</td>
+</tr>
+<tr>
+<td>W21</td>
+<td>SDA4</td>
+<td>K27</td>
+<td>N28</td>
+</tr>
+<tr>
+<td>W22</td>
+<td>GND</td>
+<td>L7</td>
+<td>M4</td>
+</tr>
+<tr>
+<td>W23</td>
+<td>GND</td>
+<td>L10</td>
+<td>L7</td>
+</tr>
+<tr>
+<td>W24</td>
+<td>SDA2</td>
+<td>L22</td>
+<td>N20</td>
+</tr>
+<tr>
+<td>W25</td>
+<td>SCL3</td>
+<td>L27</td>
+<td>N22</td>
+</tr>
+<tr>
+<td>W26</td>
+<td>VUSB_S</td>
+<td>M5</td>
+<td>O3</td>
+</tr>
+<tr>
+<td>W27</td>
+<td>VBAT</td>
+<td>O11</td>
+<td>M8</td>
+</tr>
+<tr>
+<td>W28</td>
+<td>SDA3</td>
+<td>M27</td>
+<td>N21</td>
+</tr>
+<tr>
+<td>W29</td>
+<td>GND</td>
+<td>N17</td>
+<td>U14</td>
+</tr>
+</tbody>
+</table>
+<h2 id="hc-05-configuration">HC-05 configuration<a class="headerlink" href="#hc-05-configuration" title="Permanent link">&para;</a></h2>
+<p>It needs to be done only once. The <code>firmware/tools/hc05_setup/hc05_setup.ino</code>
+sketch sends the commands automatically:</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AT+ORGL</code></td>
+<td>Factory reset</td>
+</tr>
+<tr>
+<td><code>AT+NAME=K-Loud</code></td>
+<td>Name shown in Windows</td>
+</tr>
+<tr>
+<td><code>AT+PSWD=1234</code></td>
+<td>Pairing PIN (some firmwares want <code>AT+PSWD="1234"</code>)</td>
+</tr>
+<tr>
+<td><code>AT+ROLE=0</code></td>
+<td>Slave mode</td>
+</tr>
+<tr>
+<td><code>AT+UART=38400,0,0</code></td>
+<td>Baud rate used by the firmware</td>
+</tr>
+</tbody>
+</table>
+<p>Procedure:
+1. Upload <code>hc05_setup.ino</code> to the Nano.
+2. Connect the HC-05's EN/KEY to 3.3 V (or hold its little button) and press RESET on the Nano: the HC-05's LED blinks slowly (AT mode).
+3. Open the Serial Monitor at <strong>115200</strong> baud, line ending <strong>Both NL &amp; CR</strong>: you should see <code>OK</code> after each command, then <code>Done. You can now type more AT commands.</code>
+4. Disconnect EN/KEY and upload the K-Loud firmware again.</p>
+<h2 id="estimated-consumption">Estimated consumption<a class="headerlink" href="#estimated-consumption" title="Permanent link">&para;</a></h2>
+<p>Indicative values to be checked with a multimeter on the battery (they include
+the boost efficiency, ~85%):</p>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Battery current</th>
+<th>Runtime with 2000 mAh</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active, BT connected, displays on</td>
+<td>70–100 mA</td>
+<td>~20–28 h</td>
+</tr>
+<tr>
+<td>Displays off, BT connected</td>
+<td>35–55 mA</td>
+<td>~36–55 h</td>
+</tr>
+<tr>
+<td>Deep sleep (HC-05 off)</td>
+<td>3–8 mA</td>
+<td>~10–25 days</td>
+</tr>
+<tr>
+<td>Deep sleep, without the Nano's power LED and the D13 LED</td>
+<td>1–4 mA</td>
+<td>~3–8 weeks</td>
+</tr>
+</tbody>
+</table>
+<p>In deep sleep the residual current comes from the Nano board (power LED, CH340
+USB chip), the boost and the dividers. To reduce it: remove the Nano's "ON"
+LED, use the switch when you don't use the device for days, choose a boost with
+low no-load consumption (e.g. TPS61023).</p>
+<h2 id="troubleshooting">Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Black displays</td>
+<td>TCA9548A address other than 0x70 (A0–A2 not to GND), SDA/SCL swapped, OLED badly powered</td>
+</tr>
+<tr>
+<td>Only one display works</td>
+<td>OLEDs all connected to the same multiplexer channel</td>
+</tr>
+<tr>
+<td>Encoder skips or counts double</td>
+<td>CLK/DT swapped, or encoder with 2 detents per cycle: increase the sensitivity in the app</td>
+</tr>
+<tr>
+<td>The app doesn't find the device</td>
+<td>HC-05 not at 38400 baud, "incoming" COM port instead of "outgoing", wrong PIN</td>
+</tr>
+<tr>
+<td>"Low battery" with a charged battery</td>
+<td>Divider on A6 missing or with values other than 100k/100k</td>
+</tr>
+<tr>
+<td>Restarts when turning the encoders (displays turning off and on by themselves, on battery only)</td>
+<td>HC-05 current peaks while transmitting: add the <a href="#decoupling-capacitors-recommended">decoupling capacitors</a>; also check that the boost delivers 5.0 V</td>
+</tr>
+<tr>
+<td>No display, TCA9548A doesn't answer at 0x70</td>
+<td>Nano SDA/SCL on the wrong module pins (e.g. SCL and RST): A4 → SDA, A5 → SCL</td>
+</tr>
+<tr>
+<td>A display answers at 0x3C but stays black</td>
+<td>Faulty module: swap it with a working one; if the problem follows it, replace it</td>
+</tr>
+<tr>
+<td>The displays turn off shortly after connecting to the computer</td>
+<td>Energy saver (dimming at 15 s, off at 60 s): the first detent of a knob turns them back on; times can be changed in the app</td>
+</tr>
+<tr>
+<td>The screens never dim</td>
+<td>USB connected to the TP4056 (A7 high): with USB the energy saver is disabled by default, turn it on in the app if needed. Without USB: divider on A7 connected to 5 V instead of IN+</td>
+</tr>
+<tr>
+<td>The displays turn off for an instant when turning the knobs and come back by themselves with names and volumes (only with Bluetooth active)</td>
+<td>HC-05 current peaks pulling the OLEDs' VCC down: replace the 220 µF with a 1000 µF and put 47 µF + 100 nF on OLED 1 (see <a href="#variant-with-decoupling-capacitors-recommended">decoupling capacitors</a>)</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../pcb/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Printed circuit board (PCB)">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Printed circuit board (PCB)
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../esp32c3/" class="md-footer__link md-footer__link--next" aria-label="Next: ESP32-C3 SuperMini">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                ESP32-C3 SuperMini
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Aleks Attanasio
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+        <script src="../../javascripts/pcb3d.js"></script>
+      
+        <script src="../../javascripts/circuito.js"></script>
+      
+    
+  </body>
+</html>

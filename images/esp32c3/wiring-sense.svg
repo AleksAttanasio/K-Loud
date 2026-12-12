@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="555" viewBox="34 79 1050 555">
+<rect x="34" y="79" width="1050" height="555" rx="12" fill="#ffffff"/>
+<rect x="34.5" y="79.5" width="1049" height="554" rx="12" fill="none" stroke="#d0d7de"/>
+<rect x="80" y="200" width="200" height="140" rx="6" fill="#1f5fae" stroke="#00000066" stroke-width="2"/>
+<circle cx="89" cy="209" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
+<circle cx="271" cy="209" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
+<circle cx="89" cy="331" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
+<circle cx="271" cy="331" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
+<rect x="58" y="248" width="40" height="44" rx="10" fill="#c9ccd1" stroke="#7d8288" stroke-width="2"/>
+<rect x="160" y="252" width="36" height="36" fill="#151515"/><rect x="212" y="260" width="22" height="20" fill="#151515"/>
+<circle cx="140" cy="254" r="4" fill="#ff5252"/><circle cx="140" cy="270" r="4" fill="#4caf50"/>
+<text x="190" y="308" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">TP4056 + DW01</text>
+<rect x="114" y="206" width="12" height="12" fill="#1a1a1a"/><rect x="117.5" y="209.5" width="5" height="5" fill="#d4af37"/>
+<text x="120" y="232" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">IN+</text>
+<rect x="138" y="206" width="12" height="12" fill="#1a1a1a"/><rect x="141.5" y="209.5" width="5" height="5" fill="#d4af37"/>
+<text x="144" y="232" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">IN−</text>
+<rect x="262" y="242" width="12" height="12" fill="#1a1a1a"/><rect x="265.5" y="245.5" width="5" height="5" fill="#d4af37"/>
+<text x="256" y="251.5" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="end" font-weight="bold">OUT+</text>
+<rect x="262" y="266" width="12" height="12" fill="#1a1a1a"/><rect x="265.5" y="269.5" width="5" height="5" fill="#d4af37"/>
+<text x="256" y="275.5" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="end" font-weight="bold">OUT−</text>
+<rect x="150" y="322" width="12" height="12" fill="#1a1a1a"/><rect x="153.5" y="325.5" width="5" height="5" fill="#d4af37"/>
+<text x="156" y="316" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">B+</text>
+<rect x="174" y="322" width="12" height="12" fill="#1a1a1a"/><rect x="177.5" y="325.5" width="5" height="5" fill="#d4af37"/>
+<text x="180" y="316" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">B−</text>
+<rect x="68" y="400" width="200" height="74" rx="8" fill="#9fb4c8" stroke="#5f7486" stroke-width="2"/>
+<rect x="80" y="410" width="176" height="54" rx="4" fill="#2b3a4a"/>
+<text x="168.0" y="434" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">LiPo 1S 3,7 V</text>
+<text x="168.0" y="452" font-family="Helvetica, Arial, sans-serif" font-size="10" fill="#c9d1d9" text-anchor="middle" font-weight="normal">1500–2500 mAh</text>
+<path d="M156,328 L156,400" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M156,328 L156,400" fill="none" stroke="#d62728" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M180,328 L180,400" fill="none" stroke="#777777" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M180,328 L180,400" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268,248 L310,248 L310,150 L340,150" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268,248 L310,248 L310,150 L340,150" fill="none" stroke="#b8860b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120,212 L120,110 L540,110" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M120,212 L120,110 L540,110" fill="none" stroke="#ff7f0e" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="340" y1="150" x2="340" y2="280" stroke="#9aa0a6" stroke-width="3"/>
+<rect x="331" y="192.0" width="18" height="46" rx="8" fill="#e6cfa0" stroke="#a48a5a" stroke-width="1.5"/>
+<rect x="331" y="201.0" width="18" height="4" fill="#8b4513"/>
+<rect x="331" y="209.0" width="18" height="4" fill="#000"/>
+<rect x="331" y="217.0" width="18" height="4" fill="#ffd700"/>
+<rect x="331" y="231.0" width="18" height="4" fill="#d4af37"/>
+<line x1="340" y1="280" x2="340" y2="430" stroke="#9aa0a6" stroke-width="3"/>
+<rect x="331" y="332.0" width="18" height="46" rx="8" fill="#e6cfa0" stroke="#a48a5a" stroke-width="1.5"/>
+<rect x="331" y="341.0" width="18" height="4" fill="#8b4513"/>
+<rect x="331" y="349.0" width="18" height="4" fill="#000"/>
+<rect x="331" y="357.0" width="18" height="4" fill="#ffd700"/>
+<rect x="331" y="371.0" width="18" height="4" fill="#d4af37"/>
+<line x1="430" y1="280" x2="430" y2="430" stroke="#9aa0a6" stroke-width="3"/>
+<ellipse cx="430" cy="355.0" rx="13" ry="11" fill="#e0a526" stroke="#9a6d10" stroke-width="1.5"/>
+<line x1="540" y1="110" x2="540" y2="300" stroke="#9aa0a6" stroke-width="3"/>
+<rect x="531" y="182.0" width="18" height="46" rx="8" fill="#e6cfa0" stroke="#a48a5a" stroke-width="1.5"/>
+<rect x="531" y="191.0" width="18" height="4" fill="#8b4513"/>
+<rect x="531" y="199.0" width="18" height="4" fill="#000"/>
+<rect x="531" y="207.0" width="18" height="4" fill="#ff8c00"/>
+<rect x="531" y="221.0" width="18" height="4" fill="#d4af37"/>
+<line x1="540" y1="300" x2="540" y2="430" stroke="#9aa0a6" stroke-width="3"/>
+<rect x="531" y="342.0" width="18" height="46" rx="8" fill="#e6cfa0" stroke="#a48a5a" stroke-width="1.5"/>
+<rect x="531" y="351.0" width="18" height="4" fill="#8b4513"/>
+<rect x="531" y="359.0" width="18" height="4" fill="#2e8b57"/>
+<rect x="531" y="367.0" width="18" height="4" fill="#ff8c00"/>
+<rect x="531" y="381.0" width="18" height="4" fill="#d4af37"/>
+<circle cx="156" cy="328" r="3.2" fill="#d62728" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="156" cy="400" r="3.2" fill="#d62728" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="180" cy="328" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="180" cy="400" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="268" cy="248" r="3.2" fill="#b8860b" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="340" cy="150" r="3.2" fill="#b8860b" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="120" cy="212" r="3.2" fill="#ff7f0e" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="540" cy="110" r="3.2" fill="#ff7f0e" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="340" cy="280" r="6" fill="#1f77b4" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
+<circle cx="430" cy="280" r="6" fill="#1f77b4" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
+<circle cx="540" cy="300" r="3.2" fill="#2ca02c" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="540" cy="300" r="6" fill="#2ca02c" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
+<circle cx="268" cy="272" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="340" cy="430" r="6" fill="#222222" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
+<circle cx="430" cy="430" r="6" fill="#222222" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
+<circle cx="540" cy="430" r="6" fill="#222222" stroke="#000" stroke-opacity="0.6" stroke-width="1.2"/>
+<text x="78" y="240" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#1f2328" text-anchor="middle" font-weight="bold">USB-C</text>
+<rect x="245.6" y="193" width="128.9" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#b8860b" stroke-width="1"/>
+<text x="310" y="206" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">OUT+ (BAT)</text>
+<rect x="277.6" y="103" width="104.7" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#ff7f0e" stroke-width="1"/>
+<text x="330" y="116" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">IN+ (5V USB)</text>
+<text x="355" y="219.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold">100 kΩ</text>
+<text x="355" y="359.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold">100 kΩ</text>
+<text x="430" y="358.0" font-family="Helvetica, Arial, sans-serif" font-size="8" fill="#4a3000" text-anchor="middle" font-weight="bold">104</text>
+<text x="448" y="359.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold">100 nF</text>
+<text x="555" y="209.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold">10 kΩ</text>
+<text x="555" y="369.0" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#1f2328" text-anchor="start" font-weight="bold">15 kΩ</text>
+<rect x="453.9" y="423" width="32.2" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#222222" stroke-width="1"/>
+<text x="470" y="436" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">GND</text>
+<rect x="778" y="500" width="44" height="50" rx="10" fill="#c9ccd1" stroke="#7d8288" stroke-width="2"/>
+<rect x="560" y="440" width="240" height="170" rx="8" fill="#1e3a5f" stroke="#0f2440" stroke-width="2"/>
+<rect x="574" y="492" width="12" height="66" rx="2" fill="#d4af37"/>
+<rect x="658.0" y="488" width="44" height="44" fill="#202020"/>
+<circle cx="752" cy="510" r="4" fill="#4fa3ff"/>
+<text x="680.0" y="552" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="bold">ESP32-C3</text>
+<text x="680.0" y="568" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#c9d1d9" text-anchor="middle" font-weight="bold">SuperMini</text>
+<rect x="598" y="448" width="12" height="12" fill="#1a1a1a"/><rect x="601.5" y="451.5" width="5" height="5" fill="#d4af37"/>
+<text x="604" y="474" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">0</text>
+<rect x="622" y="448" width="12" height="12" fill="#1a1a1a"/><rect x="625.5" y="451.5" width="5" height="5" fill="#d4af37"/>
+<text x="628" y="474" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<rect x="646" y="448" width="12" height="12" fill="#1a1a1a"/><rect x="649.5" y="451.5" width="5" height="5" fill="#d4af37"/>
+<text x="652" y="474" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<rect x="670" y="448" width="12" height="12" fill="#1a1a1a"/><rect x="673.5" y="451.5" width="5" height="5" fill="#d4af37"/>
+<text x="676" y="474" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<rect x="694" y="448" width="12" height="12" fill="#1a1a1a"/><rect x="697.5" y="451.5" width="5" height="5" fill="#d4af37"/>
+<text x="700" y="474" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffe066" text-anchor="middle" font-weight="bold">4</text>
+<rect x="718" y="448" width="12" height="12" fill="#1a1a1a"/><rect x="721.5" y="451.5" width="5" height="5" fill="#d4af37"/>
+<text x="724" y="474" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">3V3</text>
+<rect x="742" y="448" width="12" height="12" fill="#1a1a1a"/><rect x="745.5" y="451.5" width="5" height="5" fill="#d4af37"/>
+<text x="748" y="474" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffe066" text-anchor="middle" font-weight="bold">GND</text>
+<rect x="766" y="448" width="12" height="12" fill="#1a1a1a"/><rect x="769.5" y="451.5" width="5" height="5" fill="#d4af37"/>
+<text x="772" y="474" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">5V</text>
+<rect x="598" y="590" width="12" height="12" fill="#1a1a1a"/><rect x="601.5" y="593.5" width="5" height="5" fill="#d4af37"/>
+<text x="604" y="584" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">21</text>
+<rect x="622" y="590" width="12" height="12" fill="#1a1a1a"/><rect x="625.5" y="593.5" width="5" height="5" fill="#d4af37"/>
+<text x="628" y="584" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">20</text>
+<rect x="646" y="590" width="12" height="12" fill="#1a1a1a"/><rect x="649.5" y="593.5" width="5" height="5" fill="#d4af37"/>
+<text x="652" y="584" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">10</text>
+<rect x="670" y="590" width="12" height="12" fill="#1a1a1a"/><rect x="673.5" y="593.5" width="5" height="5" fill="#d4af37"/>
+<text x="676" y="584" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">9</text>
+<rect x="694" y="590" width="12" height="12" fill="#1a1a1a"/><rect x="697.5" y="593.5" width="5" height="5" fill="#d4af37"/>
+<text x="700" y="584" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text>
+<rect x="718" y="590" width="12" height="12" fill="#1a1a1a"/><rect x="721.5" y="593.5" width="5" height="5" fill="#d4af37"/>
+<text x="724" y="584" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
+<rect x="742" y="590" width="12" height="12" fill="#1a1a1a"/><rect x="745.5" y="593.5" width="5" height="5" fill="#d4af37"/>
+<text x="748" y="584" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+<rect x="766" y="590" width="12" height="12" fill="#1a1a1a"/><rect x="769.5" y="593.5" width="5" height="5" fill="#d4af37"/>
+<text x="772" y="584" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="9" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<rect x="820" y="300" width="240" height="130" rx="6" fill="#4b2a7b" stroke="#00000066" stroke-width="2"/>
+<circle cx="829" cy="309" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
+<circle cx="1051" cy="309" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
+<circle cx="829" cy="421" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
+<circle cx="1051" cy="421" r="4" fill="#ffffff" fill-opacity="0.85" stroke="#00000055"/>
+<rect x="844" y="348" width="84" height="34" fill="#111"/>
+<text x="980" y="364" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="bold">MCP23017</text>
+<text x="980" y="380" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#d9c9f0" text-anchor="middle" font-weight="normal">0x20</text>
+<rect x="850" y="308" width="12" height="12" fill="#1a1a1a"/><rect x="853.5" y="311.5" width="5" height="5" fill="#d4af37"/>
+<text x="856" y="334" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">GPA0</text>
+<rect x="874" y="308" width="12" height="12" fill="#1a1a1a"/><rect x="877.5" y="311.5" width="5" height="5" fill="#d4af37"/>
+<text x="880" y="334" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">GPA1</text>
+<rect x="898" y="308" width="12" height="12" fill="#1a1a1a"/><rect x="901.5" y="311.5" width="5" height="5" fill="#d4af37"/>
+<text x="904" y="334" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">GPA2</text>
+<rect x="922" y="308" width="12" height="12" fill="#1a1a1a"/><rect x="925.5" y="311.5" width="5" height="5" fill="#d4af37"/>
+<text x="928" y="334" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">GPA3</text>
+<rect x="946" y="308" width="12" height="12" fill="#1a1a1a"/><rect x="949.5" y="311.5" width="5" height="5" fill="#d4af37"/>
+<text x="952" y="334" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffe066" text-anchor="middle" font-weight="bold">GPA4</text>
+<rect x="970" y="308" width="12" height="12" fill="#1a1a1a"/><rect x="973.5" y="311.5" width="5" height="5" fill="#d4af37"/>
+<text x="976" y="334" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">GPA5</text>
+<rect x="994" y="308" width="12" height="12" fill="#1a1a1a"/><rect x="997.5" y="311.5" width="5" height="5" fill="#d4af37"/>
+<text x="1000" y="334" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">GPA6</text>
+<rect x="1018" y="308" width="12" height="12" fill="#1a1a1a"/><rect x="1021.5" y="311.5" width="5" height="5" fill="#d4af37"/>
+<text x="1024" y="334" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">GPA7</text>
+<rect x="850" y="410" width="12" height="12" fill="#1a1a1a"/><rect x="853.5" y="413.5" width="5" height="5" fill="#d4af37"/>
+<text x="856" y="404" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">VDD</text>
+<rect x="874" y="410" width="12" height="12" fill="#1a1a1a"/><rect x="877.5" y="413.5" width="5" height="5" fill="#d4af37"/>
+<text x="880" y="404" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">VSS</text>
+<rect x="898" y="410" width="12" height="12" fill="#1a1a1a"/><rect x="901.5" y="413.5" width="5" height="5" fill="#d4af37"/>
+<text x="904" y="404" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">SCL</text>
+<rect x="922" y="410" width="12" height="12" fill="#1a1a1a"/><rect x="925.5" y="413.5" width="5" height="5" fill="#d4af37"/>
+<text x="928" y="404" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">SDA</text>
+<rect x="946" y="410" width="12" height="12" fill="#1a1a1a"/><rect x="949.5" y="413.5" width="5" height="5" fill="#d4af37"/>
+<text x="952" y="404" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">RST</text>
+<rect x="970" y="410" width="12" height="12" fill="#1a1a1a"/><rect x="973.5" y="413.5" width="5" height="5" fill="#d4af37"/>
+<text x="976" y="404" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">A0</text>
+<rect x="994" y="410" width="12" height="12" fill="#1a1a1a"/><rect x="997.5" y="413.5" width="5" height="5" fill="#d4af37"/>
+<text x="1000" y="404" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">A1</text>
+<rect x="1018" y="410" width="12" height="12" fill="#1a1a1a"/><rect x="1021.5" y="413.5" width="5" height="5" fill="#d4af37"/>
+<text x="1024" y="404" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="8" fill="#ffffff" text-anchor="middle" font-weight="bold">A2</text>
+<path d="M340,280 L533,280 A7,7 0 0 1 547,280 L700,280 L700,454" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M340,280 L533,280 A7,7 0 0 1 547,280 L700,280 L700,454" fill="none" stroke="#1f77b4" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M540,300 L693,300 A7,7 0 0 1 707,300 L952,300 L952,314" fill="none" stroke="#000000" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M540,300 L693,300 A7,7 0 0 1 707,300 L952,300 L952,314" fill="none" stroke="#2ca02c" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268,272 L290,272 L290,430 L693,430 A7,7 0 0 1 707,430 L748,430 L748,454" fill="none" stroke="#777777" stroke-opacity="0.45" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M268,272 L290,272 L290,430 L693,430 A7,7 0 0 1 707,430 L748,430 L748,454" fill="none" stroke="#222222" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="340" cy="280" r="3.2" fill="#1f77b4" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="700" cy="454" r="3.2" fill="#1f77b4" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="540" cy="300" r="3.2" fill="#2ca02c" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="952" cy="314" r="3.2" fill="#2ca02c" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="268" cy="272" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<circle cx="748" cy="454" r="3.2" fill="#222222" stroke="#000" stroke-opacity="0.5"/>
+<rect x="460.9" y="273" width="48.2" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#1f77b4" stroke-width="1"/>
+<text x="485" y="286" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">GPIO4</text>
+<rect x="603.9" y="293" width="32.2" height="18" rx="3" fill="#ffffff" fill-opacity="0.92" stroke="#2ca02c" stroke-width="1"/>
+<text x="620" y="306" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">USB</text>
+</svg>

@@ -1,0 +1,1564 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="4-channel Bluetooth volume mixer with a companion app for Windows and macOS">
+      
+      
+        <meta name="author" content="Aleks Attanasio">
+      
+      
+        <link rel="canonical" href="https://aleksattanasio.github.io/K-Loud/app/">
+      
+      
+        <link rel="prev" href="../how-it-works/">
+      
+      
+        <link rel="next" href="../technical/firmware/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../it/app/" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>App - K-Loud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/k-loud.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script id="kl-i18n" type="application/json">{"pcb3d": {"components": "Components", "error": "Couldn\u0027t load the 3D model", "front": "Front", "fullscreen": "Full screen", "iso": "Perspective", "load": "Load the 3D model (about 6 MB)", "loading": "Loading the model\u2026", "modules": "Modules", "top": "Top"}, "zoom": {"actual": "Actual size", "close": "Close", "fit": "Fit to window", "in": "Zoom in", "next": "Next image", "out": "Zoom out", "prev": "Previous image"}}</script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#app-manual" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="K-Loud" class="md-header__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            K-Loud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              App
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../it/app/" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../assembly/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Assembly
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../device/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Device
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../how-it-works/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  App
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../technical/firmware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="K-Loud" class="md-nav__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../assets/logo.svg" alt="logo">
+
+    </a>
+    K-Loud
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../assembly/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assembly
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assembly
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Printed circuit board (PCB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hand-wired Arduino Nano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/esp32c3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESP32-C3 SuperMini
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assembly/enclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D-printed enclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../device/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        macOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First connection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="First connection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nano-variant-com-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nano variant (COM port)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esp32-c3-variant-bluetooth-le" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ESP32-C3 variant (Bluetooth LE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encoders-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encoders page
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings page
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tray" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tray
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Technical documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical/firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical/protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../technical/app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#installation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Installation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Installation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        macOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#first-connection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        First connection
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="First connection">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nano-variant-com-port" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nano variant (COM port)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#esp32-c3-variant-bluetooth-le" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ESP32-C3 variant (Bluetooth LE)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#usage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Usage
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Usage">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encoders-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encoders page
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#settings-page" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Settings page
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tray" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tray
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="app-manual">App manual<a class="headerlink" href="#app-manual" title="Permanent link">&para;</a></h1>
+<p>The <strong>K-Loud</strong> app for Windows (Windows 10 version 2004 or later, Windows 11)
+and macOS (14.2 Sonoma or later, Intel and Apple Silicon) runs in the
+background with an icon in the notification area or in the menu bar, receives
+the device events over Bluetooth and adjusts the volume of the applications.
+Both versions have the same pages and the same features.</p>
+<p>It supports every variant of the device; you choose the transport in Settings:</p>
+<table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Transport</th>
+<th>Connection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arduino Nano + HC-05 (hand-wired or PCB)</td>
+<td><strong>Serial / COM port</strong> (classic Bluetooth SPP), default</td>
+<td>Pair in Windows, then COM port</td>
+</tr>
+<tr>
+<td>ESP32-C3 SuperMini</td>
+<td><strong>Bluetooth LE</strong> (Nordic UART service)</td>
+<td>No pairing and no COM port</td>
+</tr>
+</tbody>
+</table>
+<h2 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h2>
+<p>The app is a single executable for Windows 10 2004 or later; it needs no
+installation and no .NET runtime. Download it from the <a href="https://github.com/AleksAttanasio/K-Loud/releases/latest">latest release</a>
+(<code>K-Loud-X.Y.Z-win-x64.exe</code>) and feel free to rename it to <code>K-Loud.exe</code>.</p>
+<p>Only the latest release contains the executable: older versions can be built
+from the source archive attached to their release (see
+<a href="../technical/app/#build">build</a>).</p>
+<ol>
+<li>Copy <code>K-Loud.exe</code> to a permanent folder, for example <code>%LOCALAPPDATA%\K-Loud</code>.</li>
+<li>Double-click it: the main window opens. When you close it the app keeps
+   running in the notification area.</li>
+<li>If you want it to start with Windows, turn on <strong>Automatic startup</strong> on the
+   <em>Settings</em> page and press <strong>Save</strong>. With <em>Silent startup</em> (default) only the
+   tray icon appears when Windows starts.</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Move the executable to its final folder <strong>before</strong> turning on automatic
+startup: the Windows registry points to the file path.</p>
+</div>
+<p>To uninstall: turn off automatic startup, close the app with <em>Quit</em> in the tray
+menu and delete the executable and the <code>%APPDATA%\K-Loud</code> folder.</p>
+<h3 id="macos">macOS<a class="headerlink" href="#macos" title="Permanent link">&para;</a></h3>
+<p>From the <a href="https://github.com/AleksAttanasio/K-Loud/releases/latest">latest release</a>
+download the <code>.dmg</code> that fits your Mac ( menu → <em>About This Mac</em>):</p>
+<table>
+<thead>
+<tr>
+<th>Mac</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Apple Silicon (M1, M2, M3, M4…)</td>
+<td><code>K-Loud-X.Y.Z-osx-arm64.dmg</code></td>
+</tr>
+<tr>
+<td>Intel</td>
+<td><code>K-Loud-X.Y.Z-osx-x64.dmg</code></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Open the <code>.dmg</code> and drag <strong>K-Loud</strong> to <strong>Applications</strong>.</li>
+<li>The app is ad-hoc signed but not notarized by Apple, so macOS blocks it the
+   first time. Open <em>System Settings → Privacy &amp; Security</em> and press
+   <strong>Open Anyway</strong> next to the message about K-Loud (or, from Terminal,
+   <code>xattr -dr com.apple.quarantine /Applications/K-Loud.app</code>).</li>
+<li>Grant the permissions macOS asks for:<ul>
+<li><strong>Bluetooth</strong>: for the ESP32-C3 variant (Bluetooth LE);</li>
+<li><strong>System audio recording</strong>: to adjust the volume of individual apps
+  (without it only Master, Microphone and System sounds work);</li>
+<li><strong>Accessibility</strong> (<em>Privacy &amp; Security → Accessibility</em>): for Play/Pause
+  and next/previous track with a long press.</li>
+</ul>
+</li>
+<li>When you close the window the app stays in the menu bar and leaves the Dock.
+   <strong>Automatic startup</strong> on the <em>Settings</em> page creates a LaunchAgent
+   (<code>~/Library/LaunchAgents/com.kloud.app.plist</code>).</li>
+</ol>
+<p>Per-app volume uses Core Audio <em>process taps</em>: as long as an app is at 100% and
+not muted, its audio doesn't go through K-Loud.</p>
+<p>To uninstall: turn off automatic startup, close the app with <em>Quit</em> in the menu
+bar menu, move K-Loud to the Trash and delete
+<code>~/Library/Application Support/K-Loud</code>.</p>
+<h2 id="language">Language<a class="headerlink" href="#language" title="Permanent link">&para;</a></h2>
+<p>The app is in <strong>English</strong> by default. To switch to Italian open <strong>Settings →
+Language</strong> and pick <strong>Italiano</strong>: the whole interface, the tray / menu bar menu
+and the tooltips change immediately. Press <strong>Save</strong> to keep the choice
+(<em>Revert changes</em> goes back to the previous language).</p>
+<p>The generic names the app sends to the displays (<em>Microphone</em>, <em>System</em>,
+<em>Active app</em>) follow the saved language too. The firmware's own messages
+(<em>Waiting for BT</em>, <em>inactive</em>, <em>Low battery</em>…) are chosen when you install the
+firmware: see <a href="../technical/firmware/#display-language">display language</a>.</p>
+<h2 id="first-connection">First connection<a class="headerlink" href="#first-connection" title="Permanent link">&para;</a></h2>
+<h3 id="nano-variant-com-port">Nano variant (COM port)<a class="headerlink" href="#nano-variant-com-port" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Turn the device on. In Windows: <strong>Settings → Bluetooth &amp; devices → Add device → Bluetooth</strong>, choose <strong>K-Loud</strong> (PIN set on the HC-05, default <code>1234</code>).</li>
+<li>Windows creates two COM ports. The right one is the <strong>outgoing</strong> port: <em>More Bluetooth settings → COM Ports</em>, the "Outgoing" row named K-Loud.</li>
+<li>Start <code>K-Loud.exe</code>. With the port set to <code>auto</code> the app tries the last working port first, then all the others (it sends <code>PING</code> and waits for <code>PONG</code>). For a faster connection set the exact port on the <strong>Settings</strong> page.</li>
+</ol>
+<p>On macOS pair <strong>K-Loud</strong> in <em>System Settings → Bluetooth</em>: the
+<code>/dev/cu.K-Loud</code> port appears (or one named after the module, e.g.
+<code>/dev/cu.HC-05</code>), and <code>auto</code> tries it first.</p>
+<h3 id="esp32-c3-variant-bluetooth-le">ESP32-C3 variant (Bluetooth LE)<a class="headerlink" href="#esp32-c3-variant-bluetooth-le" title="Permanent link">&para;</a></h3>
+<p>BLE creates no COM ports and the device must not be added from <em>Bluetooth &amp;
+devices</em>: the app finds it and connects by itself.</p>
+<ol>
+<li>Make sure the computer's Bluetooth is on and turn the device on: the
+   displays show <code>Waiting for BT</code>.</li>
+<li>Start the app, open <strong>Settings → Bluetooth connection</strong> and choose the
+   <strong>Bluetooth LE (ESP32-C3)</strong> transport, then <strong>Save</strong>.</li>
+<li>The app looks for the device's advertising (Nordic UART service or the name
+   <code>K-Loud</code>), connects, enables notifications and sends <code>PING</code>; on the reply the
+   device sends <code>HELLO</code> and the app sends back names, volumes and configuration.
+   The status bar shows <em>Connected (BLE)</em>.</li>
+<li>The device address is saved (<code>LastBleAddress</code> in <code>config.json</code>) and tried
+   first on the next connections; if it doesn't answer the app goes back to
+   scanning. With more than one K-Loud turned on the app connects to the first
+   one it finds: delete <code>LastBleAddress</code> to change it.</li>
+</ol>
+<p>When the device goes into deep sleep it is no longer visible: the app keeps
+looking for it with a backoff (up to 30 s between attempts) and reconnects by
+itself when you wake it up by turning an encoder. <em>Reconnect</em> starts a new
+search right away.</p>
+<h2 id="usage">Usage<a class="headerlink" href="#usage" title="Permanent link">&para;</a></h2>
+<p>The window has a sidebar (collapsible with «) with the <strong>Encoders</strong> and
+<strong>Settings</strong> pages and, at the bottom, the <strong>Save</strong> button.</p>
+<h3 id="encoders-page">Encoders page<a class="headerlink" href="#encoders-page" title="Permanent link">&para;</a></h3>
+<p><img alt="Encoders page: four cards, one per knob, and the pool of apps playing audio at the bottom" data-gallery="app" src="../images/app/en/encoders.png" /></p>
+<p>At the top are the four encoder cards, each with a preview of its display. At
+the bottom is the <strong>pool of apps with audio</strong>: the applications that have an
+active audio session, with icon and name, refreshed every 2 seconds.</p>
+<ul>
+<li><strong>Drag</strong> an icon from the pool onto an encoder to assign the app to it. If
+  the encoder was controlling something else it switches to <em>Specific apps</em>.
+  The same app can be assigned to more than one encoder.</li>
+<li>Drag an app from one encoder to another to move it, or onto the pool (or use
+  ✕) to remove it.</li>
+<li>Apps that are assigned but not running are shown semi-transparent.</li>
+</ul>
+<p><img alt="Encoder card with the Options panel open: name on the display, sensitivity, acceleration, invert direction and long press" class="kl-side" data-gallery="app" src="../images/app/en/options.png" /></p>
+<p>For each of the 4 encoders:</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Controls</strong></td>
+<td><em>Master volume</em>, <em>Active application</em>, <em>Specific apps</em>, <em>Microphone</em>, <em>System sounds</em></td>
+</tr>
+<tr>
+<td><strong>Applications</strong></td>
+<td>Only for <em>Specific apps</em>: one or more apps dragged from the pool; with several apps the volume is applied to all of them</td>
+</tr>
+<tr>
+<td><strong>Options</strong> ▾</td>
+<td>The following items are in the card's collapsible panel</td>
+</tr>
+<tr>
+<td><strong>Name on the display</strong></td>
+<td>Alternative text (max 16 characters)</td>
+</tr>
+<tr>
+<td><strong>Sensitivity</strong></td>
+<td>Percentage points per step (0.5 – 10%)</td>
+</tr>
+<tr>
+<td><strong>Acceleration</strong></td>
+<td>Turning fast increases the step up to ×4</td>
+</tr>
+<tr>
+<td><strong>Invert direction</strong></td>
+<td>For encoders mounted the other way round</td>
+</tr>
+<tr>
+<td><strong>Long press</strong></td>
+<td>None, Play/Pause, Next/Previous track. A short press always toggles mute</td>
+</tr>
+</tbody>
+</table>
+<p>The black preview shows in real time what appears on the OLED.</p>
+<p><strong>Active application</strong>: follows the foreground window, but only if that app has
+an audio session. When you switch to a window without audio (e.g. File
+Explorer or the K-Loud window itself) the encoder keeps controlling the last
+valid app.</p>
+<h3 id="settings-page">Settings page<a class="headerlink" href="#settings-page" title="Permanent link">&para;</a></h3>
+<p><img alt="Settings page: language, Bluetooth connection, startup, displays and power saving" data-gallery="app" src="../images/app/en/settings.png" /></p>
+<ul>
+<li><strong>Language</strong>: <em>English</em> (default) or <em>Italiano</em>, see <a href="#language">Language</a>.</li>
+<li><strong>Transport</strong>: <em>Serial / COM port</em> (Nano variant, default) or <em>Bluetooth LE</em> (ESP32-C3 variant). When you change it and save, the app closes the current connection and looks for the device with the new transport.</li>
+<li><strong>Serial port</strong> (serial transport only): <code>auto</code> or the HC-05's COM port; <em>Reconnect</em> starts a new search.</li>
+<li><strong>Startup</strong>: automatic startup with Windows (<code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> key, no administrator rights) or with macOS (LaunchAgent) and silent startup in the tray / menu bar.</li>
+<li><strong>Displays and power saving</strong>: dim, display-off and deep sleep timeouts, brightness, power saving with USB too. Sent to the device and stored in its EEPROM (Nano) or NVS (ESP32-C3).</li>
+</ul>
+<p>Changes take effect with <strong>Save</strong>; <em>Revert changes</em> goes back to the last saved
+configuration.</p>
+<h3 id="tray">Tray<a class="headerlink" href="#tray" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Closing the window does <strong>not</strong> quit the app: it stays in the notification area.</li>
+<li>Click the icon: opens the window. Right-click: <em>Open K-Loud</em>, <em>Reconnect device</em>, <em>Quit</em>.</li>
+<li>The tooltip shows the connection state and the battery.</li>
+<li>Starting <code>K-Loud.exe</code> a second time reopens the window of the instance that is already running.</li>
+<li>On macOS the icon is in the menu bar, with the same menu; clicking the Dock icon or opening the app again also reopens the window.</li>
+</ul>
+<h2 id="files">Files<a class="headerlink" href="#files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%APPDATA%\K-Loud\config.json</code></td>
+<td>Configuration (if corrupted it is saved as <code>.bak</code> and the app starts from the defaults)</td>
+</tr>
+<tr>
+<td><code>%APPDATA%\K-Loud\error.log</code></td>
+<td>Unhandled errors</td>
+</tr>
+</tbody>
+</table>
+<p>On macOS the same files are in <code>~/Library/Application Support/K-Loud/</code>.</p>
+<p>For the internal structure of the app see the <a href="../technical/app/">technical documentation</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../how-it-works/" class="md-footer__link md-footer__link--prev" aria-label="Previous: How it works">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                How it works
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../technical/firmware/" class="md-footer__link md-footer__link--next" aria-label="Next: Firmware">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Firmware
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Aleks Attanasio
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/zoom.js"></script>
+      
+        <script src="../javascripts/pcb3d.js"></script>
+      
+        <script src="../javascripts/circuito.js"></script>
+      
+    
+  </body>
+</html>

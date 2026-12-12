@@ -1,0 +1,1775 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="4-channel Bluetooth volume mixer with a companion app for Windows and macOS">
+      
+      
+        <meta name="author" content="Aleks Attanasio">
+      
+      
+        <link rel="canonical" href="https://aleksattanasio.github.io/K-Loud/technical/app/">
+      
+      
+        <link rel="prev" href="../protocol/">
+      
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../it/technical/app/" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>App - K-Loud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/k-loud.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script id="kl-i18n" type="application/json">{"pcb3d": {"components": "Components", "error": "Couldn\u0027t load the 3D model", "front": "Front", "fullscreen": "Full screen", "iso": "Perspective", "load": "Load the 3D model (about 6 MB)", "loading": "Loading the model\u2026", "modules": "Modules", "top": "Top"}, "zoom": {"actual": "Actual size", "close": "Close", "fit": "Fit to window", "in": "Zoom in", "next": "Next image", "out": "Zoom out", "prev": "Previous image"}}</script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#app-technical-documentation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="K-Loud" class="md-header__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            K-Loud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              App
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../it/technical/app/" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../assembly/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Assembly
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../device/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Device
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../app/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  App
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../firmware/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="K-Loud" class="md-nav__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    K-Loud
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../assembly/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assembly
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assembly
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assembly/pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Printed circuit board (PCB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assembly/nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hand-wired Arduino Nano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assembly/esp32c3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESP32-C3 SuperMini
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assembly/enclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D-printed enclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../device/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Technical documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../firmware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        macOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flow-of-an-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow of an event
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#volume-computation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volume computation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#localization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contributing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contributing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#build" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Build">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#macos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        macOS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#release" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Release
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#flow-of-an-event" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Flow of an event
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#volume-computation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Volume computation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#transports" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Transports
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Configuration
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#localization" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Localization
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#contributing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contributing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="app-technical-documentation">App technical documentation<a class="headerlink" href="#app-technical-documentation" title="Permanent link">&para;</a></h1>
+<p>Sources in <a href="https://github.com/AleksAttanasio/K-Loud/tree/develop/desktop"><code>desktop/</code></a>:
+C# for <strong>.NET 10</strong>: a WPF app for Windows (<code>net10.0-windows10.0.19041.0</code>, so
+Windows 10 2004 or later) and an Avalonia app for macOS 14.2+ (<code>net10.0</code>, Intel
+and Apple Silicon) with the same UI. For usage see the <a href="../../app/">app manual</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/KLoud.Core</code></td>
+<td>Logic without UI: protocol, transports, audio, mixer, configuration, interface texts, Windows integration</td>
+</tr>
+<tr>
+<td><code>src/KLoud.App</code></td>
+<td>WPF UI (MVVM), tray icon, single instance. Produces <code>K-Loud.exe</code></td>
+</tr>
+<tr>
+<td><code>src/KLoud.Mac</code></td>
+<td>Avalonia UI for macOS: same window and same theme, menu bar, single instance. Reuses <code>ChannelViewModel</code> and <code>SettingsViewModel</code> from <code>KLoud.App</code></td>
+</tr>
+<tr>
+<td><code>src/KLoud.Platform.Mac</code></td>
+<td>macOS implementations of the <code>KLoud.Core</code> interfaces (audio, BLE, foreground, media keys, automatic startup) via P/Invoke</td>
+</tr>
+<tr>
+<td><code>native/KLoudMacNative</code></td>
+<td>Swift library (<code>libKLoudMacNative.dylib</code>) with a C API: Core Audio, process tap, CoreBluetooth, AppKit</td>
+</tr>
+<tr>
+<td><code>packaging/macos</code></td>
+<td><code>Info.plist</code>, entitlements, icon and <code>build-macos.sh</code> for <code>.app</code> and <code>.dmg</code></td>
+</tr>
+<tr>
+<td><code>tests/KLoud.Core.Tests</code></td>
+<td>xUnit tests of <code>KLoud.Core</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>KLoud.Core</code> and the tests are multi-target (<code>net10.0-windows10.0.19041.0;net10.0</code>):
+the <code>net10.0</code> target only lacks the Windows implementations (NAudio Core Audio,
+WinRT BLE, Win32), excluded in the csproj.</p>
+<p>NuGet dependencies: <strong>NAudio.Wasapi</strong> (Core Audio API, Windows only),
+<strong>System.IO.Ports</strong> (serial), <strong>Avalonia</strong> (macOS only); the BLE transport on
+Windows uses the WinRT <code>Windows.Devices.Bluetooth</code> APIs included in the target
+framework.</p>
+<p>On macOS the Swift library adjusts the volume of individual apps with a Core
+Audio <em>process tap</em> (macOS 14.2+): for each app whose volume is not 100% or that
+is muted it creates a tap that silences the original audio and a private
+aggregate device that plays it on the output with the requested gain. Apps are
+grouped by <code>.app</code> bundle (the name is the lowercase <code>CFBundleExecutable</code>, like
+the process name on Windows), so the configuration has the same format.</p>
+<h2 id="build">Build<a class="headerlink" href="#build" title="Permanent link">&para;</a></h2>
+<p>Requirement: <a href="https://dotnet.microsoft.com/download">.NET SDK 10</a>.</p>
+<p><div class="highlight"><pre><span></span><code>dotnet<span class="w"> </span>build<span class="w"> </span>desktop/KLoud.sln
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>dotnet<span class="w"> </span><span class="nb">test</span><span class="w"> </span>desktop/KLoud.sln
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>dotnet<span class="w"> </span>run<span class="w"> </span>--project<span class="w"> </span>desktop/src/KLoud.App
+</code></pre></div></p>
+<p>Single executable, no need to install the .NET runtime:</p>
+<div class="highlight"><pre><span></span><code>dotnet<span class="w"> </span>publish<span class="w"> </span>desktop/src/KLoud.App<span class="w"> </span>-c<span class="w"> </span>Release<span class="w"> </span>-r<span class="w"> </span>win-x64<span class="w"> </span>--self-contained<span class="w"> </span>-p:PublishSingleFile<span class="o">=</span><span class="nb">true</span><span class="w"> </span>-o<span class="w"> </span>publish
+</code></pre></div>
+<p>The result is <code>publish/K-Loud.exe</code> (see <a href="../../app/#installation">installation</a>).</p>
+<h3 id="macos">macOS<a class="headerlink" href="#macos" title="Permanent link">&para;</a></h3>
+<p>Requirements: .NET SDK 10 and Xcode 16 (or the Command Line Tools with Swift
+5.9+), on a Mac with macOS 14.2 or later. On macOS <code>dotnet build desktop/KLoud.sln</code>
+also builds the WPF app (<code>EnableWindowsTargeting</code> in <code>Directory.Build.props</code>),
+but only Windows runs it.</p>
+<div class="highlight"><pre><span></span><code>desktop/packaging/macos/build-macos.sh<span class="w"> </span>osx-arm64<span class="w"> </span><span class="m">1</span>.0.0
+</code></pre></div>
+<p>The script builds the Swift library for the requested architecture
+(<code>osx-arm64</code> or <code>osx-x64</code>, cross-compiling too), publishes <code>KLoud.Mac</code> as a
+self-contained single file, assembles <code>K-Loud.app</code>, signs it ad-hoc with
+hardened runtime and entitlements and creates <code>dist/K-Loud-1.0.0-osx-arm64.dmg</code>.
+Intermediate files go to <code>desktop/artifacts/</code>.</p>
+<h2 id="release">Release<a class="headerlink" href="#release" title="Permanent link">&para;</a></h2>
+<p>App releases are automatic, with the
+<a href="https://github.com/AleksAttanasio/K-Loud/blob/develop/.github/workflows/release-app.yml"><code>release-app.yml</code></a>
+workflow. It starts with an <code>app-vX.Y.Z</code> tag (<code>vX.Y.Z</code> tags without prefix are
+PCB versions):</p>
+<p><div class="highlight"><pre><span></span><code>git<span class="w"> </span>tag<span class="w"> </span>app-v1.0.0
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </span>app-v1.0.0
+</code></pre></div></p>
+<p>The workflow:</p>
+<ol>
+<li>builds three artifacts in parallel, with the version taken from the tag
+   (<code>-p:Version=X.Y.Z</code>; <code>&lt;Version&gt;</code> in the csproj only applies to local builds):<ul>
+<li><code>windows-latest</code>: tests and single-file <code>dotnet publish</code> → <code>K-Loud-X.Y.Z-win-x64.exe</code>;</li>
+<li><code>macos-15</code>: tests (<code>net10.0</code>) and <code>build-macos.sh osx-arm64</code> → <code>K-Loud-X.Y.Z-osx-arm64.dmg</code>;</li>
+<li><code>macos-15</code>: tests and <code>build-macos.sh osx-x64</code> (cross-compiled) → <code>K-Loud-X.Y.Z-osx-x64.dmg</code>;</li>
+</ul>
+</li>
+<li>creates the <code>K-Loud X.Y.Z</code> release with the three files and marks it as <em>Latest</em>;</li>
+<li>removes the executables from the previous <code>app-v*</code> releases, adding a note:
+   only the source archives remain there.</li>
+</ol>
+<p>It refuses to publish a tag lower than the latest existing <code>app-v*</code>, so the
+latest version is never left without binaries. To republish an existing tag
+there is the manual run (<em>Actions → Release app → Run workflow</em>).</p>
+<p>The <code>.dmg</code> files are ad-hoc signed and not notarized: macOS asks for
+confirmation on first launch (see <a href="../../app/#macos">installation on macOS</a>).</p>
+<h2 id="architecture">Architecture<a class="headerlink" href="#architecture" title="Permanent link">&para;</a></h2>
+<pre class="mermaid"><code>flowchart LR
+    subgraph App[KLoud.App]
+        UI[MainWindow + ViewModels]
+        Tray[TrayIcon]
+    end
+    subgraph Core[KLoud.Core]
+        Host[MixerHost&lt;br/&gt;MTA thread, 250 ms tick]
+        Mixer
+        Audio[CoreAudioBackend]
+        Fg[ForegroundTracker]
+        Keys[MediaKeys]
+        Conn[SwitchableDeviceConnection]
+        Ser[DeviceConnection&lt;br/&gt;COM port]
+        Ble[BleDeviceConnection&lt;br/&gt;Nordic UART]
+        Proto[ProtocolParser / Writer]
+        Cfg[ConfigStore]
+        Loc[Loc / Strings]
+    end
+    UI &lt;--&gt; Host
+    Tray --&gt; Conn
+    Host --&gt; Mixer
+    Mixer --&gt; Audio
+    Mixer --&gt; Fg
+    Mixer --&gt; Keys
+    Mixer &lt;--&gt; Conn
+    Conn --&gt; Ser
+    Conn --&gt; Ble
+    Ser --&gt; Proto
+    Ble --&gt; Proto
+    UI --&gt; Cfg
+    UI --&gt; Loc</code></pre>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Protocol/ProtocolParser</code>, <code>ProtocolWriter</code>, <code>DeviceMessages</code></td>
+<td>Parsing of the device lines and formatting of the <a href="../protocol/">protocol</a> commands</td>
+</tr>
+<tr>
+<td><code>Device/IDeviceConnection</code></td>
+<td>Abstraction shared by the transports: message/state events, <code>Send</code>, <code>Reconnect</code>; the app depends only on this</td>
+</tr>
+<tr>
+<td><code>Device/SwitchableDeviceConnection</code></td>
+<td>Uses the transport chosen in the configuration and swaps it when it changes, without recreating mixer and UI</td>
+</tr>
+<tr>
+<td><code>Device/DeviceConnection</code></td>
+<td>Serial transport: dedicated thread, port detection, <code>PING</code> heartbeat every 5 s, reconnection with backoff</td>
+</tr>
+<tr>
+<td><code>Device/BleDeviceConnection</code></td>
+<td>BLE transport: scanning, Nordic UART GATT, same handshake, heartbeat and backoff (up to 30 s)</td>
+</tr>
+<tr>
+<td><code>Device/NordicUart</code></td>
+<td>Service UUIDs, splitting writes into 20-byte chunks, <code>LineAssembler</code> to rebuild lines from notifications</td>
+</tr>
+<tr>
+<td><code>Audio/IAudioBackend</code>, <code>CoreAudioBackend</code></td>
+<td>Master/microphone/system sounds volumes and per-application sessions (NAudio)</td>
+</tr>
+<tr>
+<td><code>Mixing/Mixer</code></td>
+<td>Applies encoders and buttons, follows the active app, sends only the changes to the device</td>
+</tr>
+<tr>
+<td><code>Mixing/MixerHost</code></td>
+<td>Runs the mixer on a dedicated MTA thread (COM objects always stay on the same thread), tick every 250 ms</td>
+</tr>
+<tr>
+<td><code>Mixing/VolumeMath</code></td>
+<td>Computes the new volume from detents, sensitivity, acceleration and inversion</td>
+</tr>
+<tr>
+<td><code>Platform/ForegroundTracker</code></td>
+<td>Process of the foreground window (Win32)</td>
+</tr>
+<tr>
+<td><code>Platform/MediaKeys</code></td>
+<td>Sends the media keys (Play/Pause, next/previous track)</td>
+</tr>
+<tr>
+<td><code>Platform/AutoStart</code></td>
+<td>Automatic startup in the <code>HKCU\...\Run</code> key, without administrator rights</td>
+</tr>
+<tr>
+<td><code>Config/AppConfig</code>, <code>ConfigStore</code></td>
+<td>Configuration model and JSON saving</td>
+</tr>
+<tr>
+<td><code>Localization/Strings</code>, <code>Loc</code></td>
+<td>Interface texts in English and Italian and current language (see <a href="#localization">Localization</a>)</td>
+</tr>
+<tr>
+<td><code>KLoud.App</code></td>
+<td>Window (Encoders and Settings pages), app drag &amp; drop (<code>Behaviors/AppDragDrop</code>), icon cache, tray, single instance</td>
+</tr>
+</tbody>
+</table>
+<h3 id="flow-of-an-event">Flow of an event<a class="headerlink" href="#flow-of-an-event" title="Permanent link">&para;</a></h3>
+<ol>
+<li>The device sends <code>E2:3</code> (encoder 2, three detents).</li>
+<li>The transport rebuilds the line and hands it to <code>ProtocolParser</code>; the event
+   reaches <code>MixerHost</code>, which queues it on its thread.</li>
+<li><code>Mixer</code> resolves the channel target (for <em>Active application</em> it uses the
+   last foreground process with an audio session), computes the new volume with
+   <code>VolumeMath.Apply</code> and sets it through <code>IAudioBackend</code>.</li>
+<li>On the next tick the mixer compares the state with what was already sent and
+   sends the device only what changed (<code>V2:47:0</code>, possibly <code>N2:...</code>).</li>
+<li><code>ChannelChanged</code> updates the display preview in the UI.</li>
+</ol>
+<p>On the device's <code>HELLO</code> the sent state is reset and the mixer sends the
+configuration (<code>C</code>), names (<code>N</code>) and volumes (<code>V</code>) of all channels again.</p>
+<h3 id="volume-computation">Volume computation<a class="headerlink" href="#volume-computation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>new = current + detents × StepPercent × factor / 100   (clamped to 0..1)
+</code></pre></div>
+<p>With <em>Acceleration</em> on, the factor depends on the time since the previous event
+of the same encoder (the device aggregates detents every ~20 ms):</p>
+<table>
+<thead>
+<tr>
+<th>Interval</th>
+<th>Factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt; 40 ms</td>
+<td>4</td>
+</tr>
+<tr>
+<td>&lt; 80 ms</td>
+<td>2.5</td>
+</tr>
+<tr>
+<td>&lt; 150 ms</td>
+<td>1.5</td>
+</tr>
+<tr>
+<td>otherwise</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p><em>Invert direction</em> flips the sign of the detents before the computation.</p>
+<h3 id="transports">Transports<a class="headerlink" href="#transports" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Serial (<code>DeviceConnection</code>)</th>
+<th>BLE (<code>BleDeviceConnection</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discovery</td>
+<td>Configured port, otherwise last working port and then all the others</td>
+<td>Saved address, otherwise advertising scan (NUS service or name <code>K-Loud</code>)</td>
+</tr>
+<tr>
+<td>Handshake</td>
+<td><code>PING</code> → <code>PONG</code>, then <code>HELLO</code> from the device</td>
+<td>Enable TX notifications, <code>PING</code> → <code>PONG</code>, <code>HELLO</code></td>
+</tr>
+<tr>
+<td>Heartbeat</td>
+<td><code>PING</code> every 5 s</td>
+<td><code>PING</code> every 5 s</td>
+</tr>
+<tr>
+<td>Saved data</td>
+<td><code>LastWorkingPort</code></td>
+<td><code>LastBleAddress</code></td>
+</tr>
+</tbody>
+</table>
+<p>The device considers the link lost after 12 s without messages from the computer.</p>
+<h2 id="configuration">Configuration<a class="headerlink" href="#configuration" title="Permanent link">&para;</a></h2>
+<p><code>%APPDATA%\K-Loud\config.json</code>, written by <code>ConfigStore</code>. If the file is
+corrupted it is renamed to <code>.bak</code> and the app starts from the defaults.
+Unhandled errors end up in <code>%APPDATA%\K-Loud\error.log</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Default</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Transport</code></td>
+<td><code>Serial</code></td>
+<td><code>Serial</code> (COM port) or <code>Ble</code></td>
+</tr>
+<tr>
+<td><code>PortName</code></td>
+<td><code>auto</code></td>
+<td>Fixed COM port or automatic search</td>
+</tr>
+<tr>
+<td><code>LastWorkingPort</code>, <code>LastBleAddress</code></td>
+<td>—</td>
+<td>Last device found, tried first</td>
+</tr>
+<tr>
+<td><code>StartWithWindows</code></td>
+<td><code>false</code></td>
+<td>Automatic startup</td>
+</tr>
+<tr>
+<td><code>StartMinimized</code></td>
+<td><code>true</code></td>
+<td>Automatic startup in the tray only</td>
+</tr>
+<tr>
+<td><code>Language</code></td>
+<td><code>English</code></td>
+<td>App language: <code>English</code> or <code>Italian</code></td>
+</tr>
+<tr>
+<td><code>Device.DimSeconds</code> / <code>OffSeconds</code> / <code>SleepMinutes</code></td>
+<td>15 / 60 / 10</td>
+<td>Energy saver timeouts (<code>C</code> command)</td>
+</tr>
+<tr>
+<td><code>Device.Contrast</code></td>
+<td>200</td>
+<td>Display brightness 1..255</td>
+</tr>
+<tr>
+<td><code>Device.EnergySaverOnUsb</code></td>
+<td><code>false</code></td>
+<td>Timeouts active with USB too</td>
+</tr>
+<tr>
+<td><code>Channels[0..3].Target</code></td>
+<td><code>Master</code></td>
+<td><code>Master</code>, <code>ActiveApplication</code>, <code>Applications</code>, <code>Microphone</code>, <code>SystemSounds</code></td>
+</tr>
+<tr>
+<td><code>Channels[].Applications</code></td>
+<td><code>[]</code></td>
+<td>Process names for <code>Applications</code></td>
+</tr>
+<tr>
+<td><code>Channels[].Label</code></td>
+<td>—</td>
+<td>Alternative name on the display (max 16 characters)</td>
+</tr>
+<tr>
+<td><code>Channels[].StepPercent</code></td>
+<td>2</td>
+<td>Percentage points per detent (0.5–10)</td>
+</tr>
+<tr>
+<td><code>Channels[].Acceleration</code></td>
+<td><code>true</code></td>
+<td>Acceleration</td>
+</tr>
+<tr>
+<td><code>Channels[].Invert</code></td>
+<td><code>false</code></td>
+<td>Direction inversion</td>
+</tr>
+<tr>
+<td><code>Channels[].LongPress</code></td>
+<td><code>MediaPlayPause</code></td>
+<td><code>None</code>, <code>MediaPlayPause</code>, <code>MediaNextTrack</code>, <code>MediaPreviousTrack</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="localization">Localization<a class="headerlink" href="#localization" title="Permanent link">&para;</a></h2>
+<p>The interface is in English by default, with Italian selectable from
+<em>Settings → Language</em>. All the texts live in
+<code>KLoud.Core/Localization/Strings.cs</code>: two dictionaries (<code>English</code>, <code>Italian</code>)
+with the same keys, shared by the WPF and the Avalonia app. Platform variants
+have the <code>Windows</code> / <code>Mac</code> suffix (e.g. <code>SettingsStartWithOsMac</code>).</p>
+<ul>
+<li><code>Loc.Instance</code> is the current language: indexer <code>Loc.Instance["Key"]</code>,
+  <code>Format(key, args)</code> with the language's culture (times, decimals) and the
+  <code>LanguageChanged</code> event.</li>
+<li>
+<p>In the views the texts are bindings to the indexer, the same in XAML and AXAML:</p>
+<div class="highlight"><pre><span></span><code><span class="nt">&lt;TextBlock</span><span class="w"> </span><span class="na">Text=</span><span class="s">"{Binding [SettingsLanguage], Source={x:Static loc:Loc.Instance}}"</span><span class="w"> </span><span class="nt">/&gt;</span>
+</code></pre></div>
+<p>When the language changes <code>Loc</code> notifies <code>Item[]</code> and every binding updates
+without restarting the app.
+- Texts built in code (page title, connection state, save messages, items of
+  the <code>Option&lt;T&gt;</code> combo boxes, tray and menu bar menus) are recomputed on
+  <code>LanguageChanged</code>.
+- <code>SettingsViewModel.Language</code> applies the language immediately as a preview;
+  it is saved to <code>config.json</code> with <strong>Save</strong> and restored by <em>Revert changes</em>.
+- The <code>Mixer</code> runs on another thread and uses the saved configuration's language
+  (<code>Strings.Get(config.Language, …)</code>) for the generic names sent to the displays
+  (<code>DeviceMicrophone</code>, <code>DeviceSystem</code>, <code>DeviceActiveApp</code>).</p>
+</li>
+</ul>
+<p>To add a text: new key in both dictionaries (the <code>LocalizationTests</code> test fails
+if one is missing), then the binding in the view.</p>
+<h2 id="tests">Tests<a class="headerlink" href="#tests" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>dotnet<span class="w"> </span><span class="nb">test</span><span class="w"> </span>desktop/KLoud.sln
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ProtocolTests</code></td>
+<td>Parsing and formatting of the messages</td>
+</tr>
+<tr>
+<td><code>NordicUartTests</code></td>
+<td>Splitting into 20-byte chunks and rebuilding the lines</td>
+</tr>
+<tr>
+<td><code>SwitchableDeviceConnectionTests</code></td>
+<td>Choosing and changing the transport</td>
+</tr>
+<tr>
+<td><code>MixerTests</code></td>
+<td>Applying encoders and buttons, sync with the device, language of the generic names</td>
+</tr>
+<tr>
+<td><code>VolumeMathTests</code></td>
+<td>Step, acceleration, inversion, limits</td>
+</tr>
+<tr>
+<td><code>ConfigTests</code></td>
+<td>Normalization and saving of the configuration</td>
+</tr>
+<tr>
+<td><code>SerialPortNamesTests</code></td>
+<td>Filtering and sorting of the <code>/dev/cu.*</code> ports on macOS</td>
+</tr>
+<tr>
+<td><code>LocalizationTests</code></td>
+<td>Same keys and placeholders in both languages, ASCII display names ≤ 16 characters, language change notification</td>
+</tr>
+</tbody>
+</table>
+<p><code>Mixer</code> depends only on interfaces (<code>IAudioBackend</code>, <code>IForegroundTracker</code>,
+<code>IMediaKeys</code>, <code>IDeviceLink</code>), so the tests use fake implementations without
+hardware or real audio.</p>
+<h2 id="contributing">Contributing<a class="headerlink" href="#contributing" title="Permanent link">&para;</a></h2>
+<ul>
+<li><code>main</code>: stable releases; <code>develop</code>: integration. Every <code>feature/*</code>, <code>bugfix/*</code>
+  or <code>docs/*</code> branch starts from <code>develop</code> and is merged back there.</li>
+<li>Commits follow <a href="https://www.conventionalcommits.org/">Conventional Commits</a>
+  (<code>feat</code>, <code>fix</code>, <code>docs</code>, <code>chore</code>, <code>test</code>, <code>refactor</code>).</li>
+<li>The documentation site updates itself on every push to <code>develop</code> that changes
+  <code>docs/</code> or <code>mkdocs.yml</code>. It is bilingual (<code>mkdocs-static-i18n</code> plugin): each
+  page has an English version <code>page.md</code> and an Italian one <code>page.it.md</code>, to be
+  updated together. Local preview:
+  <code>pip install -r docs/requirements.txt &amp;&amp; mkdocs serve</code>.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../protocol/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Protocol">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Protocol
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Aleks Attanasio
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+        <script src="../../javascripts/pcb3d.js"></script>
+      
+        <script src="../../javascripts/circuito.js"></script>
+      
+    
+  </body>
+</html>

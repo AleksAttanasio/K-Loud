@@ -1,0 +1,1882 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="4-channel Bluetooth volume mixer with a companion app for Windows and macOS">
+      
+      
+        <meta name="author" content="Aleks Attanasio">
+      
+      
+        <link rel="canonical" href="https://aleksattanasio.github.io/K-Loud/technical/firmware/">
+      
+      
+        <link rel="prev" href="../../app/">
+      
+      
+        <link rel="next" href="../protocol/">
+      
+      
+        
+          <link rel="alternate" href="./" hreflang="en">
+        
+          <link rel="alternate" href="../../it/technical/firmware/" hreflang="it">
+        
+      
+      
+      <link rel="icon" href="../../assets/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Firmware - K-Loud</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/k-loud.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <script id="kl-i18n" type="application/json">{"pcb3d": {"components": "Components", "error": "Couldn\u0027t load the 3D model", "front": "Front", "fullscreen": "Full screen", "iso": "Perspective", "load": "Load the 3D model (about 6 MB)", "loading": "Loading the model\u2026", "modules": "Modules", "top": "Top"}, "zoom": {"actual": "Actual size", "close": "Close", "fit": "Fit to window", "in": "Zoom in", "next": "Next image", "out": "Zoom out", "prev": "Previous image"}}</script>
+
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#firmware-technical-documentation" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="K-Loud" class="md-header__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            K-Loud
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Firmware
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+    
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="Select language">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="./" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="../../it/technical/firmware/" hreflang="it" class="md-select__link">
+              Italiano
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../assembly/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Assembly
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../device/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Device
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../how-it-works/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  How it works
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../app/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  App
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Technical documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="K-Loud" class="md-nav__button md-logo" aria-label="K-Loud" data-md-component="logo">
+      
+  <img src="../../assets/logo.svg" alt="logo">
+
+    </a>
+    K-Loud
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/AleksAttanasio/K-Loud" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"/></svg>
+  </div>
+  <div class="md-source__repository">
+    AleksAttanasio/K-Loud
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../assembly/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assembly
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Assembly
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assembly/pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Printed circuit board (PCB)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assembly/nano/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hand-wired Arduino Nano
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assembly/esp32c3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ESP32-C3 SuperMini
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../assembly/enclosure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3D-printed enclosure
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../device/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-it-works/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How it works
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technical documentation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Technical documentation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Firmware
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#common-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#energy-saver-state-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Energy saver state machine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#displays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Displays
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#display-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-nano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Nano
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Arduino Nano">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Libraries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-and-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build and upload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specifics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specifics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hc-05-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HC-05 configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#esp32-c3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ESP32-C3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ESP32-C3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-and-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core and libraries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-and-upload_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build and upload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pins_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specifics_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specifics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../app/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    App
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#common-architecture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Common architecture
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Common architecture">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#main-loop" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Main loop
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#energy-saver-state-machine" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Energy saver state machine
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#displays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Displays
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#display-language" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Display language
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#arduino-nano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Arduino Nano
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Arduino Nano">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Libraries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-and-upload" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build and upload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pins" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specifics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specifics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#hc-05-configuration" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HC-05 configuration
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#esp32-c3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ESP32-C3
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="ESP32-C3">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#core-and-libraries" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Core and libraries
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#build-and-upload_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Build and upload
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pins_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pins
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#specifics_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Specifics
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="firmware-technical-documentation">Firmware technical documentation<a class="headerlink" href="#firmware-technical-documentation" title="Permanent link">&para;</a></h1>
+<p>The firmware comes as two Arduino sketches with the same structure and the same
+<a href="../protocol/">protocol</a> messages:</p>
+<table>
+<thead>
+<tr>
+<th>Sketch</th>
+<th>Board</th>
+<th>Bluetooth</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud"><code>firmware/K-Loud/</code></a></td>
+<td>Arduino Nano (ATmega328P, 5 V, 16 MHz): hand-wired and PCB variants</td>
+<td>HC-05 on AltSoftSerial, 38400 baud</td>
+<td><code>1.0.0</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud-ESP32C3"><code>firmware/K-Loud-ESP32C3/</code></a></td>
+<td>ESP32-C3 SuperMini</td>
+<td>Built-in BLE, Nordic UART</td>
+<td><code>1.0.0-c3</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/tools/hc05_setup"><code>firmware/tools/hc05_setup/</code></a></td>
+<td>Arduino Nano</td>
+<td>—</td>
+<td>AT configuration of the HC-05</td>
+</tr>
+</tbody>
+</table>
+<p>The version is in <code>FW_VERSION</code> (<code>config.h</code>) and is sent to the computer in the <code>HELLO</code> message.</p>
+<h2 id="common-architecture">Common architecture<a class="headerlink" href="#common-architecture" title="Permanent link">&para;</a></h2>
+<p>Both sketches are split into the same modules:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config.h</code></td>
+<td>Pins, timings, battery thresholds, energy saver defaults, display language</td>
+</tr>
+<tr>
+<td><code>strings.h</code></td>
+<td>Texts shown on the displays, in English or Italian</td>
+</tr>
+<tr>
+<td><code>encoders.*</code></td>
+<td>Interrupt-driven quadrature decoding (debouncing state table), buttons with short/long press</td>
+</tr>
+<tr>
+<td><code>displays.*</code></td>
+<td>4 SSD1306 128×32 OLEDs through a TCA9548A with a single shared U8g2 object</td>
+</tr>
+<tr>
+<td><code>protocol.*</code></td>
+<td>Parser of the received lines, event sending, link detection</td>
+</tr>
+<tr>
+<td><code>settings.*</code></td>
+<td>Energy saver settings in non-volatile memory</td>
+</tr>
+<tr>
+<td><code>power.*</code></td>
+<td>Battery and USB measurement, sleep</td>
+</tr>
+<tr>
+<td><code>*.ino</code></td>
+<td>State machine and main loop</td>
+</tr>
+<tr>
+<td><code>expander.*</code></td>
+<td>ESP32-C3 only: minimal MCP23017 driver</td>
+</tr>
+</tbody>
+</table>
+<h3 id="main-loop">Main loop<a class="headerlink" href="#main-loop" title="Permanent link">&para;</a></h3>
+<p>On every iteration the loop:</p>
+<ol>
+<li>reads the lines from the computer (<code>Protocol::poll</code>) and updates the link
+   state (no message for 12 s = computer disconnected, displays on <code>Waiting for BT</code>);</li>
+<li>if there is encoder activity it wakes the displays up; if they were off it
+   discards the detents and the press in progress, so the first input doesn't
+   change the volume;</li>
+<li>sends the button events (<code>B&lt;i&gt;:S</code> / <code>B&lt;i&gt;:L</code>, long press ≥ 600 ms,
+   25 ms debounce) and, every 20 ms, the detents aggregated per channel (<code>E&lt;i&gt;:&lt;delta&gt;</code>);</li>
+<li>every 2 s measures battery and USB; every 30 s, or when USB changes, sends
+   <code>P:&lt;mV&gt;:&lt;usb&gt;:&lt;pct&gt;</code>;</li>
+<li>updates the displays (at most ~30 fps, only the channels that changed);</li>
+<li>handles the energy saver timeouts.</li>
+</ol>
+<h3 id="energy-saver-state-machine">Energy saver state machine<a class="headerlink" href="#energy-saver-state-machine" title="Permanent link">&para;</a></h3>
+<pre class="mermaid"><code>stateDiagram-v2
+    [*] --&gt; Active
+    Active --&gt; Dimmed: no input for dim s
+    Dimmed --&gt; DisplaysOff: no input for off s
+    DisplaysOff --&gt; DeepSleep: no input for sleep min, no computer
+    Dimmed --&gt; Active: input or volume changed by the computer
+    DisplaysOff --&gt; Active: input (discarded) or volume from the computer
+    DeepSleep --&gt; Active: encoder (Nano also button)</code></pre>
+<table>
+<thead>
+<tr>
+<th>State</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Active</td>
+<td>—</td>
+<td>Set contrast (default 200)</td>
+</tr>
+<tr>
+<td>Dimmed</td>
+<td><code>dim</code> = 15 s</td>
+<td>Contrast <code>DIM_CONTRAST</code> (0)</td>
+</tr>
+<tr>
+<td>Displays off</td>
+<td><code>off</code> = 60 s</td>
+<td>OLEDs in power-save</td>
+</tr>
+<tr>
+<td>Deep sleep</td>
+<td><code>sleep</code> = 10 min, only without a computer</td>
+<td>Bluetooth off, MCU in deep sleep</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>With USB connected the timeouts are disabled, unless <code>usbSaver</code> = 1.</li>
+<li><code>0</code> disables that single timeout.</li>
+<li>Battery below <code>BAT_CRITICAL_MV</code> (3400 mV) without USB: message
+  <code>Low battery / Plug in USB</code> for 3 s, then deep sleep. Readings below
+  2500 mV are considered invalid (no battery) and ignored.</li>
+<li>The values come from the computer with the <code>C</code> command and are saved in
+  non-volatile memory, so they apply even without the computer.</li>
+</ul>
+<h3 id="displays">Displays<a class="headerlink" href="#displays" title="Permanent link">&para;</a></h3>
+<p>The TCA9548A (0x70) selects one of channels 0–3; each has an OLED at 0x3C.
+A single U8g2 object is reused for all 4 displays, selecting the multiplexer
+channel before each drawing.</p>
+<table>
+<thead>
+<tr>
+<th>Screen</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waiting</td>
+<td><code>K-Loud</code>, <code>CHn</code>, <code>Waiting for BT</code>, battery icon (with <code>+</code> on USB)</td>
+</tr>
+<tr>
+<td>Channel</td>
+<td>Name (truncated so it doesn't cover the volume), <code>NN%</code> / <code>MUTE</code> / <code>--</code>, full bar, dashed bar (mute) or <code>inactive</code></td>
+</tr>
+<tr>
+<td>Message</td>
+<td>Two centred lines, e.g. <code>Low battery</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="display-language">Display language<a class="headerlink" href="#display-language" title="Permanent link">&para;</a></h2>
+<p>The firmware texts are in <strong>English</strong> by default. The language is chosen at
+build time with <code>KLOUD_LANG</code> in <code>config.h</code> (the same in both sketches); the
+texts live in <code>strings.h</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Text</th>
+<th><code>KLOUD_LANG_EN</code> (default)</th>
+<th><code>KLOUD_LANG_IT</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Waiting for the computer</td>
+<td><code>Waiting for BT</code></td>
+<td><code>Attesa BT...</code></td>
+</tr>
+<tr>
+<td>Target not available</td>
+<td><code>inactive</code></td>
+<td><code>non attivo</code></td>
+</tr>
+<tr>
+<td>Low battery</td>
+<td><code>Low battery</code> / <code>Plug in USB</code></td>
+<td><code>Batteria scarica</code> / <code>Collega l'USB</code></td>
+</tr>
+<tr>
+<td>Mute</td>
+<td><code>MUTE</code></td>
+<td><code>MUTE</code></td>
+</tr>
+</tbody>
+</table>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio" /><input id="__tabbed_1_2" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="__tabbed_1_1">Arduino IDE</label><label for="__tabbed_1_2">arduino-cli</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<p>In <code>config.h</code> change the line</p>
+<div class="highlight"><pre><span></span><code><span class="cp">#define KLOUD_LANG KLOUD_LANG_EN</span>
+</code></pre></div>
+<p>to <code>#define KLOUD_LANG KLOUD_LANG_IT</code>, then build and upload as usual.</p>
+</div>
+<div class="tabbed-block">
+<p>Without touching the sources, add the definition to the build
+(<code>2</code> = <code>KLOUD_LANG_IT</code>):</p>
+<div class="highlight"><pre><span></span><code>arduino-cli<span class="w"> </span>compile<span class="w"> </span>--fqbn<span class="w"> </span>arduino:avr:nano<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-property<span class="w"> </span><span class="s2">"compiler.cpp.extra_flags=-DKLOUD_LANG=2"</span><span class="w"> </span>firmware/K-Loud
+arduino-cli<span class="w"> </span>compile<span class="w"> </span>--fqbn<span class="w"> </span>esp32:esp32:esp32c3:CDCOnBoot<span class="o">=</span>cdc<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--build-property<span class="w"> </span><span class="s2">"compiler.cpp.extra_flags=-DKLOUD_LANG=2"</span><span class="w"> </span>firmware/K-Loud-ESP32C3
+</code></pre></div>
+<p>Then upload with <code>arduino-cli upload</code> as shown below.</p>
+</div>
+</div>
+</div>
+<p>The app language is chosen inside the app instead (see <a href="../../app/#language">Language</a>)
+and is independent of the firmware's: the generic names the app sends to the
+displays (<em>Microphone</em>, <em>System</em>…) follow the app language.</p>
+<h2 id="arduino-nano">Arduino Nano<a class="headerlink" href="#arduino-nano" title="Permanent link">&para;</a></h2>
+<h3 id="libraries">Libraries<a class="headerlink" href="#libraries" title="Permanent link">&para;</a></h3>
+<p>Install them from the Arduino IDE Library Manager (or with <code>arduino-cli lib install</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>U8g2</strong> (olikraus)</td>
+<td>SSD1306 OLED driver in page mode</td>
+</tr>
+<tr>
+<td><strong>AltSoftSerial</strong> (Paul Stoffregen)</td>
+<td>Serial to the HC-05 on D8/D9</td>
+</tr>
+</tbody>
+</table>
+<p><code>Wire</code>, <code>EEPROM</code> and the AVR libraries are included in the <code>arduino:avr</code> core.</p>
+<h3 id="build-and-upload">Build and upload<a class="headerlink" href="#build-and-upload" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio" /><input id="__tabbed_2_2" name="__tabbed_2" type="radio" /><div class="tabbed-labels"><label for="__tabbed_2_1">Arduino IDE</label><label for="__tabbed_2_2">arduino-cli</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Open <code>firmware/K-Loud/K-Loud.ino</code>.</li>
+<li>Board: <strong>Arduino Nano</strong>; Processor: <strong>ATmega328P</strong> (or <strong>ATmega328P (Old Bootloader)</strong> for many CH340 clones).</li>
+<li>Upload over USB. The HC-05 is on D8/D9, so there's no need to disconnect it during the upload.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>arduino-cli<span class="w"> </span>core<span class="w"> </span>install<span class="w"> </span>arduino:avr
+arduino-cli<span class="w"> </span>lib<span class="w"> </span>install<span class="w"> </span>U8g2<span class="w"> </span>AltSoftSerial
+arduino-cli<span class="w"> </span>compile<span class="w"> </span>--fqbn<span class="w"> </span>arduino:avr:nano<span class="w"> </span>firmware/K-Loud
+arduino-cli<span class="w"> </span>upload<span class="w"> </span>--fqbn<span class="w"> </span>arduino:avr:nano<span class="w"> </span>-p<span class="w"> </span>COM4<span class="w"> </span>firmware/K-Loud
+</code></pre></div>
+<p>Replace <code>COM4</code> with the board's port: <code>arduino-cli board list</code> shows it as
+<em>Serial Port (USB)</em> (clones appear as <em>USB-SERIAL CH340</em>). The
+<em>Standard Serial over Bluetooth link</em> ports won't do. If the upload fails
+with <code>not in sync</code> / <code>programmer is not responding</code>, the board uses the old
+bootloader: try again with <code>--fqbn arduino:avr:nano:cpu=atmega328old</code>.</p>
+</div>
+</div>
+</div>
+<p>Reference footprint: ~20.7 KB of flash (67%) and ~1.3 KB of static RAM (63%).</p>
+<h3 id="pins">Pins<a class="headerlink" href="#pins" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encoder 1 CLK / DT / SW</td>
+<td>D2 / D3 / D4</td>
+</tr>
+<tr>
+<td>Encoder 2 CLK / DT / SW</td>
+<td>D5 / D6 / D7</td>
+</tr>
+<tr>
+<td>Encoder 3 CLK / DT / SW</td>
+<td>D10 / D11 / D12</td>
+</tr>
+<tr>
+<td>Encoder 4 CLK / DT / SW</td>
+<td>A0 / A1 / A2</td>
+</tr>
+<tr>
+<td>HC-05 TXD → / → RXD</td>
+<td>D8 (AltSoftSerial RX) / D9 (TX, with divider)</td>
+</tr>
+<tr>
+<td>HC-05 STATE</td>
+<td>A3 (HIGH when connected: rising edge → <code>HELLO</code>)</td>
+</tr>
+<tr>
+<td>HC-05 power</td>
+<td>D13 (HIGH = on, via NPN + P-MOSFET)</td>
+</tr>
+<tr>
+<td>I2C SDA / SCL</td>
+<td>A4 / A5, <strong>100 kHz</strong> (more tolerant of the HC-05's noise)</td>
+</tr>
+<tr>
+<td>Battery measurement</td>
+<td>A6, 100k/100k divider</td>
+</tr>
+<tr>
+<td>USB detection</td>
+<td>A7, 10k/10k divider (USB present above 4000 mV)</td>
+</tr>
+</tbody>
+</table>
+<p>The encoder ISRs read the <code>PIND</code>/<code>PINB</code>/<code>PINC</code> registers directly through
+pin-change interrupts: if you change the pins in <code>config.h</code> update the ISRs in
+<code>encoders.cpp</code> too.</p>
+<h3 id="specifics">Specifics<a class="headerlink" href="#specifics" title="Permanent link">&para;</a></h3>
+<ul>
+<li>In the loop the CPU enters <code>SLEEP_MODE_IDLE</code> between events; the ADC is on
+  only during measurements; SPI and Timer2 are off.</li>
+<li>The U8g2 buffer is in <em>page mode</em> (128 B) to fit in the 2 KB of RAM.</li>
+<li>Deep sleep: HC-05 turned off by D13, MCU in <code>SLEEP_MODE_PWR_DOWN</code> with BOD
+  disabled; wake-up comes from the pin-change interrupts of encoders <strong>and</strong>
+  buttons and execution resumes from the loop (no reset).</li>
+<li>Settings in EEPROM with magic number <code>0x4B4C</code> ("KL") and version;
+  <code>EEPROM.put</code> writes only the changed bytes.</li>
+<li>In deep sleep the residual consumption is dominated by the Nano board (power
+  LED, CH340 USB chip) and by the MT3608 boost: see the
+  <a href="../../assembly/nano/#estimated-consumption">estimated consumption</a>.</li>
+</ul>
+<h3 id="hc-05-configuration">HC-05 configuration<a class="headerlink" href="#hc-05-configuration" title="Permanent link">&para;</a></h3>
+<p>The HC-05 must be configured once (name <code>K-Loud</code>, PIN, 38400 baud) with AT
+commands: the procedure and the <code>firmware/tools/hc05_setup</code> sketch are
+described in <a href="../../assembly/nano/#hc-05-configuration">HC-05 configuration</a>.</p>
+<h2 id="esp32-c3">ESP32-C3<a class="headerlink" href="#esp32-c3" title="Permanent link">&para;</a></h2>
+<h3 id="core-and-libraries">Core and libraries<a class="headerlink" href="#core-and-libraries" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Espressif <strong>esp32</strong> core, version <strong>3.x</strong></td>
+<td>Board manager URL: <code>https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></td>
+</tr>
+<tr>
+<td><strong>U8g2</strong> (olikraus)</td>
+<td>SSD1306 OLED driver with full framebuffer (512 B)</td>
+</tr>
+</tbody>
+</table>
+<p><code>Wire</code>, <code>Preferences</code> (NVS) and the <code>BLE</code> library are included in the core.</p>
+<h3 id="build-and-upload_1">Build and upload<a class="headerlink" href="#build-and-upload_1" title="Permanent link">&para;</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio" /><input id="__tabbed_3_2" name="__tabbed_3" type="radio" /><div class="tabbed-labels"><label for="__tabbed_3_1">Arduino IDE</label><label for="__tabbed_3_2">arduino-cli</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<ol>
+<li>Open <code>firmware/K-Loud-ESP32C3/K-Loud-ESP32C3.ino</code>.</li>
+<li>Board: <strong>ESP32C3 Dev Module</strong> (or <strong>Nologo ESP32C3 Super Mini</strong>, if available).</li>
+<li><strong>USB CDC On Boot: Enabled</strong> (the SuperMini has no USB-serial chip: it is programmed from the native USB).</li>
+<li>Upload. If the port doesn't show up: hold <strong>BOOT</strong>, press and release <strong>RESET</strong>, then release BOOT.</li>
+</ol>
+</div>
+<div class="tabbed-block">
+<div class="highlight"><pre><span></span><code>arduino-cli<span class="w"> </span>core<span class="w"> </span>install<span class="w"> </span>esp32:esp32<span class="w"> </span>--additional-urls<span class="w"> </span>https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli<span class="w"> </span>lib<span class="w"> </span>install<span class="w"> </span>U8g2
+arduino-cli<span class="w"> </span>compile<span class="w"> </span>--fqbn<span class="w"> </span>esp32:esp32:esp32c3:CDCOnBoot<span class="o">=</span>cdc<span class="w"> </span>firmware/K-Loud-ESP32C3
+arduino-cli<span class="w"> </span>upload<span class="w"> </span>--fqbn<span class="w"> </span>esp32:esp32:esp32c3:CDCOnBoot<span class="o">=</span>cdc<span class="w"> </span>-p<span class="w"> </span>COM5<span class="w"> </span>firmware/K-Loud-ESP32C3
+</code></pre></div>
+</div>
+</div>
+</div>
+<h3 id="pins_1">Pins<a class="headerlink" href="#pins_1" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Pin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encoder 1–4 CLK</td>
+<td>GPIO 0, 1, 3, 5 (the only ones, together with 2 and 4, that can wake from deep sleep)</td>
+</tr>
+<tr>
+<td>Encoder 1–4 DT</td>
+<td>GPIO 6, 7, 10, 20</td>
+</tr>
+<tr>
+<td>Encoder 1–4 buttons</td>
+<td>MCP23017 (0x20) GPA0–GPA3</td>
+</tr>
+<tr>
+<td>USB detection</td>
+<td>MCP23017 GPA4, 10k/15k divider</td>
+</tr>
+<tr>
+<td>I2C SDA / SCL</td>
+<td>GPIO21 / GPIO9, 400 kHz</td>
+</tr>
+<tr>
+<td>Battery measurement</td>
+<td>GPIO4 (ADC1_CH4), 100k/100k divider, calibrated ADC</td>
+</tr>
+</tbody>
+</table>
+<p>The reasons behind the pin choices are explained in the <a href="../../assembly/esp32c3/#esp32-c3-supermini-pinout">ESP32-C3 assembly</a>.</p>
+<h3 id="specifics_1">Specifics<a class="headerlink" href="#specifics_1" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>BLE</strong>: Nordic UART service named <code>K-Loud</code>; notifications are split into
+  20-byte chunks (<code>BLE_CHUNK</code>) to work with the default MTU. Details in the
+  <a href="../protocol/#ble-transport-esp32-c3">protocol</a>.</li>
+<li>The buttons are read from the MCP23017 every 5 ms (<code>BUTTON_POLL_MS</code>); the
+  encoders use GPIO interrupts with the same state table as the Nano.</li>
+<li>The encoder ISRs are in IRAM and use only data in RAM (<code>DRAM_ATTR</code>), because
+  they can fire while the flash is busy saving the settings.</li>
+<li>CPU at 80 MHz in the active state.</li>
+<li>Settings in NVS through <code>Preferences</code>.</li>
+<li>Deep sleep: BLE off, wake-up <strong>only by turning an encoder</strong> (the buttons go
+  through the MCP23017). On wake-up the C3 restarts from <code>setup()</code>: settings and
+  state are reloaded, the computer reconnects and sends names and volumes again
+  after the <code>HELLO</code>. The detent that woke the device doesn't change the volume.</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../../app/" class="md-footer__link md-footer__link--prev" aria-label="Previous: App">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                App
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../protocol/" class="md-footer__link md-footer__link--next" aria-label="Next: Protocol">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Protocol
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; Aleks Attanasio
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy", "content.tabs.link"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/zoom.js"></script>
+      
+        <script src="../../javascripts/pcb3d.js"></script>
+      
+        <script src="../../javascripts/circuito.js"></script>
+      
+    
+  </body>
+</html>
