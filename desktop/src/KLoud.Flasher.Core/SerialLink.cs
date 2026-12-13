@@ -122,7 +122,10 @@ public sealed class SerialLink : ISerialLink
         Thread.Sleep(250);
         _port.DtrEnable = true;
         _port.RtsEnable = true;
-        Thread.Sleep(50);
+        // Il bootloader è pronto dopo ~100 ms (avvio del quarzo + inizializzazione): se il primo
+        // GET_SYNC arriva prima, Optiboot lo legge storpiato ed esce. 200 ms stanno ben dentro
+        // la sua finestra di ~1 s.
+        Thread.Sleep(200);
         DiscardInput();
     }
 

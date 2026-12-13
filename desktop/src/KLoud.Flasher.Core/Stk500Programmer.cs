@@ -30,12 +30,17 @@ public sealed class Stk500Programmer
     private readonly int _syncAttempts;
     private readonly int _timeoutMs;
 
+    private readonly int _resets;
+
     /// <param name="open">Apre la porta alla velocità indicata.</param>
-    public Stk500Programmer(Func<int, ISerialLink> open, int syncAttempts = 10, int timeoutMs = 300)
+    /// <param name="syncAttempts">Tentativi di GET_SYNC dopo ogni reset.</param>
+    /// <param name="resets">Reset della scheda per ogni velocità.</param>
+    public Stk500Programmer(Func<int, ISerialLink> open, int syncAttempts = 4, int timeoutMs = 300, int resets = 3)
     {
         _open = open;
         _syncAttempts = syncAttempts;
         _timeoutMs = timeoutMs;
+        _resets = resets;
     }
 
     public static Stk500Programmer ForPort(string portName) => new(baud => SerialLink.Open(portName, baud));
@@ -80,7 +85,18 @@ public sealed class Stk500Programmer
 
     private bool TrySync(ISerialLink link, CancellationToken ct)
     {
-        link.PulseReset();
+        // Un byte arrivato mentre il bootloader si avvia può essere letto storpiato: Optiboot allora
+        // esce subito (watchdog) e parte il vecchio firmware. Per questo si riprova da un nuovo reset.
+        for (var r = 0; r < _resets; r++)
+        {
+            link.PulseReset();
+            if (TrySyncAfterReset(link, ct)) return true;
+        }
+        return false;
+    }
+
+    private bool TrySyncAfterReset(ISerialLink link, CancellationToken ct)
+    {
         for (var i = 0; i < _syncAttempts; i++)
         {
             ct.ThrowIfCancellationRequested();
