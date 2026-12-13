@@ -8,7 +8,7 @@ le posizioni di connettori, moduli e fori sono quelle del progetto KiCad, lette 
 
 - **Guscio**: piano superiore e pareti in un solo pezzo, con spigoli arrotondati e linea
   minimale. Da fuori si vedono solo le 4 manopole, le finestre dei display e, sul lato
-  destro, USB-C di ricarica, pulsante di accensione e USB del Nano.
+  destro, USB-C di ricarica e pulsante di accensione.
 - **Base**: piastra piatta, senza bordi, che entra a filo nel guscio. Porta la PCB e la
   batteria e si fissa al guscio con 4 viti dal basso.
 
@@ -16,24 +16,52 @@ le posizioni di connettori, moduli e fori sono quelle del progetto KiCad, lette 
 |---|---|
 | Ingombro | 185,7 × 67,4 × 37,5 mm (manopole escluse) |
 | Canali | Passo 42 mm: manopola davanti, display dietro |
-| Lato destro | USB-C del TP4056, pulsante da 12 mm sopra di essa, USB del Nano |
+| Lato destro | USB-C del TP4056 e pulsante da 12 mm sopra di essa |
 | Viteria | 4 inserti a caldo M3, 4 viti M3 × 12 a testa svasata piana |
+
+## Modello 3D interattivo
+
+<div class="kl-pcb3d kl-enc3d" data-model="../../../images/scocca/k-loud-scocca.glb"></div>
+
+Trascina per ruotare, rotella per lo zoom, tasto destro (o due dita) per spostare la
+vista. Passando sopra un pezzo ne compare il nome. **Esploso** solleva il guscio per
+vedere la base popolata, **Guscio trasparente** mostra l'interno a scocca chiusa e
+**Cavi** fa comparire in arancio gli ingombri di spine JST e fili, compreso il percorso
+dei fili del pulsante. I file da stampare sono nella cartella
+[`hardware/enclosure/stl`](https://github.com/AleksAttanasio/K-Loud/tree/develop/hardware/enclosure/stl).
+
+## Come è verificata
 
 Il modello è generato da uno script parametrico per FreeCAD,
 [`hardware/enclosure/kloud_enclosure.py`](https://github.com/AleksAttanasio/K-Loud/tree/develop/hardware/enclosure).
 Lo script ricostruisce la PCB con tutti i componenti e controlla che guscio, base,
 PCB, moduli ed encoder non si compenetrino. Fra gli ingombri controllati ci sono
-anche le spine JST con i cavi e il pulsante con il suo dado. I controlli sono tre:
+anche le spine JST con i cavi, il pulsante con il suo dado e il percorso dei suoi fili.
+I controlli sono tre:
 
 - **a scocca chiusa** nessun pezzo si compenetra con un altro;
 - **giochi**: fra guscio (con encoder, display e pulsante) e ciò che sta sulla base
-  restano almeno 1 mm (`CLEAR`), anche fra bordo della PCB e pareti e attorno ai
-  connettori USB nelle aperture;
+  restano almeno 1 mm (`CLEAR`), anche fra bordo della PCB e pareti, attorno alla
+  USB-C nella sua apertura e fra la USB del Nano e la parete;
 - **chiusura**: il guscio, con tutto quello che porta, scende dall'alto sulla base senza
   urtare niente lungo la corsa.
 
 L'esito è in `check_report.json` (`interferenze`, `giochi_sotto_1mm`,
 `urti_in_chiusura`: tutte e tre le liste devono essere vuote).
+
+Due punti meritano una verifica a parte:
+
+- **Arduino Nano.** La sua USB non ha un foro: resta chiusa dentro la scocca. La presa
+  mini-USB sporge mezzo millimetro dal bordo della PCB, quindi dietro di essa la parete
+  destra ha una nicchia profonda 0,8 mm (la parete resta spessa 1,4 mm). Così fra presa e
+  guscio resta 1,3 mm (`gioco_guscio_arduino_nano_mm`).
+- **Fili del pulsante.** Il pulsante sta sulla parete destra, il connettore SW0 dall'altra
+  parte della PCB, verso il retro. I fili partono dal retro del pulsante e vanno verso il
+  retro della scocca, sopra il Nano e sotto l'encoder 4. Poi girano a sinistra fra le
+  cornici dei display e le spine JST e scendono su SW0. Lo script modella questo
+  percorso come un fascio di 3,5 × 3,5 mm e controlla che non attraversi niente: sono
+  circa 106 mm. Con il margine per le saldature e per aprire la scocca servono fili
+  lunghi **almeno 14 cm** (`fili_pulsante_mm`).
 
 ## Come è fatta
 
@@ -71,14 +99,14 @@ dado resta nascosto sotto la manopola.
 **Il pulsante di accensione** è un pulsante da pannello da 12 mm (flangia Ø 14 mm, dado
 esagonale da 16 mm, filetto lungo 10 mm). Il foro da 12,2 mm è sopra la USB-C, all'altezza
 giusta perché il dado possa girare con 1 mm di gioco sopra il TP4056 e sotto il piano.
-Le aperture delle due USB sono 1 mm più larghe del connettore su ogni lato, con un
-ribasso esterno per il corpo della spina.
+L'apertura della USB-C è 1 mm più larga del connettore su ogni lato, con un ribasso
+esterno per il corpo della spina.
 
 ## Cosa serve oltre alla PCB
 
 | Q.tà | Articolo | Note |
 |---|---|---|
-| 1 | Pulsante da pannello **12 mm a ritenuta** (autobloccante) con fili | Sostituisce l'interruttore: SW0 vuole un contatto che resta chiuso. Uno a impulso non va bene |
+| 1 | Pulsante da pannello **12 mm a ritenuta** (autobloccante) con fili lunghi almeno 14 cm | Sostituisce l'interruttore: SW0 vuole un contatto che resta chiuso. Uno a impulso non va bene |
 | 4 | Inserti filettati a caldo M3, Ø esterno ~4 mm, lunghi 4–5,7 mm | Nelle 4 colonnine del guscio (foro Ø 4,0 mm, profondo 7 mm) |
 | 4 | Viti M3 × 12 a testa svasata piana (ISO 10642) | Dalla base |
 | 4 | Piedini adesivi in gomma Ø 10 mm | Nelle sedi sotto la base |
@@ -122,12 +150,15 @@ Intersezione*.
    premi il bordo anteriore negli agganci.
 5. Collega i cavetti JST di encoder, display, batteria (PW0) e pulsante (SW0). Per
    lavorare comodo appoggia il guscio capovolto dietro la base, come un libro aperto.
+   Fai passare i fili del pulsante come nel modello 3D (pulsante **Cavi**): dal
+   pulsante verso il retro sopra il Nano, poi a sinistra fra le cornici dei display e
+   le spine JST, fino a SW0.
 6. Fai il [collaudo](pcb.md#collaudo) prima di chiudere.
 7. Chiudi: la base entra a filo nel guscio. Avvita le 4 viti M3 × 12 dal basso, poi
    attacca i piedini.
 
-Per riprogrammare il Nano non serve aprire: la sua USB è raggiungibile dal foro sul lato
-destro.
+La USB del Nano non è raggiungibile da fuori: per riprogrammarlo svita le 4 viti, solleva
+il guscio e collega il cavo al Nano. La ricarica resta sulla USB-C del lato destro.
 
 ## File e rigenerazione
 
@@ -137,8 +168,9 @@ destro.
 | `K-Loud_scocca.FCStd` | Documento FreeCAD: pezzi da stampare + PCB e componenti di riferimento |
 | `K-Loud_guscio.step`, `K-Loud_base.step` | Per modificarli in altri CAD |
 | `stl/` | STL già orientati per la stampa |
-| `check_report.json` | Dimensioni, posizione dei fori sul lato destro, interferenze, giochi minimi |
+| `check_report.json` | Dimensioni, posizione dei fori sul lato destro, gioco del Nano, fili del pulsante, interferenze, giochi minimi |
 | `render_blender.py` | Render di questa pagina (Blender) |
+| `export_web.py` | Modello 3D di questa pagina (`docs/images/scocca/k-loud-scocca.glb`, Blender) |
 
 Dopo una modifica alla PCB (quindi a `componenti.json`) o ai parametri, rigenera dalla
 cartella `hardware/enclosure`:
@@ -148,6 +180,15 @@ cartella `hardware/enclosure`:
 ```
 
 e controlla che in `check_report.json` le liste `interferenze`, `giochi_sotto_1mm` e
-`urti_in_chiusura` siano vuote. I parametri più probabili da adattare sono in cima allo
+`urti_in_chiusura` siano vuote. Su Windows `freecadcmd.exe` è nella cartella `bin` di
+FreeCAD. Per aggiornare render e modello 3D, esporta anche le mesh e passale a Blender:
+
+```bash
+KLOUD_RENDER_DIR=/tmp/kloud freecadcmd -c "exec(open('kloud_enclosure.py').read())"
+blender -b -P render_blender.py -- /tmp/kloud ../../docs/images/scocca
+blender -b -P export_web.py -- /tmp/kloud ../../docs/images/scocca/k-loud-scocca.glb
+```
+ I parametri più probabili da adattare sono in cima allo
 script: `MOD_GAP`, `EC0_H`, `CLEAR` (gioco minimo), le misure di encoder (`KY_L`,
-`KY_W`), pulsante (`BTN_*`), batteria (`BAT`) e display (`OLED_*`).
+`KY_W`), pulsante (`BTN_*`), batteria (`BAT`) e display (`OLED_*`). Con
+`NANO_USB_PORT = True` torna il foro per la USB del Nano.

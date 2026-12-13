@@ -354,7 +354,8 @@ async function mount(container) {
 
 function init() {
   const t = i18n();
-  document.querySelectorAll(".kl-pcb3d:not([data-ready])").forEach((c) => {
+  // .kl-enc3d usa gli stessi stili ma è gestito da enclosure3d.js
+  document.querySelectorAll(".kl-pcb3d:not(.kl-enc3d):not([data-ready])").forEach((c) => {
     c.dataset.ready = "1";
     // Il modello pesa alcuni MB: si carica solo su richiesta.
     const start = el("button", "kl-pcb3d__start", c);

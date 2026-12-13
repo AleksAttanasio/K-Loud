@@ -83,6 +83,7 @@ extra_css:
 extra_javascript:
   - javascripts/zoom.js
   - javascripts/pcb3d.js
+  - javascripts/enclosure3d.js
   - javascripts/circuito.js
 
 # Labels of the interactive components (image viewer, 3D model, diagrams), per language:
@@ -108,6 +109,44 @@ extra:
         components: Components
         modules: Modules
         fullscreen: Full screen
+      enc3d:
+        loading: Loading the model…
+        error: Couldn't load the 3D model
+        iso: Perspective
+        top: Top
+        right: Right side
+        bottom: Bottom
+        exploded: Exploded
+        ghost: See-through shell
+        components: Components
+        keepouts: Cables
+        fullscreen: Full screen
+        parts:
+          Guscio: Shell (printed)
+          Base: Base (printed)
+          PCB_v0_3_0: PCB v0.3.0
+          Arduino_Nano: Arduino Nano
+          HC_05: HC-05
+          TCA9548A: TCA9548A
+          TP4056: TP4056 (USB-C charging)
+          MT3608: MT3608
+          Passivi: Passive components
+          EC0_1000uF: Capacitor 1000 µF
+          EC1_47uF: Capacitor 47 µF
+          Connettori_JST: JST connectors
+          Cavi_JST_ingombro: JST plugs and cables (space)
+          Fili_pulsante_ingombro: Power button wires (space)
+          Batteria_LiPo: LiPo battery
+          KY040: Encoder
+          KY040_fili: Encoder wires
+          OLED: Display
+          OLED_fili: Display wires
+          Schermo: Display
+          Manopola: Knob
+          Indice: Knob
+          Dado_M7: M7 nut
+          Pulsante_esterno: Power button
+          Pulsante_interno: Power button (nut and body)
     it:
       zoom:
         in: Ingrandisci
@@ -127,6 +166,44 @@ extra:
         components: Componenti
         modules: Moduli
         fullscreen: Schermo intero
+      enc3d:
+        loading: Caricamento del modello…
+        error: Impossibile caricare il modello 3D
+        iso: Prospettiva
+        top: Dall'alto
+        right: Lato destro
+        bottom: Da sotto
+        exploded: Esploso
+        ghost: Guscio trasparente
+        components: Componenti
+        keepouts: Cavi
+        fullscreen: Schermo intero
+        parts:
+          Guscio: Guscio (da stampare)
+          Base: Base (da stampare)
+          PCB_v0_3_0: PCB v0.3.0
+          Arduino_Nano: Arduino Nano
+          HC_05: HC-05
+          TCA9548A: TCA9548A
+          TP4056: TP4056 (ricarica USB-C)
+          MT3608: MT3608
+          Passivi: Componenti passivi
+          EC0_1000uF: Condensatore 1000 µF
+          EC1_47uF: Condensatore 47 µF
+          Connettori_JST: Connettori JST
+          Cavi_JST_ingombro: Spine e cavi JST (ingombro)
+          Fili_pulsante_ingombro: Fili del pulsante (ingombro)
+          Batteria_LiPo: Batteria LiPo
+          KY040: Encoder
+          KY040_fili: Fili dell'encoder
+          OLED: Display
+          OLED_fili: Fili del display
+          Schermo: Display
+          Manopola: Manopola
+          Indice: Manopola
+          Dado_M7: Dado M7
+          Pulsante_esterno: Pulsante di accensione
+          Pulsante_interno: Pulsante di accensione (dado e corpo)
 
 markdown_extensions:
   - admonition
