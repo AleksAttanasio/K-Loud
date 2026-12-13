@@ -5,13 +5,15 @@
 #   K-Loud-<v>-setup.exe              installer combinato: app + firmware
 #
 #   desktop\packaging\windows\build-windows.ps1 -Version 1.2.0
+#   desktop\packaging\windows\build-windows.ps1 -Version 1.2.0 -AppOnly   (solo app portabile e installer dell'app)
 #
 # Requisiti: .NET 10 SDK, Inno Setup 6 (ISCC.exe), i firmware in desktop\src\KLoud.Flasher\Firmware
 # (firmware\build-firmware.ps1) ed esptool in desktop\src\KLoud.Flasher\Tools\win
 # (desktop\packaging\fetch-esptool.sh win).
 param(
     [Parameter(Mandatory = $true)][string]$Version,
-    [string]$Iscc
+    [string]$Iscc,
+    [switch]$AppOnly
 )
 $ErrorActionPreference = 'Stop'
 
@@ -52,18 +54,21 @@ function Invoke-Publish([string]$Project) {
 
 Write-Host '==> App'
 Invoke-Publish (Join-Path $Desktop 'src\KLoud.App')
-Write-Host '==> Installer del firmware'
-Invoke-Publish $Flasher
-
 Copy-Item (Join-Path $Publish 'K-Loud.exe') (Join-Path $Dist "K-Loud-$Version-win-x64.exe") -Force
-Copy-Item (Join-Path $Publish 'K-Loud-Firmware.exe') (Join-Path $Dist "K-Loud-Firmware-$Version-win-x64.exe") -Force
+if (-not $AppOnly) {
+    Write-Host '==> Installer del firmware'
+    Invoke-Publish $Flasher
+    Copy-Item (Join-Path $Publish 'K-Loud-Firmware.exe') (Join-Path $Dist "K-Loud-Firmware-$Version-win-x64.exe") -Force
+}
 
 $Iss = Join-Path $Here 'k-loud.iss'
 Write-Host '==> Installer dell''app'
 & $Iscc /Q "/DAppVersion=$Version" "/DSourceDir=$Publish" "/DOutputDir=$Dist" $Iss
 if ($LASTEXITCODE -ne 0) { throw 'ISCC (app) non riuscito' }
-Write-Host '==> Installer combinato'
-& $Iscc /Q "/DAppVersion=$Version" "/DSourceDir=$Publish" "/DOutputDir=$Dist" /DWithFirmware $Iss
-if ($LASTEXITCODE -ne 0) { throw 'ISCC (combinato) non riuscito' }
+if (-not $AppOnly) {
+    Write-Host '==> Installer combinato'
+    & $Iscc /Q "/DAppVersion=$Version" "/DSourceDir=$Publish" "/DOutputDir=$Dist" /DWithFirmware $Iss
+    if ($LASTEXITCODE -ne 0) { throw 'ISCC (combinato) non riuscito' }
+}
 
 Get-ChildItem $Dist -Filter "K-Loud*$Version*" | Format-Table Name, Length

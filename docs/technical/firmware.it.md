@@ -14,9 +14,7 @@ La versione è in `FW_VERSION` (`config.h`) e viene inviata al PC nel messaggio 
 ## Installer del firmware
 
 Il modo più semplice per mettere il firmware sul device, senza strumenti
-Arduino: l'**installer del firmware** nella [release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
-(`K-Loud-Firmware-X.Y.Z-win-x64.exe`, `K-Loud-Firmware-X.Y.Z-osx-*.dmg`, oppure
-incluso negli installer combinati, vedi [installazione](../app.md#installazione)).
+Arduino: la pagina **Firmware** dell'app (vedi il [manuale dell'app](../app.md#pagina-firmware)).
 Contiene i due firmware già compilati in inglese e in italiano e:
 
 1. chiede la scheda (Arduino Nano o ESP32-C3) e la lingua dei display;

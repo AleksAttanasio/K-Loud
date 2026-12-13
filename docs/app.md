@@ -15,22 +15,20 @@ It supports every variant of the device; you choose the transport in Settings:
 
 ## Installation
 
-The [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
-has separate installers for the app and for the device firmware, and combined
-ones that install both:
+Download K-Loud from the [Download](download.md) page: it recognizes your
+system and picks the right file. All the files are also in the
+[latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest):
 
-| | Windows 10 2004+ / 11 | macOS 14.2+ (`arm64` Apple Silicon, `x64` Intel) |
-|---|---|---|
-| **App + firmware** (new device) | `K-Loud-X.Y.Z-setup.exe` | `K-Loud-X.Y.Z-osx-arm64.pkg` / `…-osx-x64.pkg` |
-| **App only** | `K-Loud-X.Y.Z-app-setup.exe`, or the portable `K-Loud-X.Y.Z-win-x64.exe` | `K-Loud-X.Y.Z-osx-arm64.dmg` / `…-osx-x64.dmg` |
-| **Firmware only** | `K-Loud-Firmware-X.Y.Z-win-x64.exe` | `K-Loud-Firmware-X.Y.Z-osx-arm64.dmg` / `…-osx-x64.dmg` |
+| System | File |
+|---|---|
+| Windows 10 2004+ / 11, installer | `K-Loud-X.Y.Z-app-setup.exe` |
+| Windows 10 2004+ / 11, portable | `K-Loud-X.Y.Z-win-x64.exe` |
+| macOS 14.2+, Apple Silicon | `K-Loud-X.Y.Z-osx-arm64.dmg` |
+| macOS 14.2+, Intel | `K-Loud-X.Y.Z-osx-x64.dmg` |
 
-The **firmware installer** asks for the board (Arduino Nano or ESP32-C3) and the
-display language, asks you to unplug the device and plug it back in with the USB
-cable, finds its port by itself, writes the firmware and then tests the
-components (displays, multiplexer, knobs…). You can skip the test, ignore its
-errors and finish, or abort at any step. Details in the
-[firmware documentation](technical/firmware.md#firmware-installer).
+The device firmware is installed from the app, on the
+[Firmware page](#firmware-page): it asks for the board and the display language,
+finds the port by itself, writes the firmware and tests the components.
 
 Only the latest release contains the executables: older versions can be built
 from the source archive attached to their release (see
@@ -38,14 +36,10 @@ from the source archive attached to their release (see
 
 ### Windows
 
-**Installer** (`K-Loud-X.Y.Z-setup.exe` or `K-Loud-X.Y.Z-app-setup.exe`): run it
+**Installer** (`K-Loud-X.Y.Z-app-setup.exe`): run it
 and follow the steps. It installs K-Loud for the current user without
 administrator rights (in `%LOCALAPPDATA%\Programs\K-Loud`), with a Start menu
-shortcut and, optionally, one on the desktop. The combined installer also adds
-*K-Loud Firmware Installer* to the Start menu and, if *Install the firmware on
-the K-Loud now* is ticked, starts it right after copying the files: keep the USB
-cable at hand. If you abort the firmware installer K-Loud stays installed and
-you can run it later from the Start menu. Uninstall from *Settings → Apps*.
+shortcut and, optionally, one on the desktop. Uninstall from *Settings → Apps*.
 
 The files are not signed with a code signing certificate: if SmartScreen stops
 them, press **More info → Run anyway**.
@@ -69,17 +63,7 @@ menu and delete the executable and the `%APPDATA%\K-Loud` folder.
 
 ### macOS
 
-**Combined installer** (`K-Loud-X.Y.Z-osx-*.pkg`): it copies **K-Loud** and
-**K-Loud Firmware** to *Applications* and at the end opens the firmware
-installer. The package is not signed with a Developer ID: if macOS blocks it,
-open *System Settings → Privacy & Security* and press **Open Anyway**. The apps
-installed this way open without further confirmation; the permissions in step 3
-below still apply.
-
-**Firmware only** (`K-Loud-Firmware-X.Y.Z-osx-*.dmg`): open the `.dmg` and start
-*K-Loud Firmware* directly from there (confirm the first launch as in step 2).
-
-**App only**: download the `.dmg` that fits your Mac ( menu → *About This Mac*):
+Download the `.dmg` that fits your Mac ( menu → *About This Mac*):
 
 | Mac | File |
 |---|---|
