@@ -8,6 +8,8 @@ using KLoud.Core.Localization;
 using KLoud.Core.Mixing;
 using KLoud.Platform.Mac;
 using KLoud.Core.Protocol;
+using KLoud.Flasher.Core;
+using KLoud.Flasher.Core.Wizard;
 
 namespace KLoud.App.ViewModels;
 
@@ -128,7 +130,7 @@ public sealed class MainViewModel : ObservableObject
         set => SetProperty(ref _isSidebarCollapsed, value);
     }
 
-    /// <summary>0 = Encoder, 1 = Impostazioni.</summary>
+    /// <summary>0 = Encoder, 1 = Impostazioni, 2 = Firmware.</summary>
     public int SelectedPage
     {
         get => _selectedPage;
@@ -140,9 +142,23 @@ public sealed class MainViewModel : ObservableObject
         }
     }
 
-    public string PageTitle => Loc.Instance[SelectedPage == 0 ? "NavEncoders" : "NavSettings"];
+    public string PageTitle => Loc.Instance[SelectedPage switch { 0 => "NavEncoders", 2 => "NavFirmware", _ => "NavSettings" }];
 
-    public string PageSubtitle => Loc.Instance[SelectedPage == 0 ? "PageEncodersSubtitle" : "PageSettingsSubtitle"];
+    public string PageSubtitle => Loc.Instance[SelectedPage switch
+    {
+        0 => "PageEncodersSubtitle",
+        2 => "PageFirmwareSubtitle",
+        _ => "PageSettingsSubtitle",
+    }];
+
+    /// <summary>
+    /// Scheda Firmware: la stessa procedura guidata dell'installer del firmware, integrata
+    /// (nessuna chiusura, alla fine si ricomincia). Segue la lingua dell'app.
+    /// </summary>
+    public WizardViewModel Firmware { get; } = new(
+        FirmwareCatalog.Load(typeof(FirmwareCatalog).Assembly),
+        Loc.Instance.Language == AppLanguage.Italian,
+        embedded: true);
 
     public string ConfigPath => ConfigStore.DefaultPath;
 
@@ -382,6 +398,7 @@ public sealed class MainViewModel : ObservableObject
 
     private void OnLanguageChanged()
     {
+        Firmware.S.Italian = Loc.Instance.Language == AppLanguage.Italian;
         OnPropertyChanged(nameof(PageTitle));
         OnPropertyChanged(nameof(PageSubtitle));
         OnPropertyChanged(nameof(StatusMessage));

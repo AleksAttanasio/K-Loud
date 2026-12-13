@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Installer combinato macOS: app K-Loud + installer del firmware (build-pkg-macos.sh sostituisce @…@). -->
+<installer-gui-script minSpecVersion="2">
+    <title>K-Loud @VERSION@</title>
+    <welcome file="welcome.html" mime-type="text/html" />
+    <conclusion file="conclusion.html" mime-type="text/html" />
+    <options customize="allow" require-scripts="false" hostArchitectures="@HOSTARCH@" />
+    <volume-check>
+        <allowed-os-versions>
+            <os-version min="14.2" />
+        </allowed-os-versions>
+    </volume-check>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true" />
+    <choices-outline>
+        <line choice="app" />
+        <line choice="firmware" />
+    </choices-outline>
+    <choice id="app" title="K-Loud" description="CHOICE_APP" start_selected="true">
+        <pkg-ref id="com.kloud.app" />
+    </choice>
+    <choice id="firmware" title="K-Loud Firmware" description="CHOICE_FIRMWARE" start_selected="true">
+        <pkg-ref id="com.kloud.firmware" />
+    </choice>
+    <pkg-ref id="com.kloud.app" version="@VERSION@" onConclusion="none">app.pkg</pkg-ref>
+    <pkg-ref id="com.kloud.firmware" version="@VERSION@" onConclusion="none">firmware.pkg</pkg-ref>
+</installer-gui-script>

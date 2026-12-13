@@ -5,13 +5,15 @@
 // Vedi docs/assembly/nano.it.md per il cablaggio e docs/technical/protocol.it.md per il protocollo.
 //
 // Librerie richieste: U8g2, AltSoftSerial.
+// La seriale USB (D0/D1) serve solo all'autotest dell'installer (selftest.h).
 
 #include "config.h"
-#include "strings.h"
+#include "ui_strings.h"
 #include "displays.h"
 #include "encoders.h"
 #include "power.h"
 #include "protocol.h"
+#include "selftest.h"
 #include "settings.h"
 
 enum DeviceState : uint8_t { STATE_ACTIVE, STATE_DIMMED, STATE_DISPLAY_OFF };
@@ -55,6 +57,7 @@ void reportPower() {
 void enterDeepSleep() {
   Displays::setPower(false);
   Protocol::end();
+  SelfTest::end();
   Power::setBluetoothPower(false);
 
   Power::deepSleep();
@@ -62,6 +65,7 @@ void enterDeepSleep() {
   // Risveglio da encoder o pulsante.
   Power::setBluetoothPower(true);
   Protocol::begin(kHandlers);
+  SelfTest::begin();
   Encoders::discardPending();
   Encoders::takeActivity();
   gLastLink = false;
@@ -92,6 +96,7 @@ void setup() {
   Displays::setBattery(Power::batteryPercent(), Power::usbPresent());
   Protocol::begin(kHandlers);
   Protocol::sendHello();
+  SelfTest::begin();
   gLastUsb = Power::usbPresent();
   gLastInput = millis();
 }
@@ -100,6 +105,12 @@ void loop() {
   uint32_t now = millis();
 
   Protocol::poll();
+  SelfTest::poll();
+  if (SelfTest::active()) {
+    // Autotest dall'installer del firmware: display sempre accesi.
+    wake();
+    gLastInput = now;
+  }
 
   bool link = Protocol::linkUp();
   if (link != gLastLink) {
@@ -127,14 +138,20 @@ void loop() {
 
   for (uint8_t ch = 0; ch < NUM_CHANNELS; ch++) {
     Encoders::ButtonEvent ev = Encoders::pollButton(ch);
-    if (ev != Encoders::BTN_NONE) Protocol::sendButton(ch, ev == Encoders::BTN_LONG);
+    if (ev != Encoders::BTN_NONE) {
+      Protocol::sendButton(ch, ev == Encoders::BTN_LONG);
+      SelfTest::sendButton(ch, ev == Encoders::BTN_LONG);
+    }
   }
 
   if (now - gLastEncoderSend >= ENCODER_SEND_MS) {
     gLastEncoderSend = now;
     for (uint8_t ch = 0; ch < NUM_CHANNELS; ch++) {
       int16_t d = Encoders::takeDelta(ch);
-      if (d) Protocol::sendEncoder(ch, d);
+      if (d) {
+        Protocol::sendEncoder(ch, d);
+        SelfTest::sendEncoder(ch, d);
+      }
     }
   }
 

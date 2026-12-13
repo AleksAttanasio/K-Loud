@@ -80,3 +80,32 @@ the de facto standard for a serial link over BLE:
 - On disconnection the device goes straight back to advertising. In deep sleep
   it isn't visible: it wakes up by turning an encoder.
 - No pairing is required: the device accepts one computer at a time.
+
+## Self-test over USB
+
+From version 1.1.0 both firmwares also listen on the **USB serial** of the
+board (Nano: hardware `Serial` on D0/D1; ESP32-C3: native USB CDC), at
+**115200 baud**. It is used only by the [firmware installer](firmware.md#firmware-installer)
+to check the components after writing the firmware; the Bluetooth protocol
+above doesn't change.
+
+| Computer → device | Meaning |
+|---|---|
+| `TEST` | Enters test mode: energy saver suspended, every display shows `TEST CHn` with a frame along the edge, then the report below. Sending it again repeats the report. |
+| `TEST:END` | Leaves test mode (reply `T:BYE`). |
+
+Report, one line per check, closed by `T:END`:
+
+| Line | Meaning |
+|---|---|
+| `T:FW:<ver>:<nano\|c3>:<en\|it>` | Firmware version, board and display language |
+| `T:MUX:OK\|FAIL` | TCA9548A answers at 0x70 |
+| `T:OLED<i>:OK\|FAIL` | SSD1306 answers at 0x3C on multiplexer channel `<i>` (1..4) |
+| `T:MCP:OK\|FAIL` | ESP32-C3 only: MCP23017 answers at 0x20 |
+| `T:BLE:OK\|FAIL` | ESP32-C3 only: BLE stack started |
+| `T:BT:<power>:<state>` | Nano only: HC-05 power (D13) and STATE pin. Indicative: in data mode the HC-05 doesn't answer AT commands |
+| `T:PWR:<mV>:<usb>` | Battery voltage and charging USB (TP4056 input). Informative: with only the board's USB connected the battery may be missing |
+
+While test mode is active the encoder and button events are also sent over
+USB, in the same format as over Bluetooth (`E<i>:<delta>`, `B<i>:S|L`), so the
+installer can check every knob.

@@ -10,8 +10,8 @@ RID="${1:?rid: osx-arm64 oppure osx-x64}"
 VERSION="${2:?versione, es. 1.2.0}"
 
 case "$RID" in
-  osx-arm64) ARCH=arm64 ;;
-  osx-x64) ARCH=x86_64 ;;
+  osx-arm64) ARCH=arm64; ESPTOOL_PLATFORM=macos-arm64 ;;
+  osx-x64) ARCH=x86_64; ESPTOOL_PLATFORM=macos-amd64 ;;
   *) echo "RID non supportato: $RID" >&2; exit 1 ;;
 esac
 
@@ -31,6 +31,13 @@ swift build --package-path "$DESKTOP/native/KLoudMacNative" -c release --arch "$
 DYLIB="$(find "$WORK/swift" -name libKLoudMacNative.dylib -ipath '*release*' -print -quit)"
 test -f "$DYLIB"
 
+# Scheda Firmware: i firmware compilati (firmware/build-firmware.sh) sono incorporati nell'app,
+# esptool (per l'ESP32-C3) va in Contents/MacOS. Senza firmware la scheda lo segnala.
+FLASHER="$DESKTOP/src/KLoud.Flasher"
+test -f "$FLASHER/Firmware/firmware.json" || echo "Attenzione: firmware mancanti (firmware/build-firmware.sh), la scheda Firmware sarà vuota" >&2
+echo "==> esptool ($ESPTOOL_PLATFORM)"
+"$DESKTOP/packaging/fetch-esptool.sh" "$ESPTOOL_PLATFORM"
+
 echo "==> App .NET ($RID)"
 # Single-file: in Contents/MacOS restano solo file Mach-O (eseguibile e .dylib),
 # come richiede la firma del bundle.
@@ -42,6 +49,9 @@ echo "==> Bundle K-Loud.app"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp -R "$WORK/publish/." "$APP/Contents/MacOS/"
 cp "$DYLIB" "$APP/Contents/MacOS/libKLoudMacNative.dylib"
+cp "$FLASHER/Tools/$ESPTOOL_PLATFORM/esptool" "$APP/Contents/MacOS/esptool"
+chmod +x "$APP/Contents/MacOS/esptool"
+cp "$FLASHER/Tools/$ESPTOOL_PLATFORM/LICENSE-esptool.txt" "$APP/Contents/Resources/" 2>/dev/null || true
 rm -f "$APP/Contents/MacOS/"*.pdb
 sed "s/@VERSION@/$VERSION/g" "$HERE/Info.plist" > "$APP/Contents/Info.plist"
 printf 'APPL????' > "$APP/Contents/PkgInfo"

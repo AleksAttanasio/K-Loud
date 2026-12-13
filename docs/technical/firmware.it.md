@@ -5,11 +5,39 @@ messaggi del [protocollo](protocol.md):
 
 | Sketch | Scheda | Bluetooth | Versione |
 |---|---|---|---|
-| [`firmware/K-Loud/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud) | Arduino Nano (ATmega328P, 5 V, 16 MHz): varianti cablata e PCB | HC-05 su AltSoftSerial, 38400 baud | `1.0.0` |
-| [`firmware/K-Loud-ESP32C3/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud-ESP32C3) | ESP32-C3 SuperMini | BLE integrato, Nordic UART | `1.0.0-c3` |
+| [`firmware/K-Loud/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud) | Arduino Nano (ATmega328P, 5 V, 16 MHz): varianti cablata e PCB | HC-05 su AltSoftSerial, 38400 baud | `1.1.0` |
+| [`firmware/K-Loud-ESP32C3/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud-ESP32C3) | ESP32-C3 SuperMini | BLE integrato, Nordic UART | `1.1.0-c3` |
 | [`firmware/tools/hc05_setup/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/tools/hc05_setup) | Arduino Nano | — | Configurazione AT dell'HC-05 |
 
 La versione è in `FW_VERSION` (`config.h`) e viene inviata al PC nel messaggio `HELLO`.
+
+## Installer del firmware
+
+Il modo più semplice per mettere il firmware sul device, senza strumenti
+Arduino: l'**installer del firmware** nella [release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+(`K-Loud-Firmware-X.Y.Z-win-x64.exe`, `K-Loud-Firmware-X.Y.Z-osx-*.dmg`, oppure
+incluso negli installer combinati, vedi [installazione](../app.md#installazione)).
+Contiene i due firmware già compilati in inglese e in italiano e:
+
+1. chiede la scheda (Arduino Nano o ESP32-C3) e la lingua dei display;
+2. chiede di **scollegare** il device, poi di **collegarlo**: trova da solo la
+   nuova porta seriale confrontando l'elenco delle porte prima e dopo (le porte
+   Bluetooth vengono ignorate). Se non compare nessuna porta suggerisce cosa
+   controllare e permette di scegliere la porta a mano;
+3. scrive il firmware: sul Nano tramite il bootloader (protocollo STK500, a
+   115200 baud per Optiboot e 57600 per il vecchio bootloader di molti cloni
+   CH340), con verifica pagina per pagina; sull'ESP32-C3 con
+   [esptool](https://github.com/espressif/esptool) incluso (immagine unica a 0x0);
+4. **prova i componenti** con l'[autotest su USB](protocol.md#autotest-su-usb):
+   firmware e lingua, multiplexer, i 4 display, MCP23017 e BLE (ESP32-C3),
+   alimentazione dell'HC-05 e batteria (Nano), poi chiede di guardare i display
+   e di girare e premere ogni manopola. Si può saltare tutto il test o i singoli
+   controlli, ripeterlo, oppure **ignorare gli errori e concludere**.
+
+**Interrompi** è disponibile in ogni passo (con conferma): se si interrompe
+durante la scrittura la scheda resta senza un firmware funzionante finché non si
+rilancia l'installer; il bootloader non viene mai toccato. Codici di uscita:
+0 completato, 1 errore, 2 interrotto.
 
 ## Architettura comune
 
@@ -18,12 +46,13 @@ Entrambi gli sketch sono divisi negli stessi moduli:
 | File | Ruolo |
 |---|---|
 | `config.h` | Pin, tempi, soglie batteria, default dell'energy saver, lingua dei display |
-| `strings.h` | Testi mostrati sui display, in inglese o in italiano |
+| `ui_strings.h` | Testi mostrati sui display, in inglese o in italiano |
 | `encoders.*` | Decodifica in quadratura con interrupt (tabella di stati anti-rimbalzo), pulsanti con pressione breve/lunga |
 | `displays.*` | 4 OLED SSD1306 128×32 tramite TCA9548A con un solo oggetto U8g2 condiviso |
 | `protocol.*` | Parser delle righe ricevute, invio degli eventi, rilevamento del collegamento |
 | `settings.*` | Impostazioni dell'energy saver in memoria non volatile |
 | `power.*` | Misura di batteria e USB, sleep |
+| `selftest.*` | [Autotest su USB](protocol.md#autotest-su-usb) per l'installer del firmware |
 | `*.ino` | Macchina a stati e loop principale |
 | `expander.*` | Solo ESP32-C3: driver minimo del MCP23017 |
 
@@ -86,7 +115,7 @@ canale del multiplexer prima di ogni disegno.
 
 I testi del firmware sono in **inglese** per default. La lingua si sceglie al
 momento della compilazione con `KLOUD_LANG` in `config.h` (uguale nei due
-sketch); i testi stanno in `strings.h`:
+sketch); i testi stanno in `ui_strings.h`:
 
 | Testo | `KLOUD_LANG_EN` (default) | `KLOUD_LANG_IT` |
 |---|---|---|

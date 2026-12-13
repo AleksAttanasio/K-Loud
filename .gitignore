@@ -31,3 +31,7 @@ site/
 
 # --- Pacchetti dell'app (desktop/packaging/macos/build-macos.sh) ---
 dist/
+
+# --- Installer del firmware (firmware/build-firmware.sh, desktop/packaging/fetch-esptool.sh) ---
+desktop/src/KLoud.Flasher/Firmware/
+desktop/src/KLoud.Flasher/Tools/

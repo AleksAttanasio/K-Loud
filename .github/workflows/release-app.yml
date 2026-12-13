@@ -1,7 +1,11 @@
 name: Release app
 
-# Compila l'app desktop e la pubblica come release GitHub.
+# Compila app, firmware e installer e li pubblica come release GitHub.
 # Parte al push di un tag app-vX.Y.Z (i tag vX.Y.Z senza prefisso sono della PCB).
+# Firmware (Nano ed ESP32-C3, EN/IT) → incorporati nell'installer del firmware →
+# installer separati (app, firmware) e combinati per Windows e macOS.
+# Da Actions → Run workflow con "publish" spento costruisce gli artefatti del branch
+# scelto senza pubblicare nulla (il tag serve solo per la versione nei nomi dei file).
 # Solo l'ultima release dell'app conserva i binari: dalle precedenti vengono
 # rimossi, e restano solo gli archivi del sorgente che GitHub allega sempre.
 on:
@@ -12,6 +16,10 @@ on:
       tag:
         description: "Tag da (ri)pubblicare, es. app-v1.0.0"
         required: true
+      publish:
+        description: "Pubblica la release (spento: solo artefatti dal branch scelto)"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -22,12 +30,51 @@ concurrency:
 
 env:
   TAG: ${{ inputs.tag || github.ref_name }}
+  # Con publish spento si compila il branch da cui è stato lanciato il workflow.
+  SOURCE_REF: ${{ (github.event_name == 'workflow_dispatch' && !inputs.publish) && github.ref || inputs.tag || github.ref_name }}
   DOTNET_CLI_TELEMETRY_OPTOUT: "1"
   DOTNET_NOLOGO: "1"
 
 jobs:
+  firmware:
+    name: Firmware
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_REF }}
+
+      - uses: arduino/setup-arduino-cli@v2
+
+      - name: Compila Nano ed ESP32-C3 (EN e IT)
+        run: firmware/build-firmware.sh --setup out
+
+      - name: Copie per la release
+        run: |
+          NANO=$(jq -r .versions.nano out/firmware.json)
+          C3=$(jq -r .versions.c3 out/firmware.json)
+          mkdir release
+          for L in en it; do
+            cp "out/nano-$L.hex" "release/K-Loud-firmware-$NANO-nano-$L.hex"
+            cp "out/c3-$L.bin" "release/K-Loud-firmware-$C3-esp32c3-$L.bin"
+          done
+          ls -l release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: firmware
+          path: out/*
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: k-loud-firmware-files
+          path: release/*
+          if-no-files-found: error
+
   build:
     name: Build ${{ matrix.rid }}
+    needs: firmware
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: true
@@ -51,7 +98,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ env.SOURCE_REF }}
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: firmware
+          path: desktop/src/KLoud.Flasher/Firmware
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -74,28 +126,23 @@ jobs:
         if: matrix.kind == 'dmg'
         run: dotnet test desktop/tests/KLoud.Core.Tests -c Release -f net10.0
 
-      - name: Publish
+      - name: Inno Setup
         if: matrix.kind == 'exe'
-        run: >
-          dotnet publish desktop/src/KLoud.App
-          -c Release -r ${{ matrix.rid }} --self-contained
-          -p:PublishSingleFile=true
-          -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:EnableCompressionInSingleFile=true
-          -p:Version=$VERSION
-          -o publish
+        run: choco install innosetup --no-progress -y
 
-      - name: Prepara l'artefatto
+      - name: App, installer del firmware e installer (Windows)
         if: matrix.kind == 'exe'
         run: |
-          mkdir dist
-          cp publish/K-Loud.exe "dist/K-Loud-$VERSION-${{ matrix.rid }}.exe"
+          desktop/packaging/fetch-esptool.sh win
+          pwsh -NoProfile -File desktop/packaging/windows/build-windows.ps1 -Version "$VERSION"
           ls -l dist
 
-      - name: Compila .app e .dmg
+      - name: App, installer del firmware e pacchetto combinato (macOS)
         if: matrix.kind == 'dmg'
         run: |
           desktop/packaging/macos/build-macos.sh ${{ matrix.rid }} "$VERSION"
+          desktop/packaging/macos/build-flasher-macos.sh ${{ matrix.rid }} "$VERSION"
+          desktop/packaging/macos/build-pkg-macos.sh ${{ matrix.rid }} "$VERSION"
           ls -l dist
 
       - uses: actions/upload-artifact@v4
@@ -107,6 +154,7 @@ jobs:
   release:
     name: Pubblica la release
     needs: build
+    if: github.event_name == 'push' || inputs.publish
     runs-on: ubuntu-latest
     env:
       GH_TOKEN: ${{ github.token }}
@@ -125,6 +173,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: dist
+          pattern: k-loud-*
           merge-multiple: true
 
       - name: Crea o aggiorna la release

@@ -8,6 +8,7 @@
         xmlns:loc="using:KLoud.Core.Localization"
         xmlns:b="using:KLoud.App.Behaviors"
         xmlns:chrome="using:Avalonia.Controls.Chrome"
+        xmlns:ui="using:KLoud.Flasher.Ui"
         x:Class="KLoud.App.MainWindow"
         Title="K-Loud" Width="1240" Height="820" MinWidth="980" MinHeight="640"
         WindowStartupLocation="CenterScreen"
@@ -17,12 +18,9 @@
         ExtendClientAreaTitleBarHeightHint="28">
 
     <Window.Resources>
-        <!-- Logo: quadrato arancione con riquadro bianco in alto a destra. -->
+        <!-- Logo (docs/assets/logo.svg): quattro cursori di un mixer. -->
         <DataTemplate x:Key="Logo">
-            <Canvas Width="30" Height="30">
-                <Rectangle Width="30" Height="30" Fill="{StaticResource Accent}" />
-                <Rectangle Canvas.Left="16" Width="14" Height="14" Fill="White" />
-            </Canvas>
+            <ui:KLoudLogo Width="30" Height="30" />
         </DataTemplate>
 
         <!-- Icona dell'app (o la sua iniziale) su un quadrato arrotondato. DataContext: AudioAppViewModel. -->
@@ -326,6 +324,14 @@
                                        IsVisible="{Binding !IsSidebarCollapsed}" />
                         </StackPanel>
                     </RadioButton>
+                    <RadioButton Theme="{StaticResource NavItem}" GroupName="Nav" ToolTip.Tip="{Binding [NavFirmware], Source={x:Static loc:Loc.Instance}}"
+                                 IsChecked="{Binding SelectedPage, Converter={StaticResource PageToBool}, ConverterParameter=2}">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Classes="icon" Data="{StaticResource IconChip}" />
+                            <TextBlock Text="{Binding [NavFirmware], Source={x:Static loc:Loc.Instance}}" Margin="16,0,0,0" VerticalAlignment="Center"
+                                       IsVisible="{Binding !IsSidebarCollapsed}" />
+                        </StackPanel>
+                    </RadioButton>
                 </StackPanel>
             </DockPanel>
         </Border>
@@ -497,6 +503,11 @@
                         </Border>
                     </StackPanel>
                 </ScrollViewer>
+
+                <!-- ============================ FIRMWARE ============================ -->
+                <!-- Procedura guidata dell'installer del firmware (KLoud.Flasher.Ui), in modalità integrata. -->
+                <ui:FirmwareWizardView DataContext="{Binding Firmware}" Margin="4,0,4,0" MaxWidth="900" HorizontalAlignment="Left"
+                                       IsVisible="{Binding $parent[Window].DataContext.SelectedPage, Converter={StaticResource PageEquals}, ConverterParameter=2}" />
             </Grid>
         </DockPanel>
 

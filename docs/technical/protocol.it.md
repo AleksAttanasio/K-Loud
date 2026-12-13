@@ -81,3 +81,32 @@ La variante ESP32-C3 espone come **K-Loud** il servizio *Nordic UART Service*
 - Alla disconnessione il device torna subito in advertising. In deep sleep non è
   visibile: si risveglia ruotando un encoder.
 - Non è richiesto l'accoppiamento (pairing): il device accetta un PC alla volta.
+
+## Autotest su USB
+
+Dalla versione 1.1.0 i due firmware ascoltano anche sulla **seriale USB** della
+scheda (Nano: `Serial` hardware su D0/D1; ESP32-C3: USB CDC nativa), a
+**115200 baud**. La usa solo l'[installer del firmware](firmware.md#installer-del-firmware)
+per controllare i componenti dopo la scrittura; il protocollo Bluetooth sopra
+non cambia.
+
+| PC → device | Significato |
+|---|---|
+| `TEST` | Entra in modalità test: risparmio energetico sospeso, ogni display mostra `TEST CHn` con una cornice lungo il bordo, poi il resoconto qui sotto. Rinviandolo si ripete il resoconto. |
+| `TEST:END` | Esce dalla modalità test (risposta `T:BYE`). |
+
+Resoconto, una riga per controllo, chiuso da `T:END`:
+
+| Riga | Significato |
+|---|---|
+| `T:FW:<ver>:<nano\|c3>:<en\|it>` | Versione del firmware, scheda e lingua dei display |
+| `T:MUX:OK\|FAIL` | Il TCA9548A risponde a 0x70 |
+| `T:OLED<i>:OK\|FAIL` | L'SSD1306 risponde a 0x3C sul canale `<i>` (1..4) del multiplexer |
+| `T:MCP:OK\|FAIL` | Solo ESP32-C3: il MCP23017 risponde a 0x20 |
+| `T:BLE:OK\|FAIL` | Solo ESP32-C3: stack BLE avviato |
+| `T:BT:<alim>:<state>` | Solo Nano: alimentazione dell'HC-05 (D13) e pin STATE. Indicativo: in modalità dati l'HC-05 non risponde ai comandi AT |
+| `T:PWR:<mV>:<usb>` | Tensione della batteria e USB di ricarica (ingresso del TP4056). Informativo: con la sola USB della scheda la batteria può mancare |
+
+In modalità test gli eventi di encoder e pulsanti arrivano anche sulla USB, nello
+stesso formato del Bluetooth (`E<i>:<delta>`, `B<i>:S|L`), così l'installer può
+provare ogni manopola.

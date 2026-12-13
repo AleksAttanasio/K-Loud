@@ -16,13 +16,43 @@ Impostazioni:
 
 ## Installazione
 
-L'app è un unico eseguibile per Windows 10 2004 o successivo, che non richiede
-installazione né il runtime .NET. Scaricalo dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
-(`K-Loud-X.Y.Z-win-x64.exe`) e rinominalo pure in `K-Loud.exe`.
+L'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+contiene installer separati per l'app e per il firmware del device, e installer
+combinati che installano entrambi:
 
-Solo l'ultima release contiene l'eseguibile: le versioni precedenti si
+| | Windows 10 2004+ / 11 | macOS 14.2+ (`arm64` Apple Silicon, `x64` Intel) |
+|---|---|---|
+| **App + firmware** (device nuovo) | `K-Loud-X.Y.Z-setup.exe` | `K-Loud-X.Y.Z-osx-arm64.pkg` / `…-osx-x64.pkg` |
+| **Solo app** | `K-Loud-X.Y.Z-app-setup.exe`, oppure il portabile `K-Loud-X.Y.Z-win-x64.exe` | `K-Loud-X.Y.Z-osx-arm64.dmg` / `…-osx-x64.dmg` |
+| **Solo firmware** | `K-Loud-Firmware-X.Y.Z-win-x64.exe` | `K-Loud-Firmware-X.Y.Z-osx-arm64.dmg` / `…-osx-x64.dmg` |
+
+L'**installer del firmware** chiede la scheda (Arduino Nano o ESP32-C3) e la
+lingua dei display, chiede di scollegare il device e di ricollegarlo con il cavo
+USB, ne trova da solo la porta, scrive il firmware e poi prova i componenti
+(display, multiplexer, manopole…). Puoi saltare il test, ignorarne gli errori e
+concludere, oppure interrompere in qualsiasi passo. Dettagli nella
+[documentazione del firmware](technical/firmware.md#installer-del-firmware).
+
+Solo l'ultima release contiene gli eseguibili: le versioni precedenti si
 ottengono compilando l'archivio sorgente allegato alla loro release (vedi
 [compilazione](technical/app.md#compilazione)).
+
+### Windows
+
+**Installer** (`K-Loud-X.Y.Z-setup.exe` o `K-Loud-X.Y.Z-app-setup.exe`): avvialo e
+segui i passi. Installa K-Loud per l'utente corrente senza privilegi di
+amministratore (in `%LOCALAPPDATA%\Programs\K-Loud`), con un collegamento nel menu
+Start e, se vuoi, sul desktop. L'installer combinato aggiunge anche *Installer
+del firmware K-Loud* al menu Start e, se *Installa ora il firmware sul K-Loud* è
+spuntato, lo avvia subito dopo la copia dei file: tieni a portata di mano il cavo
+USB. Se interrompi l'installer del firmware K-Loud resta installato e puoi
+lanciarlo più tardi dal menu Start. Si disinstalla da *Impostazioni → App*.
+
+I file non sono firmati con un certificato di firma del codice: se SmartScreen
+li blocca premi **Ulteriori informazioni → Esegui comunque**.
+
+**Versione portabile** (`K-Loud-X.Y.Z-win-x64.exe`): un unico eseguibile che non
+richiede installazione né il runtime .NET; rinominalo pure in `K-Loud.exe`.
 
 1. Copia `K-Loud.exe` in una cartella stabile, ad esempio `%LOCALAPPDATA%\K-Loud`.
 2. Avvialo con un doppio click: si apre la finestra principale. Chiudendola
@@ -40,8 +70,17 @@ della tray e cancella l'eseguibile e la cartella `%APPDATA%\K-Loud`.
 
 ### macOS
 
-Dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
-scarica il `.dmg` adatto al tuo Mac (menu  → *Informazioni su questo Mac*):
+**Installer combinato** (`K-Loud-X.Y.Z-osx-*.pkg`): copia **K-Loud** e **K-Loud
+Firmware** in *Applicazioni* e alla fine apre l'installer del firmware. Il
+pacchetto non è firmato con un Developer ID: se macOS lo blocca apri
+*Impostazioni di Sistema → Privacy e sicurezza* e premi **Apri comunque**. Le app
+installate così si aprono senza altre conferme; restano validi i permessi del
+punto 3 qui sotto.
+
+**Solo firmware** (`K-Loud-Firmware-X.Y.Z-osx-*.dmg`): apri il `.dmg` e avvia
+*K-Loud Firmware* direttamente da lì (conferma il primo avvio come al punto 2).
+
+**Solo app**: scarica il `.dmg` adatto al tuo Mac (menu  → *Informazioni su questo Mac*):
 
 | Mac | File |
 |---|---|
@@ -169,6 +208,19 @@ finestra di K-Loud stessa) l'encoder continua a controllare l'ultima app valida.
 
 Le modifiche diventano effettive con **Salva**; *Annulla modifiche*
 torna all'ultima configurazione salvata.
+
+### Pagina Firmware
+
+La stessa procedura dell'installer del firmware, dentro l'app: scegli la scheda
+(Arduino Nano o ESP32-C3 SuperMini) e la lingua dei display, premi **Avanti**,
+scollega il K-Loud e ricollegalo con il cavo USB. L'app trova la nuova porta
+seriale, scrive il firmware e poi fa il test dei componenti (multiplexer,
+display, espansore e Bluetooth, alimentazione; poi controlli tu i display e giri
+e premi ogni manopola). **Salta test** salta tutto il test, **Ignora errori e
+concludi** lo chiude anche con controlli falliti, **Interrompi** ferma la
+procedura in qualunque passo (dopo una conferma). Mentre la procedura è in corso
+l'app non apre le porte seriali del dispositivo; alla fine **Installa su un altro device**
+ricomincia.
 
 ### Tray
 - Chiudere la finestra **non** termina l'app: resta nell'area di notifica.
