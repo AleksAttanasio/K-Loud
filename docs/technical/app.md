@@ -96,7 +96,8 @@ into `desktop/src/KLoud.Flasher/Tools/`. Then:
 dotnet run --project desktop/src/KLoud.Flasher
 ```
 
-Packages:
+Packages (the separate firmware installer and the combined installers are built only
+locally: the [release](#release) publishes the app alone):
 
 - **Windows** (needs [Inno Setup 6](https://jrsoftware.org/isinfo.php)):
   `desktop\packaging\windows\build-windows.ps1 -Version 1.0.0` creates in `dist\`
@@ -106,7 +107,8 @@ Packages:
   from `k-loud.iss` (`/DWithFirmware` for the combined one), have the same
   `AppId` and install per user without administrator rights; the combined one
   starts the firmware installer at the end and reads its exit code
-  (0 completed, 1 error, 2 aborted).
+  (0 completed, 1 error, 2 aborted). With `-AppOnly` it builds only the portable app
+  and `K-Loud-1.0.0-app-setup.exe`, as the release does.
 - **macOS**: after `build-macos.sh`, `build-flasher-macos.sh osx-arm64 1.0.0`
   creates `K-Loud Firmware.app` (esptool in `Contents/MacOS`) and
   `K-Loud-Firmware-1.0.0-osx-arm64.dmg`; `build-pkg-macos.sh osx-arm64 1.0.0`
@@ -134,15 +136,14 @@ The workflow:
    and ESP32-C3, English and Italian);
 2. builds in parallel, with the version taken from the tag
    (`-p:Version=X.Y.Z`; `<Version>` in the csproj only applies to local builds)
-   and the firmware embedded in the firmware installer:
-    - `windows-latest`: tests and `build-windows.ps1` → `K-Loud-X.Y.Z-win-x64.exe`,
-      `K-Loud-Firmware-X.Y.Z-win-x64.exe`, `K-Loud-X.Y.Z-app-setup.exe`, `K-Loud-X.Y.Z-setup.exe`;
-    - `macos-15`, `osx-arm64` and `osx-x64` (cross-compiled): tests (`net10.0`),
-      `build-macos.sh`, `build-flasher-macos.sh`, `build-pkg-macos.sh` →
-      `K-Loud-X.Y.Z-osx-*.dmg`, `K-Loud-Firmware-X.Y.Z-osx-*.dmg`, `K-Loud-X.Y.Z-osx-*.pkg`;
-3. creates the `K-Loud X.Y.Z` release with all the files, plus the compiled
-   firmware (`K-Loud-firmware-<fw>-nano-{en,it}.hex`, `…-esp32c3-{en,it}.bin`),
-   and marks it as *Latest*;
+   and the firmware embedded in the app's **Firmware** page:
+    - `windows-latest`: tests and `build-windows.ps1 -AppOnly` →
+      `K-Loud-X.Y.Z-win-x64.exe` (portable) and `K-Loud-X.Y.Z-app-setup.exe`;
+    - `macos-15`, `osx-arm64` and `osx-x64` (cross-compiled): tests (`net10.0`)
+      and `build-macos.sh` → `K-Loud-X.Y.Z-osx-*.dmg`;
+3. creates the `K-Loud X.Y.Z` release with these four files and marks it as
+   *Latest*. The [Download](../download.md) page of this site reads it through the
+   GitHub API and picks the file by name, so keep these name patterns;
 4. removes the executables from the previous `app-v*` releases, adding a note:
    only the source archives remain there.
 

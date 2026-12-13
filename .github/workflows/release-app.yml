@@ -1,9 +1,10 @@
 name: Release app
 
-# Compila app, firmware e installer e li pubblica come release GitHub.
+# Compila l'app per Windows e macOS e la pubblica come release GitHub.
 # Parte al push di un tag app-vX.Y.Z (i tag vX.Y.Z senza prefisso sono della PCB).
-# Firmware (Nano ed ESP32-C3, EN/IT) → incorporati nell'installer del firmware →
-# installer separati (app, firmware) e combinati per Windows e macOS.
+# Il firmware (Nano ed ESP32-C3, EN/IT) è compilato solo per incorporarlo nella
+# scheda Firmware dell'app: non è pubblicato a parte.
+# Release: Windows → .exe portabile + installer dell'app; macOS → .dmg arm64 e Intel.
 # Da Actions → Run workflow con "publish" spento costruisce gli artefatti del branch
 # scelto senza pubblicare nulla (il tag serve solo per la versione nei nomi dei file).
 # Solo l'ultima release dell'app conserva i binari: dalle precedenti vengono
@@ -49,27 +50,10 @@ jobs:
       - name: Compila Nano ed ESP32-C3 (EN e IT)
         run: firmware/build-firmware.sh --setup out
 
-      - name: Copie per la release
-        run: |
-          NANO=$(jq -r .versions.nano out/firmware.json)
-          C3=$(jq -r .versions.c3 out/firmware.json)
-          mkdir release
-          for L in en it; do
-            cp "out/nano-$L.hex" "release/K-Loud-firmware-$NANO-nano-$L.hex"
-            cp "out/c3-$L.bin" "release/K-Loud-firmware-$C3-esp32c3-$L.bin"
-          done
-          ls -l release
-
       - uses: actions/upload-artifact@v4
         with:
           name: firmware
           path: out/*
-          if-no-files-found: error
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: k-loud-firmware-files
-          path: release/*
           if-no-files-found: error
 
   build:
@@ -130,19 +114,17 @@ jobs:
         if: matrix.kind == 'exe'
         run: choco install innosetup --no-progress -y
 
-      - name: App, installer del firmware e installer (Windows)
+      - name: App portabile e installer dell'app (Windows)
         if: matrix.kind == 'exe'
         run: |
           desktop/packaging/fetch-esptool.sh win
-          pwsh -NoProfile -File desktop/packaging/windows/build-windows.ps1 -Version "$VERSION"
+          pwsh -NoProfile -File desktop/packaging/windows/build-windows.ps1 -Version "$VERSION" -AppOnly
           ls -l dist
 
-      - name: App, installer del firmware e pacchetto combinato (macOS)
+      - name: App (macOS)
         if: matrix.kind == 'dmg'
         run: |
           desktop/packaging/macos/build-macos.sh ${{ matrix.rid }} "$VERSION"
-          desktop/packaging/macos/build-flasher-macos.sh ${{ matrix.rid }} "$VERSION"
-          desktop/packaging/macos/build-pkg-macos.sh ${{ matrix.rid }} "$VERSION"
           ls -l dist
 
       - uses: actions/upload-artifact@v4
