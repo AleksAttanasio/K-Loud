@@ -10,7 +10,7 @@
 #include <esp_sleep.h>
 
 #include "config.h"
-#include "strings.h"
+#include "ui_strings.h"
 #include "displays.h"
 #include "encoders.h"
 #include "expander.h"
@@ -46,6 +46,9 @@ void onConfigChange() {
   if (gState == STATE_ACTIVE) Displays::setContrast(gSettings.contrast);
   gLastInput = millis();
 }
+
+// Prototipo esplicito: quello generato da arduino-cli non avrebbe [[noreturn]] e non compilerebbe.
+[[noreturn]] void enterDeepSleep();
 
 const Protocol::Handlers kHandlers = {onRemoteVolumeChange, onConfigChange};
 

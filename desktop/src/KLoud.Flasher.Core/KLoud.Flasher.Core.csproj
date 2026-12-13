@@ -3,7 +3,8 @@
   <PropertyGroup>
     <!-- Logica dell'installer del firmware (senza UI): programmazione del Nano (STK500),
          esptool per l'ESP32-C3, rilevamento della porta e autotest. Portabile Windows/macOS. -->
-    <TargetFramework>net10.0</TargetFramework>
+    <!-- Stessi target di KLoud.Core: la usano anche l'app WPF (scheda Firmware) e l'app macOS. -->
+    <TargetFrameworks>net10.0-windows10.0.19041.0;net10.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>KLoud.Flasher.Core</RootNamespace>
@@ -19,6 +20,19 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="KLoud.Core.Tests" />
+  </ItemGroup>
+
+  <!-- Firmware compilati da firmware/build-firmware.sh (non versionati): risorse "Firmware/<file>",
+       così li hanno l'installer del firmware e la scheda Firmware dell'app. -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\KLoud.Flasher\Firmware\*.json;..\KLoud.Flasher\Firmware\*.hex;..\KLoud.Flasher\Firmware\*.bin"
+                      LogicalName="Firmware/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <!-- esptool per Windows (desktop/packaging/fetch-esptool.sh win), solo nelle build su Windows:
+       estratto al primo uso, così gli eseguibili restano un file unico. Su macOS esptool va nel bundle. -->
+  <ItemGroup Condition="Exists('..\KLoud.Flasher\Tools\win\esptool.exe') And $([MSBuild]::IsOSPlatform('Windows'))">
+    <EmbeddedResource Include="..\KLoud.Flasher\Tools\win\esptool.exe" LogicalName="Tools/esptool.exe" />
   </ItemGroup>
 
 </Project>

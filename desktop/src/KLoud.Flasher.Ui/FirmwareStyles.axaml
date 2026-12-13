@@ -1,0 +1,88 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Style Selector="TextBlock.title">
+        <Setter Property="FontSize" Value="22" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource TextPrimary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="Margin" Value="0,0,0,8" />
+    </Style>
+    <Style Selector="TextBlock.section">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Margin" Value="0,16,0,8" />
+    </Style>
+    <Style Selector="TextBlock.body">
+        <Setter Property="Foreground" Value="{StaticResource TextSecondary}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="LineHeight" Value="20" />
+    </Style>
+    <Style Selector="TextBlock.muted">
+        <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+    <Style Selector="TextBlock.error">
+        <Setter Property="Foreground" Value="{StaticResource Danger}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style Selector="Border.card">
+        <Setter Property="Background" Value="{StaticResource CardBg}" />
+        <Setter Property="BorderBrush" Value="{StaticResource CardBorder}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="14" />
+    </Style>
+
+    <!-- Indicatore dei passi in alto. -->
+    <Style Selector="Border.step">
+        <Setter Property="Background" Value="{StaticResource SurfaceBg}" />
+        <Setter Property="CornerRadius" Value="11" />
+        <Setter Property="Width" Value="22" />
+        <Setter Property="Height" Value="22" />
+    </Style>
+    <Style Selector="Border.step.active">
+        <Setter Property="Background" Value="{StaticResource Accent}" />
+    </Style>
+    <Style Selector="Border.step.past">
+        <Setter Property="Background" Value="#7A3A10" />
+    </Style>
+
+    <!-- Simbolo di stato dei controlli. -->
+    <Style Selector="TextBlock.status">
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="Width" Value="22" />
+        <Setter Property="TextAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{StaticResource TextMuted}" />
+    </Style>
+    <Style Selector="TextBlock.status.pass">
+        <Setter Property="Foreground" Value="{StaticResource Success}" />
+    </Style>
+    <Style Selector="TextBlock.status.fail">
+        <Setter Property="Foreground" Value="{StaticResource Danger}" />
+    </Style>
+    <Style Selector="TextBlock.status.warn">
+        <Setter Property="Foreground" Value="{StaticResource Warning}" />
+    </Style>
+
+    <!-- Pastiglie della prova delle manopole. -->
+    <Style Selector="Border.pill">
+        <Setter Property="Background" Value="{StaticResource SurfaceBg}" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Padding" Value="8,3" />
+        <Setter Property="Margin" Value="0,2" />
+    </Style>
+    <Style Selector="Border.pill.on">
+        <Setter Property="Background" Value="#1F4ADE80" />
+    </Style>
+    <Style Selector="Border.pill.on > TextBlock">
+        <Setter Property="Foreground" Value="{StaticResource Success}" />
+    </Style>
+
+    <Style Selector="TemplatedControl">
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+    </Style>
+</Styles>

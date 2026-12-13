@@ -10,9 +10,9 @@
 namespace {
 
 constexpr uint32_t USB_BAUD = 115200;
-constexpr uint8_t LINE_MAX = 15;
+constexpr uint8_t CMD_MAX = 15;
 
-char sLine[LINE_MAX + 1];
+char sLine[CMD_MAX + 1];
 uint8_t sLen = 0;
 bool sOverflow = false;
 bool sActive = false;
@@ -83,7 +83,7 @@ void poll() {
       }
       sLen = 0;
       sOverflow = false;
-    } else if (sLen < LINE_MAX) {
+    } else if (sLen < CMD_MAX) {
       sLine[sLen++] = c;
     } else {
       sOverflow = true;

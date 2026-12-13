@@ -23,6 +23,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\KLoud.Core\KLoud.Core.csproj" />
+    <!-- Scheda Firmware: logica dell'installer del firmware (la vista WPF è in FirmwarePage.xaml). -->
+    <ProjectReference Include="..\KLoud.Flasher.Core\KLoud.Flasher.Core.csproj" />
   </ItemGroup>
 
 </Project>

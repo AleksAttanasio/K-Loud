@@ -4,7 +4,7 @@
 #include <Wire.h>
 
 #include "config.h"
-#include "strings.h"
+#include "ui_strings.h"
 
 namespace {
 

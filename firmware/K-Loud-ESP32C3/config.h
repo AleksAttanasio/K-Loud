@@ -1,5 +1,9 @@
 // K-Loud (ESP32-C3 SuperMini) — configurazione hardware e costanti del firmware.
 #pragma once
+// Guardia classica in più: su Windows il core ESP32 include config.h con percorsi scritti in modo
+// diverso (\ e /) e #pragma once da solo non basta.
+#ifndef KLOUD_CONFIG_H
+#define KLOUD_CONFIG_H
 
 #include <Arduino.h>
 
@@ -88,3 +92,5 @@ constexpr bool     DEFAULT_USB_SAVER  = false;
 constexpr uint8_t  DIM_CONTRAST       = 0;
 
 constexpr uint8_t NAME_MAX_LEN = 16;
+
+#endif  // KLOUD_CONFIG_H

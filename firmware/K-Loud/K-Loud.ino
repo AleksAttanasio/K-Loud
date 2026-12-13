@@ -8,7 +8,7 @@
 // La seriale USB (D0/D1) serve solo all'autotest dell'installer (selftest.h).
 
 #include "config.h"
-#include "strings.h"
+#include "ui_strings.h"
 #include "displays.h"
 #include "encoders.h"
 #include "power.h"

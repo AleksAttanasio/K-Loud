@@ -64,7 +64,10 @@ public sealed class FirmwareCatalog
     {
         var json = read(ManifestName);
         if (json == null) return null;
-        var manifest = JsonSerializer.Deserialize<Manifest>(json, JsonOptions);
+        // build-firmware.ps1 (Windows PowerShell 5.1) scrive UTF-8 con BOM.
+        var span = json.AsSpan();
+        if (span.StartsWith((ReadOnlySpan<byte>)[0xEF, 0xBB, 0xBF])) span = span[3..];
+        var manifest = JsonSerializer.Deserialize<Manifest>(span, JsonOptions);
         return manifest == null ? null : new FirmwareCatalog(manifest, read);
     }
 

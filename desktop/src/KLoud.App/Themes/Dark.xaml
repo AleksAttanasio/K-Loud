@@ -34,6 +34,7 @@
 
     <!-- ============================== Icone (24×24, contorno) ============================== -->
     <Geometry x:Key="IconGrid">M4,7 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M14,7 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M4,17 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0 M14,17 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0</Geometry>
+    <Geometry x:Key="IconChip">M8,5 H16 V19 H8 Z M4,9 H8 M4,15 H8 M16,9 H20 M16,15 H20 M11,9 H13</Geometry>
     <Geometry x:Key="IconSliders">M3,7 H13 M17,7 H21 M3,17 H7 M11,17 H21 M13,7 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M7,17 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0</Geometry>
     <Geometry x:Key="IconCollapse">M11,7 L6,12 L11,17 M18,7 L13,12 L18,17</Geometry>
     <Geometry x:Key="IconExpand">M6,7 L11,12 L6,17 M13,7 L18,12 L13,17</Geometry>

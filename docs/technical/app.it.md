@@ -12,8 +12,12 @@ Apple Silicon) con la stessa UI. Per l'uso vedi il [manuale dell'applicazione](.
 | `src/KLoud.Mac` | UI Avalonia per macOS: stessa finestra e stesso tema, barra dei menu, istanza singola. Riusa `ChannelViewModel` e `SettingsViewModel` di `KLoud.App` |
 | `src/KLoud.Platform.Mac` | Implementazioni macOS delle interfacce di `KLoud.Core` (audio, BLE, foreground, tasti multimediali, avvio automatico) via P/Invoke |
 | `native/KLoudMacNative` | Libreria Swift (`libKLoudMacNative.dylib`) con API C: Core Audio, process tap, CoreBluetooth, AppKit |
-| `packaging/macos` | `Info.plist`, entitlements, icona e `build-macos.sh` per `.app` e `.dmg` |
-| `tests/KLoud.Core.Tests` | Test xUnit di `KLoud.Core` |
+| `src/KLoud.Flasher.Core` | Logica dell'installer del firmware: Intel HEX, programmazione STK500 del Nano, esptool per l'ESP32-C3, rilevamento della porta, autotest, view model della procedura (`Wizard/`). Incorpora i firmware compilati e, su Windows, esptool |
+| `src/KLoud.Flasher.Ui` | Vista Avalonia della procedura, condivisa dall'installer del firmware e dalla pagina **Firmware** dell'app macOS; l'app Windows ne ha la copia WPF (`KLoud.App/FirmwarePage.xaml`) |
+| `src/KLoud.Flasher` | UI dell'installer del firmware (Avalonia, Windows e macOS). Produce `K-Loud-Firmware(.exe)` |
+| `packaging/macos` | `Info.plist`, entitlements, icona; `build-macos.sh` (`.app`/`.dmg` dell'app), `build-flasher-macos.sh` (installer del firmware), `build-pkg-macos.sh` (`.pkg` combinato) |
+| `packaging/windows` | Script Inno Setup `k-loud.iss`, icona e `build-windows.ps1` (exe portabile, installer del firmware, installer dell'app e combinato) |
+| `tests/KLoud.Core.Tests` | Test xUnit di `KLoud.Core` e `KLoud.Flasher.Core` |
 
 `KLoud.Core` e i test sono multi-target (`net10.0-windows10.0.19041.0;net10.0`):
 sul target `net10.0` mancano solo le implementazioni Windows (Core Audio
@@ -70,6 +74,46 @@ self-contained, assembla `K-Loud.app`, la firma ad-hoc con hardened runtime ed
 entitlements e crea `dist/K-Loud-1.0.0-osx-arm64.dmg`. I file intermedi vanno
 in `desktop/artifacts/`.
 
+### Installer del firmware e installer
+
+L'installer del firmware incorpora i firmware compilati, quindi prima vanno
+compilati (serve [arduino-cli](https://arduino.github.io/arduino-cli/); `--setup`
+installa core e librerie alle versioni delle release):
+
+```bash
+firmware/build-firmware.sh --setup
+```
+
+I file (`nano-en.hex`, `nano-it.hex`, `c3-en.bin`, `c3-it.bin` e `firmware.json`
+con le versioni) vanno in `desktop/src/KLoud.Flasher/Firmware/`, non versionata (li incorpora
+`KLoud.Flasher.Core`, così li hanno sia l'installer sia la pagina **Firmware** dell'app);
+su Windows c'è `firmware\build-firmware.ps1`. esptool (il binario standalone di
+Espressif, GPLv2) lo scarica, verificandone il checksum,
+`desktop/packaging/fetch-esptool.sh <win|macos-arm64|macos-amd64>` in
+`desktop/src/KLoud.Flasher/Tools/`. Poi:
+
+```bash
+dotnet run --project desktop/src/KLoud.Flasher
+```
+
+Pacchetti:
+
+- **Windows** (serve [Inno Setup 6](https://jrsoftware.org/isinfo.php)):
+  `desktop\packaging\windows\build-windows.ps1 -Version 1.0.0` crea in `dist\`
+  l'app portabile, `K-Loud-Firmware-1.0.0-win-x64.exe` (eseguibile unico, esptool
+  incorporato ed estratto in `%LOCALAPPDATA%\K-Loud` al primo uso),
+  `K-Loud-1.0.0-app-setup.exe` e `K-Loud-1.0.0-setup.exe`. I due installer nascono
+  da `k-loud.iss` (`/DWithFirmware` per il combinato), hanno lo stesso `AppId` e
+  installano per l'utente senza privilegi di amministratore; il combinato avvia
+  l'installer del firmware alla fine e ne legge il codice di uscita
+  (0 completato, 1 errore, 2 interrotto).
+- **macOS**: dopo `build-macos.sh`, `build-flasher-macos.sh osx-arm64 1.0.0` crea
+  `K-Loud Firmware.app` (esptool in `Contents/MacOS`) e
+  `K-Loud-Firmware-1.0.0-osx-arm64.dmg`; `build-pkg-macos.sh osx-arm64 1.0.0`
+  mette le due app in `K-Loud-1.0.0-osx-arm64.pkg` (`pkgbuild` + `productbuild`,
+  componenti non rilocabili in `/Applications`, uno script `postinstall` che apre
+  l'installer del firmware nella sessione dell'utente).
+
 ## Release
 
 Le release dell'app sono automatiche, con il workflow
@@ -86,18 +130,27 @@ git push origin app-v1.0.0
 
 Il workflow:
 
-1. compila in parallelo tre artefatti, con la versione presa dal tag
-   (`-p:Version=X.Y.Z`, `<Version>` nel csproj vale solo per le build locali):
-    - `windows-latest`: test e `dotnet publish` single-file → `K-Loud-X.Y.Z-win-x64.exe`;
-    - `macos-15`: test (`net10.0`) e `build-macos.sh osx-arm64` → `K-Loud-X.Y.Z-osx-arm64.dmg`;
-    - `macos-15`: test e `build-macos.sh osx-x64` (cross-compilato) → `K-Loud-X.Y.Z-osx-x64.dmg`;
-2. crea la release `K-Loud X.Y.Z` con i tre file e la segna come *Latest*;
-3. toglie gli eseguibili dalle release `app-v*` precedenti, aggiungendo una nota:
+1. compila i firmware su `ubuntu-latest` (`build-firmware.sh --setup`: Nano ed
+   ESP32-C3, inglese e italiano);
+2. compila in parallelo, con la versione presa dal tag (`-p:Version=X.Y.Z`,
+   `<Version>` nel csproj vale solo per le build locali) e i firmware incorporati
+   nell'installer del firmware:
+    - `windows-latest`: test e `build-windows.ps1` → `K-Loud-X.Y.Z-win-x64.exe`,
+      `K-Loud-Firmware-X.Y.Z-win-x64.exe`, `K-Loud-X.Y.Z-app-setup.exe`, `K-Loud-X.Y.Z-setup.exe`;
+    - `macos-15`, `osx-arm64` e `osx-x64` (cross-compilato): test (`net10.0`),
+      `build-macos.sh`, `build-flasher-macos.sh`, `build-pkg-macos.sh` →
+      `K-Loud-X.Y.Z-osx-*.dmg`, `K-Loud-Firmware-X.Y.Z-osx-*.dmg`, `K-Loud-X.Y.Z-osx-*.pkg`;
+3. crea la release `K-Loud X.Y.Z` con tutti i file, più i firmware compilati
+   (`K-Loud-firmware-<fw>-nano-{en,it}.hex`, `…-esp32c3-{en,it}.bin`), e la segna
+   come *Latest*;
+4. toglie gli eseguibili dalle release `app-v*` precedenti, aggiungendo una nota:
    lì restano solo gli archivi del sorgente.
 
 Si rifiuta di pubblicare un tag più basso dell'ultimo `app-v*` esistente, per
 non lasciare l'ultima versione senza binari. Per ripubblicare un tag esistente
-c'è l'avvio manuale (*Actions → Release app → Run workflow*).
+c'è l'avvio manuale (*Actions → Release app → Run workflow*); con **publish**
+spento l'avvio manuale compila solo gli artefatti del branch scelto, senza
+pubblicare nulla (utile per provare gli installer).
 
 I `.dmg` sono firmati ad-hoc e non notarizzati: al primo avvio macOS chiede
 conferma (vedi [installazione su macOS](../app.md#macos)).
@@ -271,6 +324,7 @@ dotnet test desktop/KLoud.sln
 | `ConfigTests` | Normalizzazione e salvataggio della configurazione |
 | `SerialPortNamesTests` | Filtro e ordinamento delle porte `/dev/cu.*` su macOS |
 | `LocalizationTests` | Stesse chiavi e segnaposto nelle due lingue, nomi per i display ASCII ≤ 16 caratteri, notifica del cambio di lingua |
+| `FlasherTests` | Intel HEX, STK500 contro un bootloader simulato (ripiego sul vecchio bootloader, chip sbagliato, verifica, annullamento), avanzamento di esptool, rilevamento della porta, resoconto e sessione dell'autotest |
 
 `Mixer` dipende solo da interfacce (`IAudioBackend`, `IForegroundTracker`,
 `IMediaKeys`, `IDeviceLink`), quindi i test usano implementazioni finte senza

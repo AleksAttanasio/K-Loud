@@ -15,13 +15,43 @@ It supports every variant of the device; you choose the transport in Settings:
 
 ## Installation
 
-The app is a single executable for Windows 10 2004 or later; it needs no
-installation and no .NET runtime. Download it from the [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
-(`K-Loud-X.Y.Z-win-x64.exe`) and feel free to rename it to `K-Loud.exe`.
+The [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+has separate installers for the app and for the device firmware, and combined
+ones that install both:
 
-Only the latest release contains the executable: older versions can be built
+| | Windows 10 2004+ / 11 | macOS 14.2+ (`arm64` Apple Silicon, `x64` Intel) |
+|---|---|---|
+| **App + firmware** (new device) | `K-Loud-X.Y.Z-setup.exe` | `K-Loud-X.Y.Z-osx-arm64.pkg` / `…-osx-x64.pkg` |
+| **App only** | `K-Loud-X.Y.Z-app-setup.exe`, or the portable `K-Loud-X.Y.Z-win-x64.exe` | `K-Loud-X.Y.Z-osx-arm64.dmg` / `…-osx-x64.dmg` |
+| **Firmware only** | `K-Loud-Firmware-X.Y.Z-win-x64.exe` | `K-Loud-Firmware-X.Y.Z-osx-arm64.dmg` / `…-osx-x64.dmg` |
+
+The **firmware installer** asks for the board (Arduino Nano or ESP32-C3) and the
+display language, asks you to unplug the device and plug it back in with the USB
+cable, finds its port by itself, writes the firmware and then tests the
+components (displays, multiplexer, knobs…). You can skip the test, ignore its
+errors and finish, or abort at any step. Details in the
+[firmware documentation](technical/firmware.md#firmware-installer).
+
+Only the latest release contains the executables: older versions can be built
 from the source archive attached to their release (see
 [build](technical/app.md#build)).
+
+### Windows
+
+**Installer** (`K-Loud-X.Y.Z-setup.exe` or `K-Loud-X.Y.Z-app-setup.exe`): run it
+and follow the steps. It installs K-Loud for the current user without
+administrator rights (in `%LOCALAPPDATA%\Programs\K-Loud`), with a Start menu
+shortcut and, optionally, one on the desktop. The combined installer also adds
+*K-Loud Firmware Installer* to the Start menu and, if *Install the firmware on
+the K-Loud now* is ticked, starts it right after copying the files: keep the USB
+cable at hand. If you abort the firmware installer K-Loud stays installed and
+you can run it later from the Start menu. Uninstall from *Settings → Apps*.
+
+The files are not signed with a code signing certificate: if SmartScreen stops
+them, press **More info → Run anyway**.
+
+**Portable version** (`K-Loud-X.Y.Z-win-x64.exe`): a single executable that needs
+no installation and no .NET runtime; feel free to rename it to `K-Loud.exe`.
 
 1. Copy `K-Loud.exe` to a permanent folder, for example `%LOCALAPPDATA%\K-Loud`.
 2. Double-click it: the main window opens. When you close it the app keeps
@@ -39,8 +69,17 @@ menu and delete the executable and the `%APPDATA%\K-Loud` folder.
 
 ### macOS
 
-From the [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
-download the `.dmg` that fits your Mac ( menu → *About This Mac*):
+**Combined installer** (`K-Loud-X.Y.Z-osx-*.pkg`): it copies **K-Loud** and
+**K-Loud Firmware** to *Applications* and at the end opens the firmware
+installer. The package is not signed with a Developer ID: if macOS blocks it,
+open *System Settings → Privacy & Security* and press **Open Anyway**. The apps
+installed this way open without further confirmation; the permissions in step 3
+below still apply.
+
+**Firmware only** (`K-Loud-Firmware-X.Y.Z-osx-*.dmg`): open the `.dmg` and start
+*K-Loud Firmware* directly from there (confirm the first launch as in step 2).
+
+**App only**: download the `.dmg` that fits your Mac ( menu → *About This Mac*):
 
 | Mac | File |
 |---|---|
@@ -170,6 +209,18 @@ valid app.
 
 Changes take effect with **Save**; *Revert changes* goes back to the last saved
 configuration.
+
+### Firmware page
+
+The same procedure as the firmware installer, inside the app: choose the board
+(Arduino Nano or ESP32-C3 SuperMini) and the display language, press **Next**,
+unplug the K-Loud and plug it back in with the USB cable. The app finds the new
+serial port, writes the firmware and then runs the component test (multiplexer,
+displays, expander and Bluetooth, power; then you check the displays and turn
+and press each knob). **Skip test** skips the whole test, **Ignore errors and
+finish** ends it even with failed checks, **Abort** stops at any step (after
+confirmation). While the procedure runs the app does not open the device's
+serial ports; at the end **Install on another device** starts over.
 
 ### Tray
 

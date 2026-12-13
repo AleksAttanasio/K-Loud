@@ -58,12 +58,16 @@ app; only the Bluetooth transport changes, chosen in the settings.
 
 1. Build the device following the [assembly manual](https://aleksattanasio.github.io/K-Loud/assembly/)
    and print the [enclosure](https://aleksattanasio.github.io/K-Loud/assembly/enclosure/) (`hardware/enclosure/stl/`).
-2. Upload the firmware: `firmware/K-Loud` for the Nano, `firmware/K-Loud-ESP32C3` for the ESP32-C3. The display
-   texts are in English; see [Development](#development) for the Italian build.
+2. Install the firmware with the **firmware installer** from the
+   [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest) (`K-Loud-Firmware-…` for Windows or
+   macOS), or from the **Firmware** tab of the app: choose the board (Nano or ESP32-C3) and the display language,
+   unplug and plug the K-Loud back in when asked, and the installer finds the port, writes the firmware and tests the
+   components. No Arduino IDE needed; to build it yourself see [Development](#development).
 3. Nano variant: pair **K-Loud** from the Bluetooth settings of Windows or macOS (PIN `1234`).
    ESP32-C3 variant: no pairing, choose **Bluetooth LE** in the app.
-4. Download the app from the [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest):
-   `K-Loud-…-win-x64.exe` for Windows 10 2004 or later (no installation), or the `.dmg` for macOS 14.2+ (`osx-arm64`
+4. Download the app from the [latest release](https://github.com/AleksAttanasio/K-Loud/releases/latest): on Windows
+   10 2004 or later `K-Loud-…-setup.exe` (app + firmware installer), `K-Loud-…-app-setup.exe` (app only) or the
+   portable `K-Loud-…-win-x64.exe`; on macOS 14.2+ the `.pkg` (app + firmware installer) or the `.dmg` (`osx-arm64`
    for Apple Silicon, `osx-x64` for Intel; see the [manual](https://aleksattanasio.github.io/K-Loud/app/) for the
    first launch).
 5. On the **Encoders** page drag the apps onto the knobs and press **Save**.

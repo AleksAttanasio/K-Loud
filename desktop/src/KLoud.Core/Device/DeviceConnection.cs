@@ -180,6 +180,9 @@ public sealed class DeviceConnection : IDeviceConnection
 
     private IEnumerable<string> CandidatePorts()
     {
+        // Installer del firmware al lavoro: nessuna porta va aperta (vedi SerialScan).
+        if (SerialScan.IsPaused) yield break;
+
         string setting;
         string? last;
         lock (_stateLock)

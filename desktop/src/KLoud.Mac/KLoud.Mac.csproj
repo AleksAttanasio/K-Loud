@@ -29,6 +29,8 @@
   <ItemGroup>
     <ProjectReference Include="..\KLoud.Core\KLoud.Core.csproj" />
     <ProjectReference Include="..\KLoud.Platform.Mac\KLoud.Platform.Mac.csproj" />
+    <!-- Scheda Firmware: procedura guidata dell'installer del firmware. -->
+    <ProjectReference Include="..\KLoud.Flasher.Ui\KLoud.Flasher.Ui.csproj" />
   </ItemGroup>
 
 </Project>
