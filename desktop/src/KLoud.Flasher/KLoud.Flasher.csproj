@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- Installer del firmware K-Loud (Windows e macOS, stessa UI Avalonia): scollega/collega la scheda,
+         trova la porta, scrive il firmware e prova i componenti. -->
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>K-Loud-Firmware</AssemblyName>
+    <RootNamespace>KLoud.Flasher</RootNamespace>
+    <Version>1.0.0</Version>
+    <Product>K-Loud Firmware</Product>
+    <ApplicationIcon>..\..\packaging\windows\k-loud.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.1" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.1" />
+  </ItemGroup>
+
+  <!-- I firmware compilati (Firmware/) ed esptool per Windows (Tools/win) restano in questa cartella
+       ma sono incorporati da KLoud.Flasher.Core, così li ha anche la scheda Firmware dell'app. -->
+
+  <ItemGroup>
+    <ProjectReference Include="..\KLoud.Flasher.Ui\KLoud.Flasher.Ui.csproj" />
+  </ItemGroup>
+
+</Project>

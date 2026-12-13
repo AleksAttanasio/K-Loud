@@ -58,12 +58,18 @@ stessa app; cambia solo il trasporto Bluetooth, scelto nelle impostazioni.
 
 1. Monta il dispositivo seguendo il [manuale di assemblaggio](https://aleksattanasio.github.io/K-Loud/it/assembly/)
    e stampa la [scocca](https://aleksattanasio.github.io/K-Loud/it/assembly/enclosure/) (`hardware/enclosure/stl/`).
-2. Carica il firmware: `firmware/K-Loud` per il Nano, `firmware/K-Loud-ESP32C3` per l'ESP32-C3.
+2. Installa il firmware con l'**installer del firmware** dell'[ultima
+   release](https://github.com/AleksAttanasio/K-Loud/releases/latest) (`K-Loud-Firmware-…` per Windows o macOS),
+   oppure dalla scheda **Firmware** dell'app: scegli la scheda (Nano o ESP32-C3) e la lingua dei display, scollega e
+   ricollega il K-Loud quando richiesto, e l'installer trova la porta, scrive il firmware e prova i componenti. Non
+   serve l'Arduino IDE; per compilarlo da te vedi [Sviluppo](#sviluppo).
 3. Variante Nano: associa **K-Loud** dalle impostazioni Bluetooth di Windows o macOS (PIN `1234`).
    Variante ESP32-C3: nessuna associazione, scegli **Bluetooth LE** nell'app.
-4. Scarica l'app dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest): `K-Loud-…-win-x64.exe`
-   per Windows 10 2004 o successivo (nessuna installazione), oppure il `.dmg` per macOS 14.2+ (`osx-arm64` per Apple
-   Silicon, `osx-x64` per Intel; vedi il [manuale](https://aleksattanasio.github.io/K-Loud/it/app/) per il primo avvio).
+4. Scarica l'app dall'[ultima release](https://github.com/AleksAttanasio/K-Loud/releases/latest): su Windows 10 2004
+   o successivo `K-Loud-…-setup.exe` (app + installer del firmware), `K-Loud-…-app-setup.exe` (solo app) oppure il
+   portabile `K-Loud-…-win-x64.exe`; su macOS 14.2+ il `.pkg` (app + installer del firmware) oppure il `.dmg`
+   (`osx-arm64` per Apple Silicon, `osx-x64` per Intel; vedi il [manuale](https://aleksattanasio.github.io/K-Loud/it/app/)
+   per il primo avvio).
 5. Nella pagina **Encoder** trascina le app sulle manopole e premi **Salva**.
 
 L'app parte in inglese: per passare all'italiano apri **Settings → Language**, scegli **Italiano** e premi

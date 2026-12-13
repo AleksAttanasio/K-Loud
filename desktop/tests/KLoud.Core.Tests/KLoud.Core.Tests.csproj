@@ -20,6 +20,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\KLoud.Core\KLoud.Core.csproj" />
+    <ProjectReference Include="..\..\src\KLoud.Flasher.Core\KLoud.Flasher.Core.csproj" />
   </ItemGroup>
 
 </Project>

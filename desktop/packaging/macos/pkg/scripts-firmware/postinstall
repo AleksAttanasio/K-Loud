@@ -1,0 +1,10 @@
+#!/bin/bash
+# Installer combinato K-Loud: a fine installazione apre l'installer del firmware
+# nella sessione dell'utente collegato (lo script gira come root).
+APP="/Applications/K-Loud Firmware.app"
+USER_NAME="$(stat -f%Su /dev/console)"
+if [ -d "$APP" ] && [ -n "$USER_NAME" ] && [ "$USER_NAME" != "root" ]; then
+  USER_ID="$(id -u "$USER_NAME")"
+  launchctl asuser "$USER_ID" sudo -u "$USER_NAME" open "$APP" --args --from-installer || true
+fi
+exit 0

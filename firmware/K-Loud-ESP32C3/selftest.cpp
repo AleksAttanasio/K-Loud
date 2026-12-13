@@ -1,0 +1,111 @@
+#include "selftest.h"
+
+#include <BLEDevice.h>
+#include <Wire.h>
+
+#include "config.h"
+#include "displays.h"
+#include "power.h"
+
+namespace {
+
+constexpr uint32_t USB_BAUD = 115200;
+constexpr uint8_t CMD_MAX = 15;
+
+char sLine[CMD_MAX + 1];
+uint8_t sLen = 0;
+bool sOverflow = false;
+bool sActive = false;
+
+void printResult(const __FlashStringHelper *key, bool ok) {
+  Serial.print(F("T:"));
+  Serial.print(key);
+  Serial.println(ok ? F(":OK") : F(":FAIL"));
+}
+
+// Resoconto dei controlli automatici: una riga "T:..." per voce, poi "T:END".
+void report() {
+  Serial.print(F("T:FW:" FW_VERSION ":c3"));
+  Serial.println(KLOUD_LANG == KLOUD_LANG_IT ? F(":it") : F(":en"));
+
+  printResult(F("MUX"), Displays::probeMux());
+  for (uint8_t ch = 0; ch < NUM_CHANNELS; ch++) {
+    Serial.print(F("T:OLED"));
+    Serial.print(ch + 1);
+    Serial.println(Displays::probe(ch) ? F(":OK") : F(":FAIL"));
+  }
+
+  Wire.beginTransmission(MCP23017_ADDR);
+  printResult(F("MCP"), Wire.endTransmission() == 0);
+  printResult(F("BLE"), BLEDevice::getInitialized());
+
+  Power::sample();
+  Serial.print(F("T:PWR:"));
+  Serial.print(Power::batteryMv());
+  Serial.print(':');
+  Serial.println(Power::usbPresent() ? 1 : 0);
+
+  Serial.println(F("T:END"));
+}
+
+void handleLine() {
+  if (strcmp(sLine, "TEST") == 0) {
+    sActive = true;
+    Displays::setTestMode(true);
+    report();
+  } else if (strcmp(sLine, "TEST:END") == 0) {
+    sActive = false;
+    Displays::setTestMode(false);
+    Serial.println(F("T:BYE"));
+  }
+}
+
+}  // namespace
+
+namespace SelfTest {
+
+void begin() {
+  Serial.begin(USB_BAUD);
+  sLen = 0;
+  sOverflow = false;
+}
+
+void end() { Serial.end(); }
+
+void poll() {
+  while (Serial.available() > 0) {
+    char c = (char)Serial.read();
+    if (c == '\r') continue;
+    if (c == '\n') {
+      if (!sOverflow) {
+        sLine[sLen] = '\0';
+        handleLine();
+      }
+      sLen = 0;
+      sOverflow = false;
+    } else if (sLen < CMD_MAX) {
+      sLine[sLen++] = c;
+    } else {
+      sOverflow = true;
+    }
+  }
+}
+
+bool active() { return sActive; }
+
+void sendEncoder(uint8_t ch, int16_t delta) {
+  if (!sActive) return;
+  Serial.print('E');
+  Serial.print(ch + 1);
+  Serial.print(':');
+  Serial.println(delta);
+}
+
+void sendButton(uint8_t ch, bool longPress) {
+  if (!sActive) return;
+  Serial.print('B');
+  Serial.print(ch + 1);
+  Serial.println(longPress ? F(":L") : F(":S"));
+}
+
+}  // namespace SelfTest

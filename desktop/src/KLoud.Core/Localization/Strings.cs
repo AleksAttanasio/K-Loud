@@ -52,6 +52,8 @@ public static class Strings
         ["NavSettings"] = "Settings",
         ["PageEncodersSubtitle"] = "Choose what each knob controls, or drag an app from the pool",
         ["PageSettingsSubtitle"] = "Connection, startup and device power saving",
+        ["NavFirmware"] = "Firmware",
+        ["PageFirmwareSubtitle"] = "Install or update the device firmware over USB",
 
         // Pool delle app
         ["PoolTitle"] = "Apps with audio",
@@ -165,6 +167,8 @@ public static class Strings
         ["NavSettings"] = "Impostazioni",
         ["PageEncodersSubtitle"] = "Scegli cosa controlla ogni manopola o trascina un'app dal pool",
         ["PageSettingsSubtitle"] = "Connessione, avvio e risparmio energetico del dispositivo",
+        ["NavFirmware"] = "Firmware",
+        ["PageFirmwareSubtitle"] = "Installa o aggiorna il firmware del dispositivo via USB",
 
         ["PoolTitle"] = "App con audio",
         ["PoolHint"] = "Trascina un'icona su un encoder",

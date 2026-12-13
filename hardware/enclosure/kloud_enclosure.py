@@ -7,7 +7,8 @@ Due pezzi da stampare:
   * Guscio - piano superiore + pareti, angoli arrotondati. Dentro: cornici a scatto per
              i 4 OLED (si vede solo l'area attiva), fori per i 4 encoder KY-040, due
              colonnine che scendono sui fori H1/H2 della PCB e due sul fianco sinistro.
-             Lato destro: USB-C del TP4056, pulsante di accensione da 12 mm, USB del Nano.
+             Lato destro: USB-C del TP4056 e pulsante di accensione da 12 mm. La USB del
+             Nano resta chiusa dentro (nicchia nella parete, per il gioco minimo).
   * Base   - piastra piatta senza bordi che entra a filo nel guscio: distanziali sotto
              H1/H2, due agganci a scatto sul bordo anteriore della PCB, vano batteria.
              Quattro viti M3 x 12 dal basso: due passano per H1/H2 e serrano la PCB fra
@@ -77,11 +78,22 @@ BTN_FLANGE_D, BTN_FLANGE_H = 14.0, 2.0
 BTN_CAP_D, BTN_CAP_H = 9.0, 2.5
 BTN_NUT_AC, BTN_NUT_H = 18.5, 2.5     # dado: 16 mm sulle facce, 18,5 sugli spigoli
 BTN_BODY_D, BTN_BODY_L = 12.0, 22.0   # ingombro dietro il pannello, fili compresi
-NANO_USB_PORT = True                  # foro per riprogrammare il Nano a scocca chiusa
+NANO_USB_PORT = False                 # True: foro per riprogrammare il Nano a scocca chiusa
+NANO_NICHE = 0.8                      # senza foro: nicchia nella parete dietro la mini-USB del Nano
+WIRE = 3.5                            # fascio dei 2 fili del pulsante (sezione quadrata)
+WIRE_SPARE = 30.0                     # fili: margine per saldature e per aprire la scocca
 
 CLEAR = 1.0                           # gioco minimo dove c'e' rischio di sovrapposizione
 
-FONT = "/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf"
+FONTS = [
+    "/System/Library/Fonts/Supplemental/Arial Rounded Bold.ttf",
+    "C:/Windows/Fonts/ARLRDBD.TTF",
+    "C:/Windows/Fonts/arialbd.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+]
+FONT = next((f for f in FONTS if os.path.exists(f)), None)
+if FONT is None:
+    print("ATTENZIONE: nessun font trovato in FONTS, le scritte incise non verranno generate")
 
 # ----------------------------------------------------------------------------
 # Quote derivate
@@ -176,6 +188,8 @@ def fuse_all(shapes):
 
 
 def text_solid(txt, size, x, y, z, depth, align="left"):
+    if FONT is None:
+        return None
     try:
         wires = Part.makeWireString(txt, FONT, size, 0)
     except Exception:
@@ -313,6 +327,12 @@ def make_shell():
     if NANO_USB_PORT:
         cuts.append(round_x_edges(box(xw - 1, NANO_USB_Y - 3.9 - CLEAR, NANO_USB_Z - 2.0 - CLEAR, W + 1, NANO_USB_Y + 3.9 + CLEAR, NANO_USB_Z + 2.0 + CLEAR), 0.8))
         cuts.append(round_x_edges(box(W - 1.2, NANO_USB_Y - 7.0, NANO_USB_Z - 4.5, W + 1, NANO_USB_Y + 7.0, NANO_USB_Z + 4.5), 2.5))
+    else:
+        # la mini-USB sporge 0,5 mm dalla PCB, che sta a CLEAR dalla parete: la nicchia
+        # riporta il gioco sopra CLEAR. Nella stampa (guscio capovolto) e' un ponte corto.
+        m = CLEAR + 0.3
+        cuts.append(box(xw - 0.01, NANO_USB_Y - 3.9 - m, NANO_USB_Z - 2.0 - m,
+                        xw + NANO_NICHE, NANO_USB_Y + 3.9 + m, NANO_USB_Z + 2.0 + m))
 
     # incisioni
     t = text_solid("K-Loud", 5.5, WALL + 8.0, D - 10.5, H - 0.5, 1.0)
@@ -400,6 +420,32 @@ def make_base():
     return base.removeSplitter()
 
 
+def button_wires():
+    """Percorso dei fili del pulsante fino a SW0 (fascio WIRE x WIRE).
+
+    A: dal retro del pulsante verso il retro della scocca, fra Nano (sotto) ed encoder 4
+    (sopra); B: verso sinistra dietro le cornici OLED e sopra le spine JST; C: giu' fino
+    alla spina di SW0. Restituisce (solido, lunghezza dell'asse in mm).
+    """
+    hw = WIRE / 2
+    sx0, sy0, sx1, sy1 = COMP["SW0"]["box"]
+    sw_x = px((sx0 + sx1) / 2)
+    yb1 = py(sy1) - 0.5                         # dietro: filo sopra la spina di SW0
+    yb0 = yb1 - WIRE
+    zb1 = Z_TOP_IN - FRAME_H - 0.4              # sotto le cornici degli OLED
+    zb0 = zb1 - WIRE
+    xa1 = W - WALL - BTN_BODY_L                 # retro del pulsante (fili compresi)
+    xa0 = xa1 - WIRE
+    plug_top = PCB_TOPZ + 6.0                   # spina JST PH
+    a = box(xa0, BTN_Y - hw, BTN_Z - hw, xa1, yb1, BTN_Z + hw)
+    corner = box(xa0, yb0, BTN_Z - hw, xa1, yb1, zb1)
+    b = box(sw_x - hw, yb0, zb0, xa1, yb1, zb1)
+    c = box(sw_x - hw, yb0, plug_top, sw_x + hw, yb1, zb1)
+    length = ((yb1 - hw - BTN_Y) + abs((zb1 - hw) - BTN_Z)
+              + (xa1 - hw - sw_x) + (zb1 - hw - plug_top))
+    return fuse_all([a, corner, b, c]), length
+
+
 # ----------------------------------------------------------------------------
 # Componenti di riferimento
 # ----------------------------------------------------------------------------
@@ -481,6 +527,7 @@ def make_refs():
         cables.append(c_box(r, Zp + (7.0 if xh else 6.0), Zp + (JST_KEEPOUT if xh else PH_KEEPOUT), 0.5))
     bot["Connettori_JST"] = (fuse_all(jst), (0.93, 0.92, 0.88))
     bot["Cavi_JST_ingombro"] = (fuse_all(cables), (0.85, 0.55, 0.10))
+    bot["Fili_pulsante_ingombro"] = (button_wires()[0], (0.95, 0.35, 0.10))
 
     b = BAT
     bot["Batteria_LiPo"] = (rbox(b["x"], b["y"], Z_BASE, b["x"] + b["l"], b["y"] + b["w"], Z_BASE + b["t"], 2.0), (0.75, 0.75, 0.78))
@@ -605,10 +652,21 @@ def check(shell, base, top, bot):
     v = vol(shell, base)
     if v > 0.01:
         issues.append(("guscio", "base", v))
+    # fili del pulsante: non devono attraversare gli altri componenti sulla base
+    fili = bot["Fili_pulsante_ingombro"][0]
+    for m, (t, _) in bot.items():
+        if m in ("Fili_pulsante_ingombro", "Cavi_JST_ingombro"):
+            continue
+        v = vol(fili, t)
+        if v > 0.01:
+            issues.append(("Fili_pulsante_ingombro", m, v))
     # 3) chiusura: il guscio (con encoder, display, pulsante) scende dall'alto sulla base
+    # (i fili del pulsante sono flessibili e seguono il guscio: niente controllo in chiusura)
     moving = [("guscio", shell)] + [(n, s) for n, (s, _) in top.items()
                                     if not n.startswith(SKIP_CHECK + ("Manopola", "Dado", "Pulsante_esterno", "Indice"))]
     for m, (t, _) in list(bot.items()) + [("base", (base, None))]:
+        if m == "Fili_pulsante_ingombro":
+            continue
         for piece in sweep_down(t):
             bb = piece.BoundBox
             for n, s in moving:
@@ -634,6 +692,18 @@ def build():
     base = make_base()
     top, bot = make_refs()
     issues, gaps, closing = check(shell, base, top, bot)
+    fili, fili_len = button_wires()
+    # minimo gioco dei fili verso guscio, pezzi del guscio e moduli (JST esclusi: ci arrivano)
+    others = [shell] + [s for n, (s, _) in top.items() if not n.startswith(SKIP_CHECK + ("Pulsante",))] + \
+             [s for n, (s, _) in bot.items() if n not in ("Fili_pulsante_ingombro", "Cavi_JST_ingombro", "Connettori_JST")]
+    fili_gap = min(fili.distToShape(o)[0] for o in others)
+    # scocca aperta "a libro": guscio capovolto dietro la base, cerniera sul bordo posteriore
+    sx0, sy0, sx1, sy1 = COMP["SW0"]["box"]
+    sw = V(px((sx0 + sx1) / 2), py((sy0 + sy1) / 2), PCB_TOPZ + 6.0)
+    btn_open = V(W - WALL - BTN_BODY_L, 2 * D - BTN_Y, H - BTN_Z)
+    open_len = (btn_open - sw).Length
+    wire_need = math.ceil((max(fili_len, open_len) + WIRE_SPARE) / 10.0) * 10
+    nano_gap = shell.distToShape(bot["Arduino_Nano"][0])[0]
 
     doc = App.newDocument("KLoud_Scocca")
     g_print = doc.addObject("App::DocumentObjectGroup", "Da_stampare")
@@ -689,7 +759,15 @@ def build():
         "interno_utile_mm": [round(W - 2 * WALL, 1), round(D - 2 * WALL, 1), round(Z_TOP_IN - Z_BASE, 1)],
         "usb_c_centro_mm": {"y": round(USB_Y, 2), "z": round(USB_Z, 2)},
         "pulsante_centro_mm": {"y": round(BTN_Y, 2), "z": round(BTN_Z, 2)},
+        "usb_nano_foro": NANO_USB_PORT,
         "usb_nano_centro_mm": {"y": round(NANO_USB_Y, 2), "z": round(NANO_USB_Z, 2)},
+        "gioco_guscio_arduino_nano_mm": round(nano_gap, 2),
+        "fili_pulsante_mm": {
+            "percorso": round(fili_len, 1),
+            "scocca_aperta_a_libro": round(open_len, 1),
+            "lunghezza_consigliata": wire_need,
+            "gioco_minimo": round(fili_gap, 2),
+        },
         "volume_guscio_cm3": round(shell.Volume / 1000, 1),
         "volume_base_cm3": round(base.Volume / 1000, 1),
         "guscio_valido": shell.isValid(),

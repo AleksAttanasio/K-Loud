@@ -4,7 +4,7 @@
 #include <Wire.h>
 
 #include "config.h"
-#include "strings.h"
+#include "ui_strings.h"
 
 namespace {
 
@@ -27,6 +27,9 @@ bool sUsb = false;
 const char *sMsg1 = nullptr;
 const char *sMsg2 = nullptr;
 uint32_t sLastFrame = 0;
+bool sTest = false;  // schermata dell'autotest (installer del firmware)
+
+constexpr uint8_t OLED_ADDR = 0x3C;
 
 constexpr uint8_t ALL_DIRTY = (1 << NUM_CHANNELS) - 1;
 
@@ -55,8 +58,22 @@ void drawBattery(uint8_t x, uint8_t y) {
   }
 }
 
+// Autotest: cornice lungo il bordo (fa vedere pixel o righe mancanti) e numero del canale.
+void drawTest(uint8_t ch) {
+  char buf[10];
+  sOled.drawFrame(0, 0, 128, 32);
+  sOled.setFont(u8g2_font_7x13B_tr);
+  snprintf(buf, sizeof(buf), "TEST CH%u", ch + 1);
+  drawCentered(buf, 21);
+}
+
 void drawChannel(uint8_t ch) {
   const Channel &c = sChannels[ch];
+
+  if (sTest) {
+    drawTest(ch);
+    return;
+  }
 
   if (sMsg1) {
     sOled.setFont(u8g2_font_7x13B_tr);
@@ -192,6 +209,24 @@ void setPower(bool on) {
 }
 
 bool isOn() { return sOn; }
+
+void setTestMode(bool on) {
+  if (sTest == on) return;
+  sTest = on;
+  sDirty = ALL_DIRTY;
+}
+
+bool probeMux() {
+  Wire.beginTransmission(TCA9548A_ADDR);
+  return Wire.endTransmission() == 0;
+}
+
+bool probe(uint8_t ch) {
+  if (ch >= NUM_CHANNELS) return false;
+  selectChannel(ch);
+  Wire.beginTransmission(OLED_ADDR);
+  return Wire.endTransmission() == 0;
+}
 
 void showMessage(const char *line1, const char *line2) {
   sMsg1 = line1;

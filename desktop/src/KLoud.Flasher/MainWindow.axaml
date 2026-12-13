@@ -1,0 +1,9 @@
+<!-- Finestra dell'installer del firmware: ospita la procedura guidata condivisa (KLoud.Flasher.Ui). -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ui="using:KLoud.Flasher.Ui"
+        x:Class="KLoud.Flasher.MainWindow"
+        Title="{Binding S[Title]}" Width="760" Height="660" MinWidth="640" MinHeight="580"
+        WindowStartupLocation="CenterScreen" Background="#161616">
+    <ui:FirmwareWizardView />
+</Window>

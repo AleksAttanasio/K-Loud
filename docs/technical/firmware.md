@@ -5,11 +5,39 @@ The firmware comes as two Arduino sketches with the same structure and the same
 
 | Sketch | Board | Bluetooth | Version |
 |---|---|---|---|
-| [`firmware/K-Loud/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud) | Arduino Nano (ATmega328P, 5 V, 16 MHz): hand-wired and PCB variants | HC-05 on AltSoftSerial, 38400 baud | `1.0.0` |
-| [`firmware/K-Loud-ESP32C3/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud-ESP32C3) | ESP32-C3 SuperMini | Built-in BLE, Nordic UART | `1.0.0-c3` |
+| [`firmware/K-Loud/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud) | Arduino Nano (ATmega328P, 5 V, 16 MHz): hand-wired and PCB variants | HC-05 on AltSoftSerial, 38400 baud | `1.1.0` |
+| [`firmware/K-Loud-ESP32C3/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/K-Loud-ESP32C3) | ESP32-C3 SuperMini | Built-in BLE, Nordic UART | `1.1.0-c3` |
 | [`firmware/tools/hc05_setup/`](https://github.com/AleksAttanasio/K-Loud/tree/develop/firmware/tools/hc05_setup) | Arduino Nano | — | AT configuration of the HC-05 |
 
 The version is in `FW_VERSION` (`config.h`) and is sent to the computer in the `HELLO` message.
+
+## Firmware installer
+
+The easiest way to put the firmware on the device, with no Arduino tools: the
+**firmware installer** in the [release](https://github.com/AleksAttanasio/K-Loud/releases/latest)
+(`K-Loud-Firmware-X.Y.Z-win-x64.exe`, `K-Loud-Firmware-X.Y.Z-osx-*.dmg`, or
+included in the combined installers, see [installation](../app.md#installation)).
+It contains both firmwares already compiled in English and Italian and:
+
+1. asks for the board (Arduino Nano or ESP32-C3) and the display language;
+2. asks to **unplug** the device, then to **plug it in**: it finds the new
+   serial port by itself, comparing the list of ports before and after
+   (Bluetooth ports are ignored). If no port appears it suggests what to check
+   and lets you choose the port by hand;
+3. writes the firmware: on the Nano through the bootloader (STK500 protocol, at
+   115200 baud for Optiboot and 57600 for the old bootloader of many CH340
+   clones), with page-by-page verification; on the ESP32-C3 with the bundled
+   [esptool](https://github.com/espressif/esptool) (single image at 0x0);
+4. **tests the components** through the [USB self-test](protocol.md#self-test-over-usb):
+   firmware and language, multiplexer, the 4 displays, MCP23017 and BLE
+   (ESP32-C3), HC-05 power and battery (Nano), then asks you to look at the
+   displays and to turn and press each knob. You can skip the whole test or
+   single checks, repeat it, or **ignore the errors and finish**.
+
+**Abort** is available at every step (with confirmation): if you stop while
+writing, the board stays without a working firmware until you run the installer
+again; the bootloader is never touched. Exit codes: 0 completed, 1 error,
+2 aborted.
 
 ## Common architecture
 
@@ -18,12 +46,13 @@ Both sketches are split into the same modules:
 | File | Role |
 |---|---|
 | `config.h` | Pins, timings, battery thresholds, energy saver defaults, display language |
-| `strings.h` | Texts shown on the displays, in English or Italian |
+| `ui_strings.h` | Texts shown on the displays, in English or Italian |
 | `encoders.*` | Interrupt-driven quadrature decoding (debouncing state table), buttons with short/long press |
 | `displays.*` | 4 SSD1306 128×32 OLEDs through a TCA9548A with a single shared U8g2 object |
 | `protocol.*` | Parser of the received lines, event sending, link detection |
 | `settings.*` | Energy saver settings in non-volatile memory |
 | `power.*` | Battery and USB measurement, sleep |
+| `selftest.*` | [Self-test over USB](protocol.md#self-test-over-usb) for the firmware installer |
 | `*.ino` | State machine and main loop |
 | `expander.*` | ESP32-C3 only: minimal MCP23017 driver |
 
@@ -87,7 +116,7 @@ channel before each drawing.
 
 The firmware texts are in **English** by default. The language is chosen at
 build time with `KLOUD_LANG` in `config.h` (the same in both sketches); the
-texts live in `strings.h`:
+texts live in `ui_strings.h`:
 
 | Text | `KLOUD_LANG_EN` (default) | `KLOUD_LANG_IT` |
 |---|---|---|
