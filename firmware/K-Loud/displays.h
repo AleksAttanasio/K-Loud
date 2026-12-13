@@ -19,6 +19,12 @@ void setContrast(uint8_t contrast);
 void setPower(bool on);
 bool isOn();
 
+// Autotest dall'installer del firmware: schermata "TEST CHn" su tutti i display
+// e verifica che multiplexer e display rispondano sul bus I2C.
+void setTestMode(bool on);
+bool probeMux();
+bool probe(uint8_t ch);
+
 // Mostra un messaggio su tutti i display (es. batteria scarica), sovrapposto
 // al contenuto normale finché non viene chiamato clearMessage().
 void showMessage(const char *line1, const char *line2);

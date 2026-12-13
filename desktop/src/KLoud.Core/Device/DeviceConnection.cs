@@ -98,7 +98,7 @@ public sealed class DeviceConnection : IDeviceConnection
     /// /dev/cu.*, che non attendono il carrier detect, escludendo le porte di sistema;
     /// prima quelle che sembrano l'HC-05 del K-Loud.
     /// </summary>
-    internal static string[] FilterPortNames(IEnumerable<string> names, bool macOS)
+    public static string[] FilterPortNames(IEnumerable<string> names, bool macOS)
     {
         var ports = names.Distinct();
         if (!macOS) return ports.OrderBy(PortSortKey).ThenBy(n => n).ToArray();

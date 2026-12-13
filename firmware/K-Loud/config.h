@@ -3,7 +3,7 @@
 
 #include <Arduino.h>
 
-#define FW_VERSION "1.0.0"
+#define FW_VERSION "1.1.0"
 
 // ---------------------------------------------------------------------------
 // Display language / Lingua dei display
