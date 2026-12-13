@@ -54,6 +54,7 @@ plugins:
           site_description: Mixer di volume Bluetooth a 4 canali con app per Windows e macOS
           nav_translations:
             Home: Home
+            Download: Scarica
             Assembly: Assemblaggio
             Printed circuit board (PCB): Circuito stampato (PCB)
             Hand-wired Arduino Nano: Arduino Nano cablato
@@ -85,6 +86,7 @@ extra_javascript:
   - javascripts/pcb3d.js
   - javascripts/enclosure3d.js
   - javascripts/circuito.js
+  - javascripts/download.js
 
 # Labels of the interactive components (image viewer, 3D model, diagrams), per language:
 # overrides/main.html picks the one of the page being built.
@@ -234,6 +236,7 @@ validation:
 
 nav:
   - Home: index.md
+  - Download: download.md
   - Assembly:
       - assembly/index.md
       - Printed circuit board (PCB): assembly/pcb.md

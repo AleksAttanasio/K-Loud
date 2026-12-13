@@ -745,3 +745,136 @@ html.kl-zoom-open {
 .md-footer-meta {
   border-top: 1px solid var(--kl-card-border);
 }
+
+/* Pagina Download (download.md, javascripts/download.js) */
+.md-typeset .kl-dl {
+  margin: 1.6em 0 2em;
+}
+
+.md-typeset .kl-dl__status {
+  min-height: 2.6em;
+  padding: 0.8em 1em;
+  border-left: 3px solid var(--kl-accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--kl-accent-soft);
+  color: var(--kl-text);
+}
+
+.md-typeset .kl-dl__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 0.8rem;
+  margin: 1.4em 0 0.6em;
+}
+
+@media (max-width: 44em) {
+  .md-typeset .kl-dl__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.md-typeset a.kl-dl__opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--kl-control-border);
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--kl-surface), #1a1a1a);
+  color: var(--kl-text);
+  text-decoration: none;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+}
+
+.md-typeset a.kl-dl__opt:hover,
+.md-typeset a.kl-dl__opt:focus-visible {
+  border-color: var(--kl-accent);
+  color: var(--kl-text);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.md-typeset .kl-dl__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 10px;
+  background: var(--kl-accent-soft);
+  color: var(--kl-accent);
+}
+
+.md-typeset .kl-dl__icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.md-typeset .kl-dl__text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.md-typeset .kl-dl__title {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.md-typeset .kl-dl__sub,
+.md-typeset .kl-dl__size {
+  color: var(--kl-text-2);
+  font-size: 0.7rem;
+}
+
+.md-typeset .kl-dl__side {
+  flex: none;
+}
+
+/* Etichetta "Consigliato": a cavallo del bordo superiore, non toglie spazio al titolo. */
+.md-typeset .kl-dl__badge {
+  position: absolute;
+  top: -0.6rem;
+  right: 0.9rem;
+  display: none;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--kl-accent);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* La scelta consigliata: arancione pieno, come il pulsante principale del README. */
+.md-typeset a.kl-dl__opt.is-recommended {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--kl-accent-hover), var(--kl-accent));
+}
+
+.md-typeset a.kl-dl__opt.is-recommended .kl-dl__icon {
+  background: rgba(0, 0, 0, 0.18);
+  color: #fff;
+}
+
+.md-typeset a.kl-dl__opt.is-recommended .kl-dl__sub,
+.md-typeset a.kl-dl__opt.is-recommended .kl-dl__size {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.md-typeset a.kl-dl__opt.is-recommended .kl-dl__badge {
+  display: inline-block;
+}
+
+.md-typeset a.kl-dl__opt.is-missing {
+  opacity: 0.5;
+}
+
+.md-typeset .kl-dl__meta {
+  color: var(--kl-text-2);
+  font-size: 0.75rem;
+}
