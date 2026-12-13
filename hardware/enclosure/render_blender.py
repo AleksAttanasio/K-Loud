@@ -16,7 +16,7 @@ from mathutils import Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
 SRC = argv[0]
-OUTDIR = argv[1]
+OUTDIR = os.path.abspath(argv[1])   # Blender risolve i relativi in modo diverso
 os.makedirs(OUTDIR, exist_ok=True)
 meta = json.load(open(os.path.join(SRC, "meta.json")))
 

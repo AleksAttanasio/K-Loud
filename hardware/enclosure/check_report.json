@@ -18,11 +18,19 @@
     "y": 14.47,
     "z": 24.31
   },
+  "usb_nano_foro": false,
   "usb_nano_centro_mm": {
     "y": 33.38,
     "z": 19.2
   },
-  "volume_guscio_cm3": 71.2,
+  "gioco_guscio_arduino_nano_mm": 1.3,
+  "fili_pulsante_mm": {
+    "percorso": 105.6,
+    "scocca_aperta_a_libro": 88.8,
+    "lunghezza_consigliata": 140,
+    "gioco_minimo": 0.4
+  },
+  "volume_guscio_cm3": 71.3,
   "volume_base_cm3": 29.6,
   "guscio_valido": true,
   "base_valida": true,
